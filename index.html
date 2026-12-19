@@ -253,10 +253,12 @@ footer b{color:var(--gold2);letter-spacing:.3em}
 </div><div class="result" id="areaOut"></div></section>
 
 <!-- STAIRS -->
-<section class="panel" id="p-stairs"><h3>🪜 حاسبة السلم</h3><p class="hint">ارتفاع الدور من أرضية لأرضية، وهنحسب الدرجات المريحة.</p>
+<section class="panel" id="p-stairs"><h3>🪜 حاسبة السلم</h3><p class="hint">اختار ارتفاع الدور وطول القائمة وعرض النائمة بنفسك، وهنظبط عدد الدرجات على اختيارك.</p>
+<div class="presets"><button type="button" onclick="setRiser(15)">قائمة 15 سم</button><button type="button" onclick="setRiser(16)">قائمة 16 سم</button><button type="button" onclick="setRiser(17)">قائمة 17 سم</button><button type="button" onclick="setRiser(18)">قائمة 18 سم</button></div>
 <div class="row">
-<div><label>ارتفاع الدور (م)</label><input id="stH" type="number" value="3" step="0.05" oninput="stairs()"></div>
-<div><label>عرض الدرجة المطلوب (سم)</label><input id="stT" type="number" value="28" oninput="stairs()"></div>
+<div><label>ارتفاع الدور (م)</label><input id="stH" type="number" value="3" step="0.05" min="0.1" oninput="stairs()"></div>
+<div><label>طول القائمة اللي تختاره (سم)</label><input id="stR" type="number" value="17" step="0.5" min="5" max="30" oninput="stairs()"></div>
+<div><label>عرض النائمة المطلوب (سم)</label><input id="stT" type="number" value="28" step="1" min="10" oninput="stairs()"></div>
 </div><div class="result" id="stairsOut"></div></section>
 
 <h2 class="sec" id="about"><i>✦</i> عن نجم</h2>
@@ -437,9 +439,13 @@ function areaCalc(){const sh=$('arShape').value,a=parseFloat($('arA').value)||0,
  $('areaOut').innerHTML=`المساحة = <b>${fmt(area)} م²</b>${per}`}
 areaCalc();
 
-function stairs(){const H=(parseFloat($('stH').value)||3)*100,t=parseFloat($('stT').value)||28;
- let n=Math.round(H/17);if(n<1)n=1;const riser=H/n,run=(n-1)*t/100;
- $('stairsOut').innerHTML=`عدد الدرجات: <b>${n} درجة</b><br>ارتفاع الدرجة (القائمة): <b>${fmt(riser,1)} سم</b> · عرضها (النائمة): <b>${fmt(t,0)} سم</b><br>طول قلبة السلم الأفقي تقريباً: <b>${fmt(run)} م</b><br>تحقق الراحة 2×القائمة + النائمة = ${fmt(2*riser+t,0)} سم (المريح 60–65)`}
+function setRiser(v){$('stR').value=v;stairs()}
+function stairs(){const H=(parseFloat($('stH').value)||0)*100,want=parseFloat($('stR').value)||0,t=parseFloat($('stT').value)||0;
+ if(H<=0||want<=0||t<=0){$('stairsOut').innerHTML='اكتب ارتفاع الدور وطول القائمة وعرض النائمة بأرقام أكبر من صفر.';return}
+ let n=Math.max(1,Math.round(H/want));const riser=H/n,run=(n-1)*t/100,comfort=2*riser+t;
+ const adjust=Math.abs(riser-want)>0.05?`<br>اخترت قائمة ${fmt(want,1)} سم، وقرّبناها لـ <b>${fmt(riser,1)} سم</b> عشان كل القوائم تبقى قد بعض وارتفاع الدور يخلص بالظبط.`:`<br>القائمة هتتنفذ زي ما اخترتها بالظبط: <b>${fmt(riser,1)} سم</b>.`;
+ const verdict=riser>18?'⚠️ القائمة عالية، الصعود هيبقى متعب.':riser<14?'⚠️ القائمة واطية قوي، هتزود عدد الدرجات وطول السلم.':comfort>=60&&comfort<=65?'✅ المقاسات مريحة.':'راجع الراحة: المقاس المريح غالباً 60–65 سم.';
+ $('stairsOut').innerHTML=`عدد القوائم: <b>${n} قائمة</b> · عدد النائمات: <b>${Math.max(0,n-1)} نائمة</b>${adjust}<br>عرض النائمة: <b>${fmt(t,1)} سم</b><br>طول قلبة السلم الأفقي تقريباً: <b>${fmt(run)} م</b><br>تحقق الراحة 2×القائمة + النائمة = <b>${fmt(comfort,1)} سم</b> (المريح 60–65)<br>${verdict}`}
 stairs();
 
 /* PWA install */
