@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070604">
+<meta name="description" content="NEGM — تطبيق عام فخم: أدوات يومية، مهام، ملاحظات، وقسم عمارة فيه حاسبة تقسيم اللوحة والمقياس والمساحات.">
+<title>NEGM ✦ تطبيق نجم العام</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#070604;--panel:#12100b;--panel2:#1a1710;--gold:#d4af37;--gold2:#f5d97a;--gold3:#9a7b1e;--text:#f7f1dd;--muted:#b8ab86;--line:rgba(212,175,55,.28);--ok:#7ee2a8;--bad:#ff9a8a;--r:22px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:
+ radial-gradient(700px 420px at 85% -5%,rgba(212,175,55,.22),transparent 60%),
+ radial-gradient(600px 500px at 0% 35%,rgba(154,123,30,.14),transparent 60%),
+ radial-gradient(800px 600px at 50% 110%,rgba(212,175,55,.12),transparent 60%),
+ linear-gradient(180deg,#0b0905,#070604 40%,#050403)}
+body:after{content:"✦  ·  ✦     ·      ✦   ·    ✦        ·  ✦    ·     ✦      ·   ✦";position:fixed;inset:0;z-index:-1;color:rgba(245,217,122,.16);font-size:22px;letter-spacing:90px;line-height:130px;pointer-events:none;white-space:pre-wrap}
+a{color:var(--gold2)}
+.wrap{max-width:1080px;margin:auto;padding:18px 16px 110px}
+header.top{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:6px 2px 14px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 24px rgba(212,175,55,.45)}
+.brand b{letter-spacing:.35em;font-size:20px;background:linear-gradient(90deg,var(--gold3),var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{display:block;color:var(--muted);letter-spacing:.08em;margin-top:2px}
+.chip{border:1px solid var(--line);background:rgba(212,175,55,.08);color:var(--gold2);padding:8px 14px;border-radius:999px;font-size:13px}
+.hero{position:relative;border:1px solid var(--line);border-radius:32px;overflow:hidden;background:linear-gradient(160deg,rgba(26,23,16,.92),rgba(10,8,5,.96));box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(245,217,122,.25);padding:28px 22px;text-align:center}
+.hero:before{content:"";position:absolute;inset:10px;border:1px solid rgba(212,175,55,.18);border-radius:24px;pointer-events:none}
+.hero img.logo{width:min(320px,78vw);aspect-ratio:1;object-fit:contain;background:#000;border-radius:28px;border:3px solid var(--gold);box-shadow:0 0 0 10px rgba(212,175,55,.07),0 0 70px rgba(212,175,55,.5);animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+h1{margin:16px 0 4px;font-size:clamp(38px,9vw,72px);letter-spacing:.28em;line-height:1;background:linear-gradient(180deg,#fff3c4,var(--gold2) 35%,var(--gold) 60%,#7a5c12);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.hero .name{font-size:clamp(18px,4.5vw,26px);color:var(--text);font-weight:700}
+.hero p{color:var(--muted);max-width:640px;margin:12px auto 0;line-height:1.9;font-size:16px}
+.divider{display:flex;align-items:center;gap:14px;justify-content:center;margin:20px auto 4px;max-width:420px;color:var(--gold)}
+.divider:before,.divider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.stat{border:1px solid var(--line);border-radius:18px;padding:14px 8px;background:rgba(212,175,55,.05)}
+.stat b{display:block;font-size:24px;color:var(--gold2)}
+.stat span{color:var(--muted);font-size:13px}
+h2.sec{margin:34px 4px 6px;font-size:26px}
+h2.sec i{color:var(--gold);font-style:normal}
+.sub{color:var(--muted);margin:0 4px 16px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(165deg,var(--panel2),var(--panel));padding:20px 16px;cursor:pointer;transition:.25s;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 20px 44px rgba(0,0,0,.55),0 0 26px rgba(212,175,55,.22);outline:none}
+.card .ico{font-size:34px;display:block;margin-bottom:10px;filter:drop-shadow(0 4px 10px rgba(212,175,55,.35))}
+.card b{font-size:17px}
+.card p{color:var(--muted);font-size:13px;line-height:1.7;margin:6px 0 0}
+.panel{display:none;border:1px solid var(--line);border-radius:28px;background:linear-gradient(165deg,rgba(26,23,16,.97),rgba(12,10,6,.98));padding:24px 20px;margin-top:18px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.panel.open{display:block;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.panel h3{margin:0 0 4px;font-size:24px}
+.panel .hint{color:var(--muted);line-height:1.8;margin:0 0 16px;font-size:14px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+input,select,textarea{width:100%;background:#0a0805;border:1px solid var(--line);color:var(--text);border-radius:14px;padding:13px 14px;font-size:16px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(212,175,55,.55);border-color:var(--gold)}
+textarea{min-height:130px;resize:vertical;line-height:1.8}
+.btn{border:0;cursor:pointer;border-radius:999px;padding:13px 24px;font-size:16px;font-weight:800;font-family:inherit;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold3));color:#241a02;box-shadow:0 10px 26px rgba(212,175,55,.35);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(212,175,55,.45)}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--line);box-shadow:none}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.result{margin-top:18px;border:1px dashed rgba(212,175,55,.5);border-radius:18px;padding:18px;background:rgba(212,175,55,.06);line-height:2;font-size:16px}
+.result b{color:var(--gold2);font-size:20px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.presets button{cursor:pointer;border:1px solid var(--line);background:rgba(212,175,55,.07);color:var(--gold2);border-radius:999px;padding:9px 16px;font-family:inherit;font-size:14px}
+.presets button:hover{background:rgba(212,175,55,.18)}
+#boardPreview{margin-top:18px;background:#f4ecd8;border-radius:10px;padding:0;position:relative;box-shadow:0 18px 44px rgba(0,0,0,.5);overflow:hidden}
+#boardPreview .cell{position:absolute;border:2px solid #8a6d1c;background:linear-gradient(160deg,#fffaf0,#efe3c2);color:#5c4708;display:flex;align-items:center;justify-content:center;font-weight:800;border-radius:4px;text-align:center;padding:2px}
+.calc-display{background:#0a0805;border:1px solid var(--line);border-radius:16px;padding:18px;font-size:34px;text-align:left;direction:ltr;min-height:78px;word-break:break-all;color:var(--gold2)}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.keys button{padding:17px 0;font-size:20px;border-radius:16px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-family:inherit}
+.keys button:hover{border-color:var(--gold)}
+.keys button.op{color:var(--gold2);background:rgba(212,175,55,.1)}
+.keys button.eq{background:linear-gradient(180deg,var(--gold2),var(--gold3));color:#241a02;font-weight:900}
+.task{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:13px 16px;margin-top:10px;background:rgba(212,175,55,.04)}
+.task.done span{text-decoration:line-through;color:var(--muted)}
+.task span{flex:1;line-height:1.6}
+.task button{background:none;border:0;color:var(--bad);font-size:19px;cursor:pointer}
+.task input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
+.timer{font-size:clamp(52px,14vw,84px);text-align:center;direction:ltr;color:var(--gold2);font-weight:800;letter-spacing:.04em;margin:10px 0}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-top:14px}
+.sw{border-radius:16px;overflow:hidden;border:1px solid var(--line);cursor:pointer}
+.sw i{display:block;height:64px}
+.sw span{display:block;padding:9px;background:var(--panel);direction:ltr;text-align:center;font-size:14px}
+nav.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:flex;gap:4px;background:rgba(14,12,7,.92);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:7px;box-shadow:0 20px 50px rgba(0,0,0,.65);max-width:96vw}
+nav.bottom button{border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:13px;padding:10px 15px;border-radius:999px;cursor:pointer;white-space:nowrap}
+nav.bottom button.active{background:linear-gradient(180deg,var(--gold2),var(--gold3));color:#241a02;font-weight:900}
+footer{text-align:center;color:var(--muted);margin-top:44px;line-height:2;font-size:14px}
+footer b{color:var(--gold2);letter-spacing:.3em}
+.toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-90px);z-index:99;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241a02;font-weight:800;padding:13px 24px;border-radius:999px;transition:.35s;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:560px){.stats{grid-template-columns:repeat(3,1fr);gap:8px}.stat b{font-size:19px}nav.bottom button{padding:9px 11px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><img src="images/negm-emblem.jpg" alt="NEGM"><div><b>NEGM</b><small>تطبيق نجم العام ✦ Ahmed Farid</small></div></div>
+  <span class="chip" id="clock">--:--</span>
+</header>
+
+<section class="hero" id="home">
+  <img class="logo" src="images/negm-logo-main.jpg" alt="شعار NEGM">
+  <h1>NEGM</h1>
+  <div class="name">أحمد فريد ✦ Ahmed Farid</div>
+  <div class="divider">✦</div>
+  <p>تطبيق عام لكل حاجة، بشكل يليق باسم نجم. أدوات يومية سريعة، مهام وملاحظات محفوظة على موبايلك، وقسم عمارة كامل جواه — من تقسيم اللوحة لحد المقياس والمساحات.</p>
+  <div class="stats">
+    <div class="stat"><b>10+</b><span>أداة شغالة</span></div>
+    <div class="stat"><b>24 ساعة</b><span>معاك دايماً</span></div>
+    <div class="stat"><b>✦</b><span>هوية NEGM</span></div>
+  </div>
+  <div class="btns" style="justify-content:center">
+    <button class="btn" id="installBtn" hidden>📲 ثبّت التطبيق على موبايلك</button>
+    <button class="btn ghost" onclick="go('arch')">📐 جرّب تقسيم اللوحة</button>
+  </div>
+</section>
+
+<h2 class="sec" id="tools"><i>✦</i> أدوات عامة</h2>
+<p class="sub">كل اللي تحتاجه في يومك، في مكان واحد وبشكل فخم.</p>
+<div class="grid">
+  <div class="card" tabindex="0" onclick="openPanel('p-calc')"><span class="ico">🧮</span><b>آلة حاسبة</b><p>حسابات سريعة بأزرار كبيرة واضحة.</p></div>
+  <div class="card" tabindex="0" onclick="openPanel('p-convert')"><span class="ico">🔁</span><b>محول وحدات</b><p>طول ووزن وحرارة ومساحة.</p></div>
+  <div class="card" tabindex="0" onclick="openPanel('p-percent')"><span class="ico">％</span><b>النسبة والخصم</b><p>خصم، ضريبة، ونسبة من رقم.</p></div>
+  <div class="card" tabindex="0" onclick="openPanel('p-timer')"><span class="ico">⏱️</span><b>مؤقت وستوب واتش</b><p>للمذاكرة والرسم والتمرين.</p></div>
+  <div class="card" tabindex="0" onclick="openPanel('p-notes')"><span class="ico">📝</span><b>ملاحظاتي</b><p>اكتب واحفظ، بتفضل على موبايلك.</p></div>
+  <div class="card" tabindex="0" onclick="openPanel('p-tasks')"><span class="ico">✅</span><b>مهامي</b><p>قائمة مهام يومية بعلامة إنجاز.</p></div>
+  <div class="card" tabindex="0" onclick="openPanel('p-colors')"><span class="ico">🎨</span><b>لوحة ألوان</b><p>ألوان جاهزة، دوس للنسخ.</p></div>
+  <div class="card" tabindex="0" onclick="openPanel('p-age')"><span class="ico">🎂</span><b>حاسبة العمر</b><p>عمرك بالسنين والشهور والأيام.</p></div>
+</div>
+
+<!-- CALCULATOR -->
+<section class="panel" id="p-calc"><h3>🧮 آلة حاسبة</h3><p class="hint">دوس الأرقام والعمليات، و= للنتيجة.</p>
+<div class="calc-display" id="calcDisp">0</div>
+<div class="keys" id="calcKeys"></div></section>
+
+<!-- CONVERTER -->
+<section class="panel" id="p-convert"><h3>🔁 محول وحدات</h3><p class="hint">اختار النوع واكتب الرقم، التحويل فوري.</p>
+<div class="row">
+<div><label>النوع</label><select id="convType" onchange="convert()"><option value="len">طول</option><option value="w">وزن</option><option value="temp">حرارة</option><option value="area">مساحة</option></select></div>
+<div><label>القيمة</label><input id="convVal" type="number" value="100" oninput="convert()"></div>
+<div><label>من</label><select id="convFrom" onchange="convert()"></select></div>
+<div><label>إلى</label><select id="convTo" onchange="convert()"></select></div>
+</div><div class="result" id="convOut"></div></section>
+
+<!-- PERCENT -->
+<section class="panel" id="p-percent"><h3>％ النسبة والخصم</h3><p class="hint">احسب الخصم والسعر النهائي، أو نسبة من أي رقم.</p>
+<div class="row">
+<div><label>السعر / الرقم</label><input id="pcNum" type="number" value="1000" oninput="percent()"></div>
+<div><label>النسبة %</label><input id="pcPct" type="number" value="20" oninput="percent()"></div>
+</div><div class="result" id="pcOut"></div></section>
+
+<!-- TIMER -->
+<section class="panel" id="p-timer"><h3>⏱️ مؤقت وستوب واتش</h3><p class="hint">حط الدقائق وابدأ، أو شغّل الستوب واتش.</p>
+<div class="timer" id="timerDisp">00:00</div>
+<div class="row"><div><label>دقائق المؤقت</label><input id="timerMin" type="number" value="25" min="1"></div></div>
+<div class="btns">
+<button class="btn" onclick="startCountdown()">▶ ابدأ المؤقت</button>
+<button class="btn ghost" onclick="startStopwatch()">ستوب واتش</button>
+<button class="btn ghost" onclick="stopTimer()">⏸ وقّف</button>
+<button class="btn ghost" onclick="resetTimer()">↺ صفر</button>
+</div></section>
+
+<!-- NOTES -->
+<section class="panel" id="p-notes"><h3>📝 ملاحظاتي</h3><p class="hint">بتتحفظ تلقائياً على موبايلك بس، محدش بيشوفها غيرك.</p>
+<textarea id="notes" placeholder="اكتب ملاحظاتك هنا يا نجم..."></textarea>
+<div class="btns"><button class="btn ghost" onclick="copyNotes()">📋 انسخ الملاحظات</button></div></section>
+
+<!-- TASKS -->
+<section class="panel" id="p-tasks"><h3>✅ مهامي</h3><p class="hint">ضيف مهمة وعلّم عليها لما تخلصها.</p>
+<div class="row" style="grid-template-columns:1fr auto">
+<div><input id="taskIn" placeholder="مهمة جديدة..." onkeydown="if(event.key==='Enter')addTask()"></div>
+<button class="btn" onclick="addTask()">＋ ضيف</button></div>
+<div id="taskList"></div></section>
+
+<!-- COLORS -->
+<section class="panel" id="p-colors"><h3>🎨 لوحة ألوان</h3><p class="hint">دوس على أي لون عشان تنسخ الكود بتاعه.</p>
+<div class="swatches" id="swatches"></div></section>
+
+<!-- AGE -->
+<section class="panel" id="p-age"><h3>🎂 حاسبة العمر</h3><p class="hint">اختار تاريخ ميلادك.</p>
+<div class="row"><div><label>تاريخ الميلاد</label><input id="dob" type="date" onchange="age()"></div></div>
+<div class="result" id="ageOut">اختار التاريخ وهيظهر عمرك هنا.</div></section>
+
+<h2 class="sec" id="arch"><i>✦</i> قسم العمارة</h2>
+<p class="sub">أدوات الرسم والحساب اللي بتوفّر عليك وقت في اللوحة والمشروع.</p>
+<div class="grid">
+  <div class="card" tabindex="0" onclick="openPanel('p-board')"><span class="ico">📐</span><b>تقسيم اللوحة</b><p>كام رسمة؟ وكل رسمة مقاسها كام؟ مع معاينة مرسومة.</p></div>
+  <div class="card" tabindex="0" onclick="openPanel('p-scale')"><span class="ico">📏</span><b>حاسبة المقياس</b><p>من الحقيقي للرسم والعكس، 1:50 و1:100 وغيرها.</p></div>
+  <div class="card" tabindex="0" onclick="openPanel('p-area')"><span class="ico">⬛</span><b>المساحات</b><p>مستطيل، مثلث، دايرة، وأوضة كاملة.</p></div>
+  <div class="card" tabindex="0" onclick="openPanel('p-stairs')"><span class="ico">🪜</span><b>حاسبة السلم</b><p>عدد الدرجات وارتفاع وعرض الدرجة.</p></div>
+</div>
+
+<!-- BOARD DIVIDER -->
+<section class="panel" id="p-board"><h3>📐 تقسيم اللوحة</h3>
+<p class="hint">قولّي مقاس اللوحة وعايز ترسم فيها كام رسمة، وأنا أقولك كل رسمة تاخد كام × كام وتتوزع إزاي، مع صورة للتقسيمة.</p>
+<div class="presets">
+<button onclick="preset(100,70)">فرخ 100×70</button>
+<button onclick="preset(70,50)">نص فرخ 70×50</button>
+<button onclick="preset(50,35)">ربع فرخ 50×35</button>
+<button onclick="preset(42,29.7)">A3</button>
+<button onclick="preset(29.7,21)">A4</button>
+<button onclick="preset(30,20)">20×30</button>
+</div>
+<div class="row">
+<div><label>عرض اللوحة (سم)</label><input id="bw" type="number" value="70" min="1" step="0.1" oninput="board()"></div>
+<div><label>طول اللوحة (سم)</label><input id="bh" type="number" value="50" min="1" step="0.1" oninput="board()"></div>
+<div><label>عدد الرسومات</label><input id="bn" type="number" value="6" min="1" max="60" oninput="board()"></div>
+<div><label>هامش حوالين اللوحة (سم)</label><input id="bm" type="number" value="2" min="0" step="0.5" oninput="board()"></div>
+<div><label>مسافة بين الرسومات (سم)</label><input id="bg" type="number" value="2" min="0" step="0.5" oninput="board()"></div>
+</div>
+<div class="result" id="boardOut"></div>
+<div id="boardPreview"></div>
+</section>
+
+<!-- SCALE -->
+<section class="panel" id="p-scale"><h3>📏 حاسبة المقياس</h3><p class="hint">المقاس الحقيقي بالمتر يبقى كام سم على اللوحة؟</p>
+<div class="row">
+<div><label>المقياس 1 :</label><input id="sc" type="number" value="100" min="1" oninput="scaleCalc()"></div>
+<div><label>المقاس الحقيقي (متر)</label><input id="scReal" type="number" value="5" step="0.1" oninput="scaleCalc()"></div>
+<div><label>أو مقاس على اللوحة (سم)</label><input id="scDraw" type="number" value="5" step="0.1" oninput="scaleCalc()"></div>
+</div><div class="result" id="scaleOut"></div></section>
+
+<!-- AREA -->
+<section class="panel" id="p-area"><h3>⬛ المساحات</h3><p class="hint">اختار الشكل وحط المقاسات بالمتر.</p>
+<div class="row">
+<div><label>الشكل</label><select id="arShape" onchange="areaCalc()"><option value="rect">مستطيل / أوضة</option><option value="tri">مثلث</option><option value="circ">دايرة</option></select></div>
+<div><label id="arL1">الطول (م)</label><input id="arA" type="number" value="4" step="0.1" oninput="areaCalc()"></div>
+<div><label id="arL2">العرض (م)</label><input id="arB" type="number" value="3" step="0.1" oninput="areaCalc()"></div>
+</div><div class="result" id="areaOut"></div></section>
+
+<!-- STAIRS -->
+<section class="panel" id="p-stairs"><h3>🪜 حاسبة السلم</h3><p class="hint">ارتفاع الدور من أرضية لأرضية، وهنحسب الدرجات المريحة.</p>
+<div class="row">
+<div><label>ارتفاع الدور (م)</label><input id="stH" type="number" value="3" step="0.05" oninput="stairs()"></div>
+<div><label>عرض الدرجة المطلوب (سم)</label><input id="stT" type="number" value="28" oninput="stairs()"></div>
+</div><div class="result" id="stairsOut"></div></section>
+
+<h2 class="sec" id="about"><i>✦</i> عن نجم</h2>
+<p class="sub">أحمد فريد — طالب هندسة عمارة، وصاحب NEGM ARCHIVE. التطبيق ده بيته الرقمي: أدواته ومهامه وشغله، بشكل يليق بيه.</p>
+<div class="grid">
+  <a class="card" style="text-decoration:none;color:inherit" href="https://negm-arch.github.io/negm-personal/" target="_blank" rel="noopener"><span class="ico">🌐</span><b>موقع NEGM</b><p>الموقع الشخصي والأعمال والألعاب المعمارية.</p></a>
+  <a class="card" style="text-decoration:none;color:inherit" href="https://t.me/data1st_bot" target="_blank" rel="noopener"><span class="ico">🤖</span><b>NEGM ARCHIVE</b><p>بوت داتا عمارة الأزهر على تيليجرام.</p></a>
+  <a class="card" style="text-decoration:none;color:inherit" href="https://t.me/arch_azhar" target="_blank" rel="noopener"><span class="ico">📢</span><b>قناة الإعلانات</b><p>إعلانات قسم هندسة العمارة.</p></a>
+  <a class="card" style="text-decoration:none;color:inherit" href="https://negm-arch.github.io/negm-personal/games/" target="_blank" rel="noopener"><span class="ico">🎮</span><b>ألعاب NEGM</b><p>ابني الفيلا وألعاب معمارية تانية.</p></a>
+</div>
+
+<footer><b>NEGM</b><br>✦ صُنع باسم نجم ✦<br>Ahmed Farid — Architecture Engineer</footer>
+</div>
+
+<nav class="bottom">
+<button class="active" onclick="go('home',this)">⌂ الرئيسية</button>
+<button onclick="go('tools',this)">✦ الأدوات</button>
+<button onclick="go('arch',this)">📐 عمارة</button>
+<button onclick="openPanel('p-tasks');go('tools',this)">✅ مهامي</button>
+<button onclick="go('about',this)">👑 نجم</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>{const v=Number(n);if(!isFinite(v))return'—';return v.toLocaleString('en-US',{maximumFractionDigits:d})};
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
+function go(id,btn){document.getElementById(id).scrollIntoView({behavior:'smooth'});if(btn){document.querySelectorAll('nav.bottom button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}}
+function openPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open'));const p=$(id);p.classList.add('open');if(id==='p-board')requestAnimationFrame(board);setTimeout(()=>p.scrollIntoView({behavior:'smooth',block:'start'}),60)}
+setInterval(()=>{$('clock').textContent=new Date().toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})},1000);
+
+/* calculator — safe parser, no eval */
+let expr='';
+const keys=['C','⌫','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','='];
+$('calcKeys').innerHTML=keys.map(k=>`<button class="${'÷×−+%'.includes(k)?'op':k==='='?'eq':''}" ${k==='='?'style="grid-column:span 2"':''} onclick="calcKey('${k}')">${k}</button>`).join('');
+function calcKey(k){
+ if(k==='C')expr='';else if(k==='⌫')expr=expr.slice(0,-1);
+ else if(k==='='){const r=evalExpr(expr);expr=r===null?'':String(Math.round(r*1e10)/1e10);if(r===null)toast('العملية مش مظبوطة يا نجم')}
+ else expr+=k;
+ $('calcDisp').textContent=expr||'0';
+}
+function evalExpr(s){
+ s=s.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/%/g,'/100');
+ if(!/^[0-9+\-*/.() ]+$/.test(s)||!s.trim())return null;
+ let i=0;const peek=()=>s[i],eat=c=>{if(s[i]===c){i++;return true}return false};
+ function num(){let st=i;if(s[i]==='-'||s[i]==='+')i++;while(i<s.length&&/[0-9.]/.test(s[i]))i++;const v=parseFloat(s.slice(st,i));if(isNaN(v))throw 0;return v}
+ function factor(){if(eat('(')){const v=exprFn();if(!eat(')'))throw 0;return v}return num()}
+ function term(){let v=factor();while(peek()==='*'||peek()==='/'){const op=s[i++];const r=factor();v=op==='*'?v*r:v/r}return v}
+ function exprFn(){let v=term();while(peek()==='+'||peek()==='-'){const op=s[i++];const r=term();v=op==='+'?v+r:v-r}return v}
+ try{const v=exprFn();if(i<s.length||!isFinite(v))return null;return v}catch(e){return null}
+}
+
+/* converter */
+const UNITS={len:{'متر':1,'سم':.01,'مم':.001,'كم':1000,'بوصة':.0254,'قدم':.3048,'ياردة':.9144},
+w:{'كجم':1,'جرام':.001,'طن':1000,'رطل':.453592},
+area:{'م²':1,'سم²':.0001,'فدان':4200.83,'هكتار':10000,'قدم²':.092903}};
+function fillUnits(){const t=$('convType').value;
+ if(t==='temp'){$('convFrom').innerHTML=$('convTo').innerHTML=['مئوية °C','فهرنهايت °F','كلفن K'].map(u=>`<option>${u}</option>`).join('');$('convTo').selectedIndex=1}
+ else{const o=Object.keys(UNITS[t]).map(u=>`<option>${u}</option>`).join('');$('convFrom').innerHTML=o;$('convTo').innerHTML=o;$('convTo').selectedIndex=1}
+ convert()}
+function convert(){const t=$('convType').value,v=parseFloat($('convVal').value);if(isNaN(v)){$('convOut').textContent='اكتب رقم';return}
+ let r;
+ if(t==='temp'){const f=$('convFrom').value,to=$('convTo').value;let c=f.includes('C')?v:f.includes('F')?(v-32)*5/9:v-273.15;r=to.includes('C')?c:to.includes('F')?c*9/5+32:c+273.15}
+ else r=v*UNITS[t][$('convFrom').value]/UNITS[t][$('convTo').value];
+ $('convOut').innerHTML=`${fmt(v,4)} ${$('convFrom').value} = <b>${fmt(r,4)} ${$('convTo').value}</b>`}
+$('convType').addEventListener('change',fillUnits);fillUnits();
+
+function percent(){const n=parseFloat($('pcNum').value)||0,p=parseFloat($('pcPct').value)||0;
+ $('pcOut').innerHTML=`${fmt(p)}٪ من ${fmt(n)} = <b>${fmt(n*p/100)}</b><br>بعد الخصم: <b>${fmt(n-n*p/100)}</b> · بعد الزيادة: <b>${fmt(n+n*p/100)}</b>`}
+percent();
+
+/* timer */
+let tInt=null,tSec=0;
+function showT(){$('timerDisp').textContent=String(Math.floor(tSec/60)).padStart(2,'0')+':'+String(tSec%60).padStart(2,'0')}
+function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(d=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.25,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d+.3);o.start(a.currentTime+d);o.stop(a.currentTime+d+.32)})}catch(e){}if(navigator.vibrate)navigator.vibrate([300,150,300])}
+function startCountdown(){stopTimer();tSec=Math.max(1,parseFloat($('timerMin').value)||25)*60;showT();
+ tInt=setInterval(()=>{tSec--;showT();if(tSec<=0){stopTimer();tSec=0;showT();beep();toast('خلص الوقت يا نجم ⏰')}},1000)}
+function startStopwatch(){stopTimer();tSec=0;showT();tInt=setInterval(()=>{tSec++;showT()},1000)}
+function stopTimer(){clearInterval(tInt);tInt=null}
+function resetTimer(){stopTimer();tSec=0;showT()}
+
+/* notes + tasks (localStorage) */
+const notes=$('notes');notes.value=localStorage.getItem('negm-notes')||'';
+notes.addEventListener('input',()=>localStorage.setItem('negm-notes',notes.value));
+function copyNotes(){navigator.clipboard&&navigator.clipboard.writeText(notes.value);toast('اتنسخت الملاحظات 📋')}
+let tasks=JSON.parse(localStorage.getItem('negm-tasks')||'[]');
+function saveTasks(){localStorage.setItem('negm-tasks',JSON.stringify(tasks));renderTasks()}
+function renderTasks(){$('taskList').innerHTML=tasks.length?tasks.map((t,i)=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="tasks[${i}].done=this.checked;saveTasks()"><span>${t.text.replace(/</g,'&lt;')}</span><button onclick="tasks.splice(${i},1);saveTasks()" aria-label="حذف">✕</button></div>`).join(''):'<p class="hint" style="margin-top:14px">لسه مفيش مهام، ضيف أول مهمة يا نجم ✦</p>'}
+function addTask(){const v=$('taskIn').value.trim();if(!v)return;tasks.unshift({text:v,done:false});$('taskIn').value='';saveTasks();toast('اتضافت المهمة ✅')}
+renderTasks();
+
+/* colors */
+const COLORS=['#d4af37','#f5d97a','#070604','#1a1710','#f7f1dd','#a8d8e8','#63a8c9','#7ee2a8','#2e7d5b','#ff9a8a','#c0392b','#8e6cc8','#2c3e70','#e8c39e','#6b4226','#f2e3c6'];
+$('swatches').innerHTML=COLORS.map(c=>`<div class="sw" onclick="navigator.clipboard&&navigator.clipboard.writeText('${c}');toast('اتنسخ ${c} 🎨')"><i style="background:${c}"></i><span>${c}</span></div>`).join('');
+
+function age(){const v=$('dob').value;if(!v)return;const d=new Date(v),now=new Date();
+ let y=now.getFullYear()-d.getFullYear(),m=now.getMonth()-d.getMonth(),day=now.getDate()-d.getDate();
+ if(day<0){m--;day+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}if(m<0){y--;m+=12}
+ const days=Math.floor((now-d)/864e5);
+ $('ageOut').innerHTML=`عمرك <b>${y} سنة و${m} شهر و${day} يوم</b><br>يعني عشت ${fmt(days,0)} يوم ✦`}
+
+/* board divider */
+function preset(w,h){$('bw').value=w;$('bh').value=h;board()}
+function board(){
+ const W=parseFloat($('bw').value),H=parseFloat($('bh').value),n=Math.max(1,parseInt($('bn').value)||1),
+ m=Math.max(0,parseFloat($('bm').value)||0),g=Math.max(0,parseFloat($('bg').value)||0);
+ if(!(W>0&&H>0)){$('boardOut').textContent='حط مقاسات اللوحة';$('boardPreview').innerHTML='';return}
+ const uw=W-2*m,uh=H-2*m;
+ let best=null;
+ for(let cols=1;cols<=n;cols++){const rows=Math.ceil(n/cols);
+  const cw=(uw-g*(cols-1))/cols,ch=(uh-g*(rows-1))/rows;
+  if(cw<=0||ch<=0)continue;
+  const empty=rows*cols-n,aspect=Math.max(cw/ch,ch/cw);
+  const score=empty*3+Math.abs(aspect-1.35);
+  if(!best||score<best.score)best={cols,rows,cw,ch,empty,score}}
+ if(!best){$('boardOut').textContent='الهامش والمسافات أكبر من اللوحة، قلّلهم شوية';return}
+ const{cols,rows,cw,ch}=best;
+ $('boardOut').innerHTML=
+ `اللوحة <b>${fmt(W,1)} × ${fmt(H,1)} سم</b> تتقسم <b>${cols} عمود × ${rows} صف</b><br>`+
+ `كل رسمة مقاسها <b>${fmt(cw,1)} × ${fmt(ch,1)} سم</b>`+
+ (best.empty?`<br>هيتبقى ${best.empty} مكان فاضي — ينفع للعنوان أو اسمك وتوقيع NEGM ✦`:'<br>التقسيمة مليانة على القد بالظبط ✦')+
+ `<br>ابدأ من الهامش ${fmt(m,1)} سم، وسيب ${fmt(g,1)} سم بين كل رسمة والتانية.`;
+ const pv=$('boardPreview'),pw=pv.parentElement.clientWidth-40,scale=pw/W,ph=H*scale;
+ pv.style.width=pw+'px';pv.style.height=ph+'px';pv.innerHTML='';
+ let idx=0;
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){idx++;if(idx>n)break;
+  const d=document.createElement('div');d.className='cell';
+  d.style.left=(m+c*(cw+g))*scale+'px';d.style.top=(m+r*(ch+g))*scale+'px';
+  d.style.width=cw*scale+'px';d.style.height=ch*scale+'px';
+  d.style.fontSize=Math.max(10,Math.min(17,cw*scale/6))+'px';
+  d.textContent=idx+' · '+fmt(cw,1)+'×'+fmt(ch,1);pv.appendChild(d)}
+}
+window.addEventListener('resize',()=>{if($('p-board').classList.contains('open'))board()});
+board();
+
+function scaleCalc(){const s=parseFloat($('sc').value)||100,real=parseFloat($('scReal').value)||0,draw=parseFloat($('scDraw').value)||0;
+ $('scaleOut').innerHTML=`بمقياس 1:${fmt(s,0)}<br>${fmt(real)} متر حقيقي = <b>${fmt(real*100/s)} سم</b> على اللوحة<br>${fmt(draw)} سم على اللوحة = <b>${fmt(draw*s/100)} متر</b> حقيقي`}
+scaleCalc();
+
+function areaCalc(){const sh=$('arShape').value,a=parseFloat($('arA').value)||0,b=parseFloat($('arB').value)||0;
+ $('arL1').textContent=sh==='circ'?'نصف القطر (م)':'الطول (م)';
+ $('arL2').textContent=sh==='tri'?'الارتفاع (م)':'العرض (م)';
+ $('arB').parentElement.style.display=sh==='circ'?'none':'';
+ let area,per='';
+ if(sh==='rect'){area=a*b;per=` · المحيط ${fmt(2*(a+b))} م`}
+ else if(sh==='tri')area=a*b/2;else area=Math.PI*a*a;
+ $('areaOut').innerHTML=`المساحة = <b>${fmt(area)} م²</b>${per}`}
+areaCalc();
+
+function stairs(){const H=(parseFloat($('stH').value)||3)*100,t=parseFloat($('stT').value)||28;
+ let n=Math.round(H/17);if(n<1)n=1;const riser=H/n,run=(n-1)*t/100;
+ $('stairsOut').innerHTML=`عدد الدرجات: <b>${n} درجة</b><br>ارتفاع الدرجة (القائمة): <b>${fmt(riser,1)} سم</b> · عرضها (النائمة): <b>${fmt(t,0)} سم</b><br>طول قلبة السلم الأفقي تقريباً: <b>${fmt(run)} م</b><br>تحقق الراحة 2×القائمة + النائمة = ${fmt(2*riser+t,0)} سم (المريح 60–65)`}
+stairs();
+
+/* PWA install */
+let deferred=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installBtn').hidden=false});
+$('installBtn').addEventListener('click',async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('installBtn').hidden=true}});
+if(location.hash&&document.querySelector(location.hash))openPanel(location.hash.slice(1));
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
