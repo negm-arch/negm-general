@@ -94,7 +94,7 @@ textarea{min-height:130px;resize:vertical;line-height:1.8}
 .sw{border-radius:16px;overflow:hidden;border:1px solid var(--line);cursor:pointer}
 .sw i{display:block;height:64px}
 .sw span{display:block;padding:3px 8px 9px;background:var(--panel);direction:ltr;text-align:center;font-size:12px;color:var(--muted)}
-nav.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:flex;gap:4px;background:rgba(14,12,7,.92);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:7px;box-shadow:0 20px 50px rgba(0,0,0,.65);max-width:96vw}
+nav.bottom{overflow-x:auto;scrollbar-width:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:flex;gap:4px;background:rgba(14,12,7,.92);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:7px;box-shadow:0 20px 50px rgba(0,0,0,.65);max-width:96vw}
 nav.bottom button{border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:13px;padding:10px 15px;border-radius:999px;cursor:pointer;white-space:nowrap}
 nav.bottom button.active{background:linear-gradient(180deg,var(--gold2),var(--gold3));color:#241a02;font-weight:900}
 footer{text-align:center;color:var(--muted);margin-top:44px;line-height:2;font-size:14px}
@@ -109,8 +109,17 @@ footer b{color:var(--gold2);letter-spacing:.3em}
 .quick-colors{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .quick-colors button{width:42px;height:42px;border-radius:12px;border:2px solid rgba(255,255,255,.25);cursor:pointer}
 .quick-colors button.sel{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(212,175,55,.35)}
+.card.featured{grid-column:1/-1;border:2px solid var(--gold);background:linear-gradient(135deg,rgba(212,175,55,.28),rgba(26,23,16,.97) 55%);box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 34px rgba(212,175,55,.35);position:relative}
+.card.featured .ico{font-size:44px}
+.card.featured b{font-size:22px;color:var(--gold2)}
+.card.featured p{font-size:15px;color:var(--text)}
+.badge{position:absolute;top:14px;inset-inline-end:14px;background:linear-gradient(180deg,var(--gold2),var(--gold3));color:#241a02;font-weight:900;font-size:12px;padding:5px 12px;border-radius:999px}
+.color-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.color-pager .page-info{color:var(--gold2);font-weight:800;font-size:14px;text-align:center;flex:1;min-width:130px}
+.color-pager .btn{padding:12px 20px}
+.color-pager .btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
 .mode-btn.active{background:linear-gradient(180deg,var(--gold2),var(--gold3));color:#241a02;border-color:transparent}
-@media(max-width:560px){.stats{grid-template-columns:repeat(3,1fr);gap:8px}.stat b{font-size:19px}nav.bottom button{padding:9px 11px;font-size:12px}}
+@media(max-width:560px){.stats{grid-template-columns:repeat(3,1fr);gap:8px}.stat b{font-size:19px}nav.bottom button{padding:8px 7px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -126,7 +135,7 @@ footer b{color:var(--gold2);letter-spacing:.3em}
   <h1>NEGM</h1>
   <div class="name">أحمد فريد ✦ Ahmed Farid</div>
   <div class="divider">✦</div>
-  <p>تطبيق عام لكل حاجة، بشكل يليق باسم نجم. أدوات يومية سريعة، مهام وملاحظات محفوظة على موبايلك، وقسم عمارة كامل جواه — من تقسيم اللوحة لحد المقياس والمساحات.</p>
+  <p>تطبيق عام لكل حاجة، بشكل يليق باسم نجم. أدوات يومية سريعة، مهام وملاحظات محفوظة على موبايلك، وقسم عمارة كامل جواه — من تلوين واجهة الفيلا بالضل وتقسيم اللوحة لحد المقياس والمساحات.</p>
   <div class="stats">
     <div class="stat"><b>10+</b><span>أداة شغالة</span></div>
     <div class="stat"><b>24 ساعة</b><span>معاك دايماً</span></div>
@@ -134,6 +143,7 @@ footer b{color:var(--gold2);letter-spacing:.3em}
   </div>
   <div class="btns" style="justify-content:center">
     <button class="btn" id="installBtn" hidden>📲 ثبّت التطبيق على موبايلك</button>
+    <button class="btn" onclick="openPanel('p-paint')">🖌️ لوّن واجهة فيلا بالضل</button>
     <button class="btn ghost" onclick="go('arch')">📐 جرّب تقسيم اللوحة</button>
   </div>
 </section>
@@ -196,10 +206,15 @@ footer b{color:var(--gold2);letter-spacing:.3em}
 <div id="taskList"></div></section>
 
 <!-- COLORS -->
-<section class="panel" id="p-colors"><h3>🎨 لوحة ألوان كبيرة</h3><p class="hint">مئات الألوان بدرجاتها. ابحث بالاسم أو الكود، وفلتر حسب العيلة، ودوس على أي لون عشان تنسخ كوده.</p>
-<div class="color-tools"><div><label>ابحث عن لون</label><input id="colorSearch" placeholder="مثال: بيج، أزرق، #d4af37" oninput="renderColors()"></div><div class="color-count" id="colorCount"></div></div>
+<section class="panel" id="p-colors"><h3>🎨 لوحة ألوان كبيرة</h3><p class="hint">بنعرض شوية ألوان بس في كل صفحة عشان الصفحة متبقاش زحمة. دوس «اظهر أكتر» عشان تنقل للصفحة اللي بعدها، وابحث أو فلتر، ودوس على أي لون عشان تنسخ كوده.</p>
+<div class="color-tools"><div><label>ابحث عن لون</label><input id="colorSearch" placeholder="مثال: بيج، أزرق، #d4af37" oninput="renderColors(true)"></div><div class="color-count" id="colorCount"></div></div>
 <div class="presets" id="colorFilters" style="margin-top:14px"></div>
-<div class="swatches" id="swatches"></div></section>
+<div class="swatches" id="swatches"></div>
+<div class="color-pager">
+<button class="btn ghost" id="colorPrev" onclick="colorGo(-1)">‹ السابق</button>
+<div class="page-info" id="colorPageInfo"></div>
+<button class="btn" id="colorNext" onclick="colorGo(1)">اظهر أكتر — التالي ›</button>
+</div></section>
 
 <!-- AGE -->
 <section class="panel" id="p-age"><h3>🎂 حاسبة العمر</h3><p class="hint">اختار تاريخ ميلادك.</p>
@@ -209,11 +224,11 @@ footer b{color:var(--gold2);letter-spacing:.3em}
 <h2 class="sec" id="arch"><i>✦</i> قسم العمارة</h2>
 <p class="sub">أدوات الرسم والحساب اللي بتوفّر عليك وقت في اللوحة والمشروع.</p>
 <div class="grid">
+  <div class="card featured" tabindex="0" onclick="openPanel('p-paint')"><span class="badge">✨ جديد</span><span class="ico">🖌️🎨</span><b>ملوّن الواجهات والفيلا</b><p>ارفع صورة واجهة الفيلا والتطبيق يلونها لوحده بأفضل ألوان ويرمي الضل، أو جرّب ولوّن بنفسك بالفرشة والدلو وبعدين نزّلها.</p></div>
   <div class="card" tabindex="0" onclick="openPanel('p-board')"><span class="ico">📐</span><b>تقسيم اللوحة</b><p>كام رسمة؟ وكل رسمة مقاسها كام؟ مع معاينة مرسومة.</p></div>
   <div class="card" tabindex="0" onclick="openPanel('p-scale')"><span class="ico">📏</span><b>حاسبة المقياس</b><p>من الحقيقي للرسم والعكس، 1:50 و1:100 وغيرها.</p></div>
   <div class="card" tabindex="0" onclick="openPanel('p-area')"><span class="ico">⬛</span><b>المساحات</b><p>مستطيل، مثلث، دايرة، وأوضة كاملة.</p></div>
   <div class="card" tabindex="0" onclick="openPanel('p-stairs')"><span class="ico">🪜</span><b>حاسبة السلم</b><p>عدد الدرجات وارتفاع وعرض الدرجة.</p></div>
-  <div class="card" tabindex="0" onclick="openPanel('p-paint')"><span class="ico">🖌️</span><b>ملوّن الواجهات</b><p>ارفع واجهة، التطبيق يلونها بالضل أو لوّن بنفسك.</p></div>
 </div>
 
 <!-- BOARD DIVIDER -->
@@ -327,6 +342,7 @@ footer b{color:var(--gold2);letter-spacing:.3em}
 <nav class="bottom">
 <button class="active" onclick="go('home',this)">⌂ الرئيسية</button>
 <button onclick="go('tools',this)">✦ الأدوات</button>
+<button onclick="openPanel('p-paint')">🖌️ الملون</button>
 <button onclick="go('arch',this)">📐 عمارة</button>
 <button onclick="openPanel('p-tasks');go('tools',this)">✅ مهامي</button>
 <button onclick="go('about',this)">👑 نجم</button>
@@ -421,14 +437,23 @@ COLOR_FAMILIES.forEach(([name,h])=>{
  ['ماهوجني 18','#e8c39e'],['شوكولاتة 92','#6b4226'],['منت بلو 143','#a8d8e8'],['أزرق مسبح','#63c7e8'],
  ['أخضر زرع','#58a05c'],['طوبي','#b65c38'],['حجر رملي','#d9c49a'],['رخام أبيض','#f7f7f2']]
  .forEach(([name,hex])=>COLORS.push({name,family:'مفضلة للعمارة',hex}));
-let colorFamily='الكل';
+let colorFamily='الكل',colorPage=0;const COLOR_PAGE_SIZE=24;
 const families=['الكل','مفضلة للعمارة',...COLOR_FAMILIES.map(f=>f[0]),'رمادي','بيج ورملي'];
-$('colorFilters').innerHTML=families.map(f=>`<button onclick="colorFamily='${f}';renderColors()">${f}</button>`).join('');
-function renderColors(){
+$('colorFilters').innerHTML=families.map(f=>`<button onclick="colorFamily='${f}';renderColors(true)">${f}</button>`).join('');
+function colorGo(dir){colorPage+=dir;renderColors();$('p-colors').scrollIntoView({behavior:'smooth',block:'start'})}
+function renderColors(reset){
+ if(reset)colorPage=0;
  const q=($('colorSearch').value||'').trim().toLowerCase();
  const list=COLORS.filter(c=>(colorFamily==='الكل'||c.family===colorFamily)&&(!q||c.name.includes(q)||c.hex.includes(q)));
+ const pages=Math.max(1,Math.ceil(list.length/COLOR_PAGE_SIZE));
+ colorPage=Math.min(Math.max(0,colorPage),pages-1);
+ const start=colorPage*COLOR_PAGE_SIZE,page=list.slice(start,start+COLOR_PAGE_SIZE);
  $('colorCount').textContent=list.length+' لون';
- $('swatches').innerHTML=list.map(c=>`<div class="sw" title="${c.name} ${c.hex}" onclick="navigator.clipboard&&navigator.clipboard.writeText('${c.hex}');toast('اتنسخ ${c.name} ${c.hex} 🎨')"><i style="background:${c.hex}"></i><b>${c.name}</b><span>${c.hex}</span></div>`).join('')||'<p class="hint">مفيش لون مطابق، جرّب كلمة تانية.</p>';
+ $('colorPageInfo').textContent=list.length?`صفحة ${colorPage+1} من ${pages} · عرض ${start+1}–${start+page.length} من ${list.length}`:'مفيش ألوان';
+ $('colorPrev').disabled=colorPage<=0;
+ $('colorNext').disabled=colorPage>=pages-1;
+ $('colorNext').textContent=colorPage>=pages-1?'خلصت الألوان ✓':'اظهر أكتر — التالي ›';
+ $('swatches').innerHTML=page.map(c=>`<div class="sw" title="${c.name} ${c.hex}" onclick="navigator.clipboard&&navigator.clipboard.writeText('${c.hex}');toast('اتنسخ ${c.name} ${c.hex} 🎨')"><i style="background:${c.hex}"></i><b>${c.name}</b><span>${c.hex}</span></div>`).join('')||'<p class="hint">مفيش لون مطابق، جرّب كلمة تانية.</p>';
 }
 renderColors();
 
