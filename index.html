@@ -83,10 +83,17 @@ textarea{min-height:130px;resize:vertical;line-height:1.8}
 .task button{background:none;border:0;color:var(--bad);font-size:19px;cursor:pointer}
 .task input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
 .timer{font-size:clamp(52px,14vw,84px);text-align:center;direction:ltr;color:var(--gold2);font-weight:800;letter-spacing:.04em;margin:10px 0}
-.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-top:14px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:14px}
+.color-tools{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+.color-count{color:var(--gold2);font-weight:800;padding:13px 4px;white-space:nowrap}
+.sw b{display:block;padding:8px 8px 0;background:var(--panel);font-size:13px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.margin-box{border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px;background:rgba(212,175,55,.04)}
+.margin-box h4{margin:0 0 12px;color:var(--gold2);font-size:17px}
+.margin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:560px){.margin-grid{grid-template-columns:repeat(2,1fr)}.color-tools{grid-template-columns:1fr}.color-count{padding:0}}
 .sw{border-radius:16px;overflow:hidden;border:1px solid var(--line);cursor:pointer}
 .sw i{display:block;height:64px}
-.sw span{display:block;padding:9px;background:var(--panel);direction:ltr;text-align:center;font-size:14px}
+.sw span{display:block;padding:3px 8px 9px;background:var(--panel);direction:ltr;text-align:center;font-size:12px;color:var(--muted)}
 nav.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:flex;gap:4px;background:rgba(14,12,7,.92);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:7px;box-shadow:0 20px 50px rgba(0,0,0,.65);max-width:96vw}
 nav.bottom button{border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:13px;padding:10px 15px;border-radius:999px;cursor:pointer;white-space:nowrap}
 nav.bottom button.active{background:linear-gradient(180deg,var(--gold2),var(--gold3));color:#241a02;font-weight:900}
@@ -131,7 +138,7 @@ footer b{color:var(--gold2);letter-spacing:.3em}
   <div class="card" tabindex="0" onclick="openPanel('p-timer')"><span class="ico">⏱️</span><b>مؤقت وستوب واتش</b><p>للمذاكرة والرسم والتمرين.</p></div>
   <div class="card" tabindex="0" onclick="openPanel('p-notes')"><span class="ico">📝</span><b>ملاحظاتي</b><p>اكتب واحفظ، بتفضل على موبايلك.</p></div>
   <div class="card" tabindex="0" onclick="openPanel('p-tasks')"><span class="ico">✅</span><b>مهامي</b><p>قائمة مهام يومية بعلامة إنجاز.</p></div>
-  <div class="card" tabindex="0" onclick="openPanel('p-colors')"><span class="ico">🎨</span><b>لوحة ألوان</b><p>ألوان جاهزة، دوس للنسخ.</p></div>
+  <div class="card" tabindex="0" onclick="openPanel('p-colors')"><span class="ico">🎨</span><b>لوحة ألوان</b><p>مئات الألوان بدرجاتها، بحث وفلترة ونسخ.</p></div>
   <div class="card" tabindex="0" onclick="openPanel('p-age')"><span class="ico">🎂</span><b>حاسبة العمر</b><p>عمرك بالسنين والشهور والأيام.</p></div>
 </div>
 
@@ -180,7 +187,9 @@ footer b{color:var(--gold2);letter-spacing:.3em}
 <div id="taskList"></div></section>
 
 <!-- COLORS -->
-<section class="panel" id="p-colors"><h3>🎨 لوحة ألوان</h3><p class="hint">دوس على أي لون عشان تنسخ الكود بتاعه.</p>
+<section class="panel" id="p-colors"><h3>🎨 لوحة ألوان كبيرة</h3><p class="hint">مئات الألوان بدرجاتها. ابحث بالاسم أو الكود، وفلتر حسب العيلة، ودوس على أي لون عشان تنسخ كوده.</p>
+<div class="color-tools"><div><label>ابحث عن لون</label><input id="colorSearch" placeholder="مثال: بيج، أزرق، #d4af37" oninput="renderColors()"></div><div class="color-count" id="colorCount"></div></div>
+<div class="presets" id="colorFilters" style="margin-top:14px"></div>
 <div class="swatches" id="swatches"></div></section>
 
 <!-- AGE -->
@@ -212,9 +221,17 @@ footer b{color:var(--gold2);letter-spacing:.3em}
 <div><label>عرض اللوحة (سم)</label><input id="bw" type="number" value="70" min="1" step="0.1" oninput="board()"></div>
 <div><label>طول اللوحة (سم)</label><input id="bh" type="number" value="50" min="1" step="0.1" oninput="board()"></div>
 <div><label>عدد الرسومات</label><input id="bn" type="number" value="6" min="1" max="60" oninput="board()"></div>
-<div><label>هامش حوالين اللوحة (سم)</label><input id="bm" type="number" value="2" min="0" step="0.5" oninput="board()"></div>
 <div><label>مسافة بين الرسومات (سم)</label><input id="bg" type="number" value="2" min="0" step="0.5" oninput="board()"></div>
 </div>
+<div class="margin-box"><h4>📏 هوامش اللوحة — كل جهة لوحدها (سم)</h4>
+<div class="margin-grid">
+<div><label>⬆️ هامش من فوق</label><input id="bmT" type="number" value="3" min="0" step="0.5" oninput="board()"></div>
+<div><label>⬇️ هامش من تحت</label><input id="bmB" type="number" value="2" min="0" step="0.5" oninput="board()"></div>
+<div><label>➡️ هامش من اليمين</label><input id="bmR" type="number" value="2" min="0" step="0.5" oninput="board()"></div>
+<div><label>⬅️ هامش من الشمال</label><input id="bmL" type="number" value="2" min="0" step="0.5" oninput="board()"></div>
+</div>
+<div class="btns"><button class="btn ghost" onclick="equalMargins()">خلي الهوامش كلها قد بعض</button></div>
+<p class="hint" style="margin:12px 0 0">سيب فوق أكبر لو هتكتب عنوان، وتحت أكبر لو هتكتب اسمك وتوقيع NEGM.</p></div>
 <div class="result" id="boardOut"></div>
 <div id="boardPreview"></div>
 </section>
@@ -330,9 +347,37 @@ function renderTasks(){$('taskList').innerHTML=tasks.length?tasks.map((t,i)=>`<d
 function addTask(){const v=$('taskIn').value.trim();if(!v)return;tasks.unshift({text:v,done:false});$('taskIn').value='';saveTasks();toast('اتضافت المهمة ✅')}
 renderTasks();
 
-/* colors */
-const COLORS=['#d4af37','#f5d97a','#070604','#1a1710','#f7f1dd','#a8d8e8','#63a8c9','#7ee2a8','#2e7d5b','#ff9a8a','#c0392b','#8e6cc8','#2c3e70','#e8c39e','#6b4226','#f2e3c6'];
-$('swatches').innerHTML=COLORS.map(c=>`<div class="sw" onclick="navigator.clipboard&&navigator.clipboard.writeText('${c}');toast('اتنسخ ${c} 🎨')"><i style="background:${c}"></i><span>${c}</span></div>`).join('');
+/* colors — big named palette, generated shades + architecture favourites */
+function hslHex(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return '#'+[f(0),f(8),f(4)].map(v=>Math.round(255*v).toString(16).padStart(2,'0')).join('')}
+const COLOR_FAMILIES=[
+ ['أحمر',0],['برتقالي',28],['أصفر',48],['ليموني',75],['أخضر',130],['فيروزي',168],
+ ['سماوي',195],['أزرق',220],['كحلي',245],['بنفسجي',272],['وردي',325],['بني',24]];
+const SHADE_NAMES=['فاتح جداً','فاتح','هادي','أساسي','قوي','غامق','غامق جداً'];
+let COLORS=[];
+COLOR_FAMILIES.forEach(([name,h])=>{
+ [92,82,68,52,40,28,16].forEach((l,i)=>{
+  [42,72,96].forEach((sat,j)=>{
+   COLORS.push({name:`${name} ${SHADE_NAMES[i]}${j===0?' باهت':j===2?' صريح':''}`,family:name,hex:hslHex(h,sat,l)});
+  });
+ });
+});
+[['رمادي',0,0],['بيج ورملي',38,32]].forEach(([family,h,sat])=>{
+ [96,90,82,72,60,48,36,24,14,6].forEach((l,i)=>COLORS.push({name:`${family} ${i+1}`,family,hex:hslHex(h,sat,l)}));
+});
+[['دهبي NEGM','#d4af37'],['دهبي فاتح','#f5d97a'],['أسود فحمي','#070604'],['كريمي 112','#fff2cc'],
+ ['ماهوجني 18','#e8c39e'],['شوكولاتة 92','#6b4226'],['منت بلو 143','#a8d8e8'],['أزرق مسبح','#63c7e8'],
+ ['أخضر زرع','#58a05c'],['طوبي','#b65c38'],['حجر رملي','#d9c49a'],['رخام أبيض','#f7f7f2']]
+ .forEach(([name,hex])=>COLORS.push({name,family:'مفضلة للعمارة',hex}));
+let colorFamily='الكل';
+const families=['الكل','مفضلة للعمارة',...COLOR_FAMILIES.map(f=>f[0]),'رمادي','بيج ورملي'];
+$('colorFilters').innerHTML=families.map(f=>`<button onclick="colorFamily='${f}';renderColors()">${f}</button>`).join('');
+function renderColors(){
+ const q=($('colorSearch').value||'').trim().toLowerCase();
+ const list=COLORS.filter(c=>(colorFamily==='الكل'||c.family===colorFamily)&&(!q||c.name.includes(q)||c.hex.includes(q)));
+ $('colorCount').textContent=list.length+' لون';
+ $('swatches').innerHTML=list.map(c=>`<div class="sw" title="${c.name} ${c.hex}" onclick="navigator.clipboard&&navigator.clipboard.writeText('${c.hex}');toast('اتنسخ ${c.name} ${c.hex} 🎨')"><i style="background:${c.hex}"></i><b>${c.name}</b><span>${c.hex}</span></div>`).join('')||'<p class="hint">مفيش لون مطابق، جرّب كلمة تانية.</p>';
+}
+renderColors();
 
 function age(){const v=$('dob').value;if(!v)return;const d=new Date(v),now=new Date();
  let y=now.getFullYear()-d.getFullYear(),m=now.getMonth()-d.getMonth(),day=now.getDate()-d.getDate();
@@ -342,11 +387,14 @@ function age(){const v=$('dob').value;if(!v)return;const d=new Date(v),now=new D
 
 /* board divider */
 function preset(w,h){$('bw').value=w;$('bh').value=h;board()}
+function equalMargins(){const v=$('bmT').value;$('bmB').value=v;$('bmR').value=v;$('bmL').value=v;board();toast('الهوامش بقت قد بعض 📏')}
 function board(){
  const W=parseFloat($('bw').value),H=parseFloat($('bh').value),n=Math.max(1,parseInt($('bn').value)||1),
- m=Math.max(0,parseFloat($('bm').value)||0),g=Math.max(0,parseFloat($('bg').value)||0);
+ mT=Math.max(0,parseFloat($('bmT').value)||0),mB=Math.max(0,parseFloat($('bmB').value)||0),
+ mR=Math.max(0,parseFloat($('bmR').value)||0),mL=Math.max(0,parseFloat($('bmL').value)||0),
+ g=Math.max(0,parseFloat($('bg').value)||0);
  if(!(W>0&&H>0)){$('boardOut').textContent='حط مقاسات اللوحة';$('boardPreview').innerHTML='';return}
- const uw=W-2*m,uh=H-2*m;
+ const uw=W-mL-mR,uh=H-mT-mB;
  let best=null;
  for(let cols=1;cols<=n;cols++){const rows=Math.ceil(n/cols);
   const cw=(uw-g*(cols-1))/cols,ch=(uh-g*(rows-1))/rows;
@@ -360,13 +408,14 @@ function board(){
  `اللوحة <b>${fmt(W,1)} × ${fmt(H,1)} سم</b> تتقسم <b>${cols} عمود × ${rows} صف</b><br>`+
  `كل رسمة مقاسها <b>${fmt(cw,1)} × ${fmt(ch,1)} سم</b>`+
  (best.empty?`<br>هيتبقى ${best.empty} مكان فاضي — ينفع للعنوان أو اسمك وتوقيع NEGM ✦`:'<br>التقسيمة مليانة على القد بالظبط ✦')+
- `<br>ابدأ من الهامش ${fmt(m,1)} سم، وسيب ${fmt(g,1)} سم بين كل رسمة والتانية.`;
+ `<br>الهوامش: فوق ${fmt(mT,1)} · تحت ${fmt(mB,1)} · يمين ${fmt(mR,1)} · شمال ${fmt(mL,1)} سم.`+
+ `<br>ابدأ أول رسمة بعد ${fmt(mT,1)} سم من فوق و${fmt(mR,1)} سم من اليمين، وسيب ${fmt(g,1)} سم بين كل رسمة والتانية.`;
  const pv=$('boardPreview'),pw=pv.parentElement.clientWidth-40,scale=pw/W,ph=H*scale;
  pv.style.width=pw+'px';pv.style.height=ph+'px';pv.innerHTML='';
  let idx=0;
  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){idx++;if(idx>n)break;
   const d=document.createElement('div');d.className='cell';
-  d.style.left=(m+c*(cw+g))*scale+'px';d.style.top=(m+r*(ch+g))*scale+'px';
+  d.style.left=(mL+c*(cw+g))*scale+'px';d.style.top=(mT+r*(ch+g))*scale+'px';
   d.style.width=cw*scale+'px';d.style.height=ch*scale+'px';
   d.style.fontSize=Math.max(10,Math.min(17,cw*scale/6))+'px';
   d.textContent=idx+' · '+fmt(cw,1)+'×'+fmt(ch,1);pv.appendChild(d)}
