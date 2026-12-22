@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#221d16"/><stop offset="1" stop-color="#1a1712"/></linearGradient>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e8cd7a"/></marker>
+<marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f2e8d5"/></marker></defs>
+<rect width="400" height="300" fill="url(#bg)"/>
+<g font-family="'Segoe UI',Tahoma,'Noto Sans Arabic',sans-serif"><path d="M80 55 H320 V130 H185 V235 H80 Z" fill="#262019" stroke="#f2e8d5" stroke-width="6"/><circle cx="252" cy="182" r="40" fill="#8fb6c9" fill-opacity=".45" stroke="#e8cd7a" stroke-width="4"/><text x="200" y="100" font-size="16" fill="#f2e8d5" text-anchor="middle" font-weight="bold">جناح</text><text x="132" y="190" font-size="16" fill="#f2e8d5" text-anchor="middle" font-weight="bold">جناح</text><text x="252" y="188" font-size="15" fill="#e8cd7a" text-anchor="middle" font-weight="bold">فناء</text><line x1="80" y1="262" x2="320" y2="262" stroke="#e8cd7a" stroke-width="3" stroke-linecap="round" marker-end="url(#ar)"/>
+<text x="200" y="288" font-size="15" fill="#b3a586" text-anchor="middle" font-weight="bold">رسم بسيط بيشرح فكرة المشروع</text></g></svg>
