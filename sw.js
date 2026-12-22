@@ -1,4 +1,4 @@
-const CACHE = 'negm-general-v7';
+const CACHE = 'negm-general-v8';
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest',
   'images/negm-logo-main.jpg', 'images/negm-emblem.jpg',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
