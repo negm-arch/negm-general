@@ -119,6 +119,37 @@ footer b{color:var(--gold2);letter-spacing:.3em}
 .color-pager .btn{padding:12px 20px}
 .color-pager .btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
 .mode-btn.active{background:linear-gradient(180deg,var(--gold2),var(--gold3));color:#241a02;border-color:transparent}
+
+/* ===== NEGM sizes / symbols / terms ===== */
+.card.newcard{position:relative;border-color:var(--gold);background:linear-gradient(150deg,rgba(212,175,55,.20),var(--panel) 60%)}
+.card.newcard b{color:var(--gold2)}
+.card.newcard .ico{margin-top:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chips button{cursor:pointer;border:1px solid var(--line);background:rgba(212,175,55,.07);color:var(--gold2);border-radius:999px;padding:9px 15px;font-family:inherit;font-size:14px}
+.chips button.on{background:linear-gradient(180deg,var(--gold2),var(--gold3));color:#241a02;font-weight:900;border-color:transparent}
+.size-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.size-item{border:1px solid var(--line);border-radius:18px;padding:15px;background:linear-gradient(160deg,rgba(212,175,55,.08),rgba(212,175,55,.02))}
+.size-item h4{margin:0 0 8px;font-size:16px;color:var(--gold2)}
+.size-item .big{font-size:21px;font-weight:900;direction:ltr;text-align:right;color:var(--text)}
+.size-item .min{color:var(--muted);font-size:13px;margin-top:3px;line-height:1.7}
+.size-item .note{font-size:13.5px;line-height:1.75;margin-top:7px;color:#e8dcbb}
+.size-item .cat{font-size:11.5px;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:2px 9px;display:inline-block;margin-bottom:8px}
+.empty-msg{color:var(--muted);text-align:center;padding:26px 10px;line-height:1.9}
+.sym-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.sym{border:1px solid var(--line);border-radius:20px;padding:12px;background:linear-gradient(165deg,rgba(212,175,55,.10),rgba(0,0,0,.25));text-align:center}
+.sym .stage{background:linear-gradient(160deg,#f8f1dc,#e9dcba);border-radius:14px;padding:10px 6px;box-shadow:inset 0 0 0 1px rgba(138,109,28,.35)}
+.sym svg{width:100%;max-width:190px;height:auto;display:block;margin:auto;filter:drop-shadow(5px 7px 5px rgba(60,40,0,.45))}
+.sym h4{margin:11px 0 4px;font-size:16px;color:var(--gold2)}
+.sym .real{font-size:14px;line-height:1.8}
+.sym .board{font-size:13.5px;color:var(--muted);line-height:1.8}
+.sym .board b{color:var(--gold2);direction:ltr;display:inline-block}
+.term-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.term{border:1px solid var(--line);border-radius:18px;padding:15px;background:linear-gradient(160deg,rgba(212,175,55,.08),rgba(212,175,55,.02))}
+.term h4{margin:0;font-size:17px;color:var(--gold2)}
+.term .en{direction:ltr;text-align:right;color:var(--gold);font-size:13.5px;letter-spacing:.04em;margin:2px 0 7px}
+.term p{margin:0;font-size:14px;line-height:1.8;color:#e8dcbb}
+.count-line{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+.count-line b{color:var(--gold2)}
 @media(max-width:560px){.stats{grid-template-columns:repeat(3,1fr);gap:8px}.stat b{font-size:19px}nav.bottom button{padding:8px 7px;font-size:11px}}
 </style>
 </head>
@@ -137,7 +168,7 @@ footer b{color:var(--gold2);letter-spacing:.3em}
   <div class="divider">✦</div>
   <p>تطبيق عام لكل حاجة، بشكل يليق باسم نجم. أدوات يومية سريعة، مهام وملاحظات محفوظة على موبايلك، وقسم عمارة كامل جواه — من تلوين واجهة الفيلا بالضل وتقسيم اللوحة لحد المقياس والمساحات.</p>
   <div class="stats">
-    <div class="stat"><b>10+</b><span>أداة شغالة</span></div>
+    <div class="stat"><b>13+</b><span>أداة شغالة</span></div>
     <div class="stat"><b>24 ساعة</b><span>معاك دايماً</span></div>
     <div class="stat"><b>✦</b><span>هوية NEGM</span></div>
   </div>
@@ -224,12 +255,43 @@ footer b{color:var(--gold2);letter-spacing:.3em}
 <h2 class="sec" id="arch"><i>✦</i> قسم العمارة</h2>
 <p class="sub">أدوات الرسم والحساب اللي بتوفّر عليك وقت في اللوحة والمشروع.</p>
 <div class="grid">
+  <div class="card newcard" tabindex="0" onclick="openPanel('p-sizes')"><span class="badge">✨ جديد</span><span class="ico">📐🏠</span><b>مقاسات البيت والفراغات</b><p>مقاس كل حاجة جوه البيت: فراغات وأبواب وشبابيك وأثاث وسلالم وعربيات، بالمقاس الشائع والحد الأدنى المريح.</p></div>
+  <div class="card newcard" tabindex="0" onclick="openPanel('p-symbols')"><span class="badge">✨ جديد</span><span class="ico">🛋️✏️</span><b>رموز وأثاث المسقط</b><p>الفرش مرسوم ومتلوّن بالضل زي ما بيترسم في المسقط، ومقاسه الحقيقي وعلى اللوحة 1:50 و1:100.</p></div>
+  <div class="card newcard" tabindex="0" onclick="openPanel('p-terms')"><span class="badge">✨ جديد</span><span class="ico">📖🏛️</span><b>مصطلحات العمارة</b><p>أهم مصطلحات سنة أولى بالعربي والإنجليزي، وشرح كل مصطلح في سطر واحد بسيط.</p></div>
   <div class="card featured" tabindex="0" onclick="openPanel('p-paint')"><span class="badge">✨ جديد</span><span class="ico">🖌️🎨</span><b>ملوّن الواجهات والفيلا</b><p>ارفع صورة واجهة الفيلا والتطبيق يلونها لوحده بأفضل ألوان ويرمي الضل، أو جرّب ولوّن بنفسك بالفرشة والدلو وبعدين نزّلها.</p></div>
   <div class="card" tabindex="0" onclick="openPanel('p-board')"><span class="ico">📐</span><b>تقسيم اللوحة</b><p>كام رسمة؟ وكل رسمة مقاسها كام؟ مع معاينة مرسومة.</p></div>
   <div class="card" tabindex="0" onclick="openPanel('p-scale')"><span class="ico">📏</span><b>حاسبة المقياس</b><p>من الحقيقي للرسم والعكس، 1:50 و1:100 وغيرها.</p></div>
   <div class="card" tabindex="0" onclick="openPanel('p-area')"><span class="ico">⬛</span><b>المساحات</b><p>مستطيل، مثلث، دايرة، وأوضة كاملة.</p></div>
   <div class="card" tabindex="0" onclick="openPanel('p-stairs')"><span class="ico">🪜</span><b>حاسبة السلم</b><p>عدد الدرجات وارتفاع وعرض الدرجة.</p></div>
 </div>
+
+
+<!-- HOME SIZES -->
+<section class="panel" id="p-sizes"><h3>📐 مقاسات البيت والفراغات</h3>
+<p class="hint">مقاس كل حاجة جوه البيت في مكان واحد يا نجم: المقاس الشائع اللي ترسم بيه، والحد الأدنى المريح اللي ما تنزلش عنه، وملحوظة عملية لكل عنصر. ابحث بالعربي أو فلتر حسب النوع.</p>
+<div class="row" style="margin-bottom:14px"><div><label>ابحث عن أي حاجة</label><input id="sizeSearch" placeholder="مثال: سرير، باب، طرقة، بانيو…" oninput="renderSizes()"></div></div>
+<div class="chips" id="sizeChips"></div>
+<p class="count-line" id="sizeCount"></p>
+<div class="size-grid" id="sizeGrid"></div>
+</section>
+
+<!-- PLAN SYMBOLS -->
+<section class="panel" id="p-symbols"><h3>🛋️ رموز وأثاث المسقط</h3>
+<p class="hint">الفرش مرسوم ومتلوّن بالضل زي ما يبان في المسقط بالظبط. اختار مقياس اللوحة وكل رسمة هتقولك مقاسها الحقيقي ومقاسها على اللوحة بالسم.</p>
+<div class="chips" id="symScaleChips">
+<button data-scale="50" onclick="setSymScale(50)">مقياس 1:50</button>
+<button data-scale="100" class="on" onclick="setSymScale(100)">مقياس 1:100</button>
+</div>
+<div class="sym-grid" id="symGrid"></div>
+</section>
+
+<!-- ARCHITECTURE TERMS -->
+<section class="panel" id="p-terms"><h3>📖 مصطلحات العمارة</h3>
+<p class="hint">أهم مصطلحات العمارة لطالب سنة أولى، بالعربي والإنجليزي وشرح بسيط في سطر. ابحث بالعربي أو بالإنجليزي.</p>
+<div class="row" style="margin-bottom:14px"><div><label>ابحث عن مصطلح</label><input id="termSearch" placeholder="مثال: بسطة، كابولي، Plan, Section…" oninput="renderTerms()"></div></div>
+<p class="count-line" id="termCount"></p>
+<div class="term-grid" id="termGrid"></div>
+</section>
 
 <!-- BOARD DIVIDER -->
 <section class="panel" id="p-board"><h3>📐 تقسيم اللوحة</h3>
@@ -668,6 +730,161 @@ function downloadPaint(){
  toast('نزلت الصورة الملونة ⬇️');
 }
 demoFacade();
+
+
+/* ===== مقاسات البيت والفراغات ===== */
+const SIZE_CATS={all:'الكل',spaces:'فراغات',doors:'أبواب وشبابيك',sleep:'أثاث نوم',living:'معيشة',kitchen:'مطبخ',bath:'حمام',move:'حركة وسلالم',cars:'عربيات'};
+const SIZES=[
+['spaces','أوضة نوم رئيسية','3.6 × 4.2 م','الحد الأدنى المريح: 3.0 × 3.6 م','تكفي سرير مزدوج ودولاب وكومودينو وحركة حوالين السرير من غير خنقة.'],
+['spaces','أوضة أطفال / نوم تانية','3.0 × 3.6 م','الحد الأدنى المريح: 2.7 × 3.0 م','تكفي سرير مفرد ومكتب مذاكرة ودولاب صغير.'],
+['spaces','أوضة معيشة','4.0 × 5.0 م','الحد الأدنى المريح: 3.5 × 4.5 م','سيب 90 سم على الأقل ممر حركة حوالين الكنب.'],
+['spaces','استقبال / صالون','4.0 × 5.5 م','الحد الأدنى المريح: 3.6 × 5.0 م','يفضل يكون قريب من المدخل وبعيد عن أوض النوم.'],
+['spaces','أوضة سفرة','3.0 × 4.0 م','الحد الأدنى المريح: 2.7 × 3.6 م','لترابيزة 6 أفراد، وسيب 75 سم ورا كل كرسي عشان يتشد.'],
+['spaces','مطبخ','2.4 × 3.6 م','الحد الأدنى المريح: 1.8 × 3.0 م','راعي مثلث الشغل: تلاجة وحوض وبوتاجاز قريبين من بعض.'],
+['spaces','حمام رئيسي','1.8 × 2.4 م','الحد الأدنى المريح: 1.5 × 2.1 م','يكفي بانيو وقاعدة وحوض بحركة مريحة.'],
+['spaces','حمام ضيوف','1.2 × 1.8 م','الحد الأدنى المريح: 1.0 × 1.5 م','قاعدة وحوض صغير بس، وقريب من الاستقبال.'],
+['spaces','بلكونة','عمق 1.2 – 1.5 م','الحد الأدنى المريح: عمق 1.0 م','أقل من متر تبقى بلكونة شكل بس، ما تتحطش فيها قعدة.'],
+['spaces','مكتب / أوضة مذاكرة','2.4 × 3.0 م','الحد الأدنى المريح: 2.0 × 2.7 م','المكتب جنب الشباك عشان نور طبيعي على الشغل.'],
+['doors','باب شقة رئيسي','عرض 100 – 110 سم','الحد الأدنى المريح: 90 سم','الارتفاع الشائع 220 سم، والعرض الكبير يدخّل العفش بسهولة.'],
+['doors','باب أوضة نوم / معيشة','عرض 80 – 90 سم','الحد الأدنى المريح: 80 سم','الارتفاع الشائع 210 سم، وافتح الباب على حيطة مش على الفرش.'],
+['doors','باب حمام','عرض 70 – 80 سم','الحد الأدنى المريح: 70 سم','الارتفاع 210 سم، ويفضل يفتح لبره في الحمامات الصغيرة.'],
+['doors','باب مطبخ','عرض 80 – 90 سم','الحد الأدنى المريح: 80 سم','لو المطبخ ضيق فكّر في باب جرار يوفر مساحة الفتحة.'],
+['doors','باب بلكونة','عرض 80 – 90 سم','الحد الأدنى المريح: 80 سم','الارتفاع 210 – 220 سم، وراعي اتجاه الفتح مع الفرش.'],
+['doors','شباك أوضة','120 × 140 سم','جلسة الشباك (الارتفاع من الأرض): 90 سم','الشباك الكبير يدخّل نور وهوا، ويفضل على واجهة بحرية.'],
+['doors','شباك حمام','60 × 60 سم','جلسة الشباك: 160 سم','عالي وصغير عشان الخصوصية والتهوية في نفس الوقت.'],
+['doors','شباك مطبخ','100 × 100 سم','جلسة الشباك: 110 – 120 سم','فوق الكاونتر والحوض على طول، فجلسة أعلى من العادي.'],
+['sleep','سرير مزدوج','160 × 200 سم','الحد الأدنى المريح: 140 × 200 سم','الكينج 180 × 200، وسيب 60 سم على الأقل جنب كل ناحية.'],
+['sleep','سرير مفرد','90 × 200 سم','الحد الأدنى المريح: 80 × 190 سم','لأوض الأطفال والضيوف، وسيب مكان لكومودينو جنبه.'],
+['sleep','دولاب ملابس','عمق 60 سم','الحد الأدنى المريح: عمق 55 سم','العرض حسب الحيطة، وسيب 90 سم قدامه عشان فتح الضلف.'],
+['sleep','كومودينو','45 × 40 سم','الحد الأدنى المريح: 40 × 35 سم','ارتفاعه قريب من ارتفاع المرتبة، حوالي 50 سم.'],
+['sleep','تسريحة','120 × 45 سم','الحد الأدنى المريح: 100 × 40 سم','قدامها فراغ 80 سم على الأقل للكرسي والحركة.'],
+['sleep','مكتب مذاكرة','120 × 60 سم','الحد الأدنى المريح: 100 × 55 سم','وسيب 90 سم ورا الكرسي عشان يتحرك براحته.'],
+['living','كنبة 3 مقاعد','210 × 90 سم','الحد الأدنى المريح: 190 × 85 سم','هي قطعة المعيشة الأساسية، وحطها على أطول حيطة.'],
+['living','كنبة مقعدين','160 × 90 سم','الحد الأدنى المريح: 140 × 85 سم','تنفع مع الكنبة الكبيرة على شكل حرف L.'],
+['living','كرسي فوتيه','80 × 85 سم','الحد الأدنى المريح: 75 × 80 سم','سيب مسافة صغيرة بينه وبين الكنبة عشان الشكل يتنفس.'],
+['living','ترابيزة وسط','120 × 60 سم','الحد الأدنى المريح: 100 × 50 سم','بينها وبين الكنبة 40 – 45 سم عشان الرجلين.'],
+['living','ترابيزة سفرة 6 أفراد','180 × 90 سم','الحد الأدنى المريح: 160 × 85 سم','لكل فرد 60 سم على الأقل من طول الترابيزة.'],
+['living','كرسي سفرة','45 × 50 سم','فراغ سحب الكرسي وراه: 75 سم','من غير الفراغ ده القعدة على السفرة تبقى خنقة.'],
+['living','وحدة تلفزيون / مكتبة','عمق 40 سم','الحد الأدنى المريح: عمق 35 سم','ومسافة المشاهدة المريحة من 2.5 لـ 3.5 م حسب مقاس الشاشة.'],
+['kitchen','كاونتر مطبخ','عمق 60 سم × ارتفاع 90 سم','الحد الأدنى المريح: عمق 55 سم','ده المقاس القياسي لكل وحدات المطبخ السفلية.'],
+['kitchen','ممر بين كاونترين','110 – 120 سم','الحد الأدنى المريح: 90 سم','عشان اتنين يعدّوا أو ضلفة التلاجة تتفتح براحتها.'],
+['kitchen','تلاجة','70 × 70 سم','الحد الأدنى المريح: 60 × 60 سم','الارتفاع حوالي 180 سم، وسيب فراغ لفتح الباب على الآخر.'],
+['kitchen','بوتاجاز','60 × 60 سم','المقاس الكبير: 90 × 60 سم','فوقه شفاط على ارتفاع 65 – 75 سم من سطحه.'],
+['kitchen','حوض مطبخ','80 × 50 سم','الحد الأدنى المريح: 60 × 45 سم','يفضل تحت الشباك، وجنبه سطح شغل فاضي.'],
+['kitchen','غسالة ملابس','60 × 60 سم','الارتفاع: 85 سم','تنفع تحت كاونتر المطبخ أو في الحمام.'],
+['bath','بانيو','170 × 70 سم','الحد الأدنى المريح: 150 × 70 سم','الارتفاع حوالي 55 سم، وراعي مكان الخلاط والصرف.'],
+['bath','كابينة دش','90 × 90 سم','الحد الأدنى المريح: 80 × 80 سم','أقل من كده الدش يبقى ضيق ومش مريح.'],
+['bath','قاعدة حمام','40 × 65 سم','فراغ فاضي قدامها: 60 سم على الأقل','وعلى جنبها 20 سم على الأقل من الحيطة أو الحوض.'],
+['bath','حوض حمام','55 × 45 سم','الحد الأدنى المريح: 50 × 40 سم','ارتفاعه الشائع 85 سم، وقدامه فراغ وقوف 70 سم.'],
+['bath','بيديه','40 × 55 سم','فراغ فاضي قدامها: 55 سم','بتتحط جنب القاعدة على طول لو المساحة تسمح.'],
+['move','طرقة / ممر داخلي','عرض 110 – 120 سم','الحد الأدنى المريح: 90 سم','أقل من 90 تبقى خنقة خصوصاً مع نقل العفش.'],
+['move','عرض قلبة السلم','110 – 120 سم','الحد الأدنى المريح: 90 سم','لبيت عيلة، والسلم الرئيسي يفضل أوسع من كده.'],
+['move','قائمة السلم (ارتفاع الدرجة)','15 – 17 سم','الحد الأقصى المريح: 18 سم','كل ما القائمة قلّت الطلوع بقى أريح.'],
+['move','نائمة السلم (عرض الدرجة)','28 – 30 سم','الحد الأدنى المريح: 25 سم','القاعدة المشهورة: 2 × القائمة + النائمة = 60 – 64 سم.'],
+['move','بسطة السلم','عمقها = عرض القلبة','الحد الأدنى المريح: 90 سم','مكان الراحة وتغيير الاتجاه، ما تصغّرهاش عن عرض السلم.'],
+['move','درابزين السلم','ارتفاع 90 سم','من 85 لـ 95 سم','بيتقاس من مقدمة الدرجة لحد فوق الدرابزين.'],
+['move','منحدر (رامب)','ميل 1 : 12','يعني كل 12 سم طول يقابلهم 1 سم ارتفاع','ده الميل المريح لكرسي متحرك، وكل 9 م طول محتاج بسطة راحة.'],
+['move','ارتفاع الدور','2.8 – 3.2 م','الحد الأدنى المريح: 2.7 م','من الأرضية للأرضية اللي فوقها، والسقف الصافي أقل بحوالي 30 سم.'],
+['move','خلوص تحت السلم','210 سم على الأقل','أقل من كده الناس تخبط راسها','بيتقاس من الأرضية لحد بطن القلبة اللي فوق.'],
+['cars','موقف عربية واحد','2.5 × 5.0 م','الحد الأدنى المريح: 2.4 × 4.8 م','العرض الزيادة يفرق في فتح الباب والنزول براحة.'],
+['cars','جراج عربية واحدة','3.0 × 6.0 م','الحد الأدنى المريح: 2.8 × 5.5 م','يسيب مكان لرفوف وتخزين حوالين العربية.'],
+['cars','ممر حركة عربيات','عرض 3.5 – 4.0 م','للاتجاهين: 6.0 م على الأقل','في الجراجات والبدرومات، وراعي نصف قطر الدوران.']
+];
+let sizeCat='all';
+function normAr(t){return (t||'').toLowerCase().replace(/[إأآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u0652]/g,'')}
+$('sizeChips').innerHTML=Object.keys(SIZE_CATS).map(k=>`<button data-cat="${k}" class="${k==='all'?'on':''}" onclick="setSizeCat('${k}')">${SIZE_CATS[k]}</button>`).join('');
+function setSizeCat(k){sizeCat=k;document.querySelectorAll('#sizeChips button').forEach(b=>b.classList.toggle('on',b.dataset.cat===k));renderSizes()}
+function renderSizes(){
+ const q=normAr($('sizeSearch').value.trim());
+ const list=SIZES.filter(x=>(sizeCat==='all'||x[0]===sizeCat)&&(!q||normAr(x[1]+' '+x[2]+' '+x[4]+' '+SIZE_CATS[x[0]]).includes(q)));
+ $('sizeCount').innerHTML=`ظاهر دلوقتي <b>${list.length}</b> عنصر من أصل <b>${SIZES.length}</b>`;
+ $('sizeGrid').innerHTML=list.length?list.map(x=>`<div class="size-item"><span class="cat">${SIZE_CATS[x[0]]}</span><h4>${x[1]}</h4><div class="big">${x[2]}</div><div class="min">${x[3]}</div><div class="note">${x[4]}</div></div>`).join('')
+ :'<div class="empty-msg">ما لقيناش حاجة بالاسم ده يا نجم 🙈<br>جرّب كلمة تانية أو اختار «الكل».</div>';
+}
+renderSizes();
+
+/* ===== رموز وأثاث المسقط — رسومات SVG ملونة بالضل ===== */
+function svgDefs(id,c1,c2){return `<defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>`}
+const SYMBOLS=[
+['سرير مزدوج',160,200,`<svg viewBox="0 0 200 210">${svgDefs('bd','#a9743f','#7c4f24')}<rect x="28" y="8" width="144" height="194" rx="10" fill="url(#gbd)"/><rect x="28" y="8" width="144" height="26" rx="10" fill="#8a5a2b"/><rect x="38" y="30" width="124" height="162" rx="8" fill="#fdf8ec"/><rect x="46" y="40" width="50" height="34" rx="9" fill="#ffffff" stroke="#d9c9a3"/><rect x="104" y="40" width="50" height="34" rx="9" fill="#ffffff" stroke="#d9c9a3"/><path d="M38 92 L162 92 L162 184 Q162 192 154 192 L46 192 Q38 192 38 184 Z" fill="#2e7d86"/><path d="M38 92 L162 92 L162 112 L38 112 Z" fill="#3fa3ad"/><path d="M38 130 Q100 118 162 130 L162 146 Q100 134 38 146 Z" fill="#256a72" opacity=".55"/><rect x="38" y="30" width="124" height="10" rx="5" fill="#ffffff" opacity=".65"/></svg>`],
+['سرير مفرد',90,200,`<svg viewBox="0 0 200 210">${svgDefs('bs','#a9743f','#7c4f24')}<rect x="55" y="8" width="90" height="194" rx="10" fill="url(#gbs)"/><rect x="55" y="8" width="90" height="26" rx="10" fill="#8a5a2b"/><rect x="64" y="30" width="72" height="162" rx="8" fill="#fdf8ec"/><rect x="76" y="40" width="48" height="34" rx="9" fill="#ffffff" stroke="#d9c9a3"/><path d="M64 92 L136 92 L136 184 Q136 192 128 192 L72 192 Q64 192 64 184 Z" fill="#c96f4a"/><path d="M64 92 L136 92 L136 112 L64 112 Z" fill="#e08a5f"/><path d="M64 132 Q100 122 136 132 L136 147 Q100 137 64 147 Z" fill="#a85736" opacity=".55"/></svg>`],
+['دولاب ملابس',180,60,`<svg viewBox="0 0 200 150">${svgDefs('wd','#b9824c','#86592a')}<rect x="14" y="34" width="172" height="82" rx="6" fill="url(#gwd)"/><rect x="14" y="34" width="172" height="14" rx="6" fill="#d8a869"/><line x1="71" y1="40" x2="71" y2="110" stroke="#6d451d" stroke-width="3"/><line x1="129" y1="40" x2="129" y2="110" stroke="#6d451d" stroke-width="3"/><rect x="24" y="54" width="38" height="46" rx="4" fill="none" stroke="#7c4f24" stroke-width="2.5"/><rect x="81" y="54" width="38" height="46" rx="4" fill="none" stroke="#7c4f24" stroke-width="2.5"/><rect x="139" y="54" width="38" height="46" rx="4" fill="none" stroke="#7c4f24" stroke-width="2.5"/><circle cx="63" cy="78" r="4" fill="#f5d97a"/><circle cx="121" cy="78" r="4" fill="#f5d97a"/><circle cx="179" cy="78" r="4" fill="#f5d97a"/></svg>`],
+['كنبة 3 مقاعد',210,90,`<svg viewBox="0 0 200 150">${svgDefs('sf','#b5523c','#8a3a28')}<rect x="12" y="30" width="176" height="92" rx="16" fill="url(#gsf)"/><rect x="12" y="30" width="176" height="24" rx="12" fill="#9c4630"/><rect x="12" y="30" width="24" height="92" rx="12" fill="#a34a33"/><rect x="164" y="30" width="24" height="92" rx="12" fill="#a34a33"/><rect x="42" y="60" width="36" height="52" rx="8" fill="#c9644a"/><rect x="82" y="60" width="36" height="52" rx="8" fill="#c9644a"/><rect x="122" y="60" width="36" height="52" rx="8" fill="#c9644a"/><rect x="42" y="60" width="116" height="10" rx="5" fill="#e08a6a" opacity=".7"/></svg>`],
+['كرسي سفرة',45,50,`<svg viewBox="0 0 200 150">${svgDefs('ch','#c98d54','#96652f')}<rect x="58" y="26" width="84" height="18" rx="8" fill="#8a5a2b"/><rect x="64" y="42" width="72" height="66" rx="10" fill="url(#gch)"/><rect x="74" y="52" width="52" height="46" rx="8" fill="#e3b57e"/><rect x="74" y="52" width="52" height="12" rx="6" fill="#f2d3a4"/></svg>`],
+['ترابيزة سفرة 6 أفراد',180,90,`<svg viewBox="0 0 200 170">${svgDefs('tb','#c99a5b','#9a6d35')}<g fill="#8a5a2b"><rect x="34" y="6" width="34" height="16" rx="5"/><rect x="83" y="6" width="34" height="16" rx="5"/><rect x="132" y="6" width="34" height="16" rx="5"/><rect x="34" y="148" width="34" height="16" rx="5"/><rect x="83" y="148" width="34" height="16" rx="5"/><rect x="132" y="148" width="34" height="16" rx="5"/></g><rect x="18" y="34" width="164" height="102" rx="10" fill="url(#gtb)"/><rect x="30" y="46" width="140" height="78" rx="8" fill="#dcb57e"/><ellipse cx="100" cy="85" rx="26" ry="17" fill="#fdf8ec" stroke="#c9a45c" stroke-width="2"/><circle cx="100" cy="85" r="6" fill="#c96f4a"/></svg>`],
+['مكتب مذاكرة + كرسي',120,60,`<svg viewBox="0 0 200 170">${svgDefs('dk','#b9824c','#86592a')}<rect x="26" y="22" width="148" height="72" rx="8" fill="url(#gdk)"/><rect x="26" y="22" width="148" height="12" rx="6" fill="#d8a869"/><rect x="70" y="40" width="60" height="40" rx="4" fill="#2b3440"/><rect x="75" y="45" width="50" height="30" rx="3" fill="#7fc4d8"/><rect x="132" y="42" width="30" height="44" rx="3" fill="#fdf8ec" stroke="#c9a45c"/><line x1="137" y1="52" x2="157" y2="52" stroke="#b8ab86" stroke-width="2"/><line x1="137" y1="60" x2="157" y2="60" stroke="#b8ab86" stroke-width="2"/><rect x="72" y="112" width="56" height="34" rx="12" fill="#3d5a73"/><rect x="72" y="140" width="56" height="14" rx="7" fill="#2e4659"/></svg>`],
+['بانيو',170,70,`<svg viewBox="0 0 200 140">${svgDefs('bt','#a8d8e8','#5f9db8')}<rect x="14" y="36" width="172" height="72" rx="34" fill="#ffffff"/><rect x="14" y="36" width="172" height="72" rx="34" fill="#f4f8fa" stroke="#b9cdd6" stroke-width="3"/><rect x="30" y="48" width="140" height="48" rx="24" fill="url(#gbt)"/><path d="M44 66 Q70 58 96 66 T148 66" fill="none" stroke="#ffffff" stroke-width="3" opacity=".8"/><circle cx="160" cy="72" r="6" fill="#dfe9ee" stroke="#9db8c4" stroke-width="2"/><path d="M178 52 h10 v14" fill="none" stroke="#8fa8b5" stroke-width="5" stroke-linecap="round"/></svg>`],
+['قاعدة حمام',40,65,`<svg viewBox="0 0 200 160">${svgDefs('wc','#ffffff','#d9e2e8')}<rect x="62" y="14" width="76" height="30" rx="8" fill="url(#gwc)" stroke="#b9cdd6" stroke-width="3"/><ellipse cx="100" cy="94" rx="42" ry="52" fill="url(#gwc)" stroke="#b9cdd6" stroke-width="3"/><ellipse cx="100" cy="96" rx="27" ry="37" fill="#eef4f7" stroke="#c4d4dd" stroke-width="2.5"/><ellipse cx="100" cy="98" rx="15" ry="22" fill="#a8d8e8"/></svg>`],
+['حوض حمام',55,45,`<svg viewBox="0 0 200 150">${svgDefs('sk','#ffffff','#dbe4ea')}<rect x="42" y="30" width="116" height="90" rx="14" fill="#8a6d4a"/><rect x="50" y="38" width="100" height="74" rx="26" fill="url(#gsk)" stroke="#b9cdd6" stroke-width="3"/><ellipse cx="100" cy="76" rx="30" ry="20" fill="#cfe7f2"/><circle cx="100" cy="76" r="5" fill="#8fa8b5"/><path d="M100 30 v16" stroke="#8fa8b5" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="28" r="6" fill="#aebfca"/></svg>`],
+['كابينة دش',90,90,`<svg viewBox="0 0 200 160">${svgDefs('sh','#cfe7f2','#8fc3da')}<rect x="44" y="16" width="112" height="128" rx="10" fill="url(#gsh)" stroke="#7fa8bc" stroke-width="3"/><line x1="44" y1="144" x2="156" y2="16" stroke="#ffffff" stroke-width="3" opacity=".75"/><line x1="44" y1="16" x2="156" y2="144" stroke="#ffffff" stroke-width="3" opacity=".45"/><circle cx="72" cy="44" r="13" fill="#e8f2f7" stroke="#7fa8bc" stroke-width="3"/><circle cx="72" cy="44" r="4" fill="#7fa8bc"/><circle cx="128" cy="118" r="7" fill="#ffffff" stroke="#7fa8bc" stroke-width="2.5"/></svg>`],
+['بوتاجاز',60,60,`<svg viewBox="0 0 200 150">${svgDefs('st','#4a4f57','#26292f')}<rect x="46" y="18" width="108" height="114" rx="10" fill="url(#gst)"/><circle cx="78" cy="52" r="19" fill="#17191d" stroke="#7d838d" stroke-width="3"/><circle cx="124" cy="52" r="14" fill="#17191d" stroke="#7d838d" stroke-width="3"/><circle cx="78" cy="100" r="14" fill="#17191d" stroke="#7d838d" stroke-width="3"/><circle cx="124" cy="100" r="19" fill="#17191d" stroke="#7d838d" stroke-width="3"/><circle cx="78" cy="52" r="6" fill="#c96f4a"/><circle cx="124" cy="100" r="6" fill="#c96f4a"/><rect x="46" y="18" width="108" height="10" rx="5" fill="#ffffff" opacity=".22"/></svg>`],
+['تلاجة',70,70,`<svg viewBox="0 0 200 150">${svgDefs('fr','#e8edf2','#b9c4cf')}<rect x="48" y="16" width="104" height="118" rx="10" fill="url(#gfr)" stroke="#93a3b1" stroke-width="3"/><line x1="100" y1="20" x2="100" y2="130" stroke="#93a3b1" stroke-width="3"/><rect x="88" y="44" width="6" height="34" rx="3" fill="#7d8b99"/><rect x="106" y="44" width="6" height="34" rx="3" fill="#7d8b99"/><rect x="48" y="16" width="104" height="12" rx="6" fill="#ffffff" opacity=".7"/></svg>`],
+['باب بفتحته',90,90,`<svg viewBox="0 0 200 170"><rect x="8" y="140" width="66" height="16" fill="#5c4a26"/><rect x="164" y="140" width="28" height="16" fill="#5c4a26"/><path d="M74 148 A90 90 0 0 1 164 58" fill="none" stroke="#b5523c" stroke-width="2.5" stroke-dasharray="6 5"/><rect x="70" y="58" width="9" height="92" rx="3" fill="#a9743f"/><circle cx="74" cy="148" r="5" fill="#5c4a26"/><circle cx="74" cy="66" r="4" fill="#f5d97a"/></svg>`],
+['شباك في حيطة',120,25,`<svg viewBox="0 0 200 130">${svgDefs('wn','#bfe3f2','#6fa8c4')}<rect x="8" y="48" width="40" height="34" fill="#5c4a26"/><rect x="152" y="48" width="40" height="34" fill="#5c4a26"/><rect x="48" y="52" width="104" height="26" fill="url(#gwn)"/><line x1="48" y1="65" x2="152" y2="65" stroke="#ffffff" stroke-width="3"/><line x1="100" y1="52" x2="100" y2="78" stroke="#5c4a26" stroke-width="4"/><rect x="48" y="52" width="104" height="26" fill="none" stroke="#5c4a26" stroke-width="3"/></svg>`]
+];
+let symScale=100;
+function setSymScale(v){symScale=v;document.querySelectorAll('#symScaleChips button').forEach(b=>b.classList.toggle('on',+b.dataset.scale===v));renderSymbols()}
+function renderSymbols(){
+ $('symGrid').innerHTML=SYMBOLS.map(x=>{
+  const bw=(x[1]/symScale).toFixed(1), bd=(x[2]/symScale).toFixed(1);
+  return `<div class="sym"><div class="stage">${x[3]}</div><h4>${x[0]}</h4><div class="real">المقاس الحقيقي: <b dir="ltr">${x[1]} × ${x[2]} سم</b></div><div class="board">على اللوحة 1:${symScale} ← <b>${bw} × ${bd} سم</b></div></div>`;
+ }).join('');
+}
+renderSymbols();
+
+/* ===== مصطلحات العمارة ===== */
+const TERMS=[
+['مسقط أفقي','Plan','رسم المبنى من فوق بعد ما نقطعه أفقياً، وبيبين توزيع الأوض والحوائط والأبواب.'],
+['واجهة','Elevation','شكل المبنى من بره من ناحية معينة، زي ما تشوفه واقف قدامه.'],
+['قطاع','Section','رسم المبنى بعد ما نقطعه رأسياً، وبيبين ارتفاعات الأدوار والسلم من جوه.'],
+['منسوب','Level','ارتفاع أي نقطة أو أرضية بالنسبة لنقطة مرجعية، وبيتكتب بالمتر.'],
+['بسطة','Landing','المساحة المستوية في نص السلم اللي بنريح عليها ونغيّر اتجاهنا.'],
+['قائمة','Riser','ارتفاع درجة السلم الواحدة، الشائع من 15 لـ 17 سم.'],
+['نائمة','Tread','عرض درجة السلم اللي بنحط رجلنا عليها، الشائع من 28 لـ 30 سم.'],
+['قلبة سلم','Flight','مجموعة الدرجات المتواصلة بين بسطتين أو بين دور وبسطة.'],
+['كابولي','Cantilever','عنصر طالع من الحيطة من غير سند من تحت، زي بلكونة معلقة.'],
+['برجولة','Pergola','تغطية خفيفة مفتوحة فوق قعدة أو بلكونة، بتدي ضل جزئي وشكل حلو.'],
+['فناء','Courtyard','مساحة مفتوحة في قلب المبنى بتدخّل نور وهوا للأوض اللي حواليها.'],
+['مئذنة','Minaret','البرج العالي في الجامع اللي بيترفع منه الأذان.'],
+['قبة','Dome','سقف منحني على شكل نص كرة، مشهور في العمارة الإسلامية.'],
+['عقد / قوس','Arch','عنصر منحني فوق فتحة بينقل الحمل على الجانبين.'],
+['عمود','Column','عنصر رأسي شايل أحمال الأسقف والكمرات ونازل بيها للأساسات.'],
+['كمرة','Beam','عنصر أفقي شايل السقف وناقل الحمل للأعمدة.'],
+['بلاطة / سقف خرساني','Slab','اللوح الخرساني اللي بيغطي الأوضة وبيبقى أرضية الدور اللي فوق.'],
+['أساسات / قواعد','Foundations','الجزء اللي تحت الأرض بينقل حمل المبنى كله للتربة.'],
+['حائط حامل','Load-bearing Wall','حيطة شايلة حمل السقف مش مجرد فاصلة بين أوضتين.'],
+['قاطوع','Partition','حيطة خفيفة بتقسم فراغ من جوه ومش شايلة أحمال.'],
+['مقياس رسم','Scale','النسبة بين المقاس على اللوحة والمقاس الحقيقي، زي 1:100.'],
+['شمال','North Arrow','سهم على المسقط بيبين اتجاه الشمال عشان نعرف توجيه المبنى والشمس.'],
+['محور','Grid Line / Axis','خط وهمي بيمر بمراكز الأعمدة وبيتنظم عليه الرسم والإنشاء.'],
+['جلسة شباك','Sill','ارتفاع أسفل الشباك عن الأرضية، الشائع 90 سم.'],
+['عتب','Lintel','كمرة صغيرة فوق الباب أو الشباك شايلة الحيطة اللي فوق الفتحة.'],
+['كورنيش','Cornice','بروز زخرفي أعلى الواجهة بيختم شكل المبنى من فوق.'],
+['شرفة / بلكونة','Balcony','مساحة خارجية طالعة من الواجهة ومفتوحة على الهوا.'],
+['تراس','Terrace','مساحة خارجية واسعة، غالباً على سطح أو في دور أرضي.'],
+['مدخل / بهو','Lobby / Entrance Hall','أول فراغ يقابلك وانت داخل المبنى ومنه تتوزع على باقي الفراغات.'],
+['منور','Light Well / Shaft','فتحة رأسية في المبنى بتدخّل نور وهوا للحمامات والمطابخ الداخلية.'],
+['بدروم','Basement','دور تحت مستوى الأرض، بيستخدم جراج أو مخازن غالباً.'],
+['دور متكرر','Typical Floor','دور بيتكرر بنفس المسقط في كل الأدوار اللي فوق الأرضي.'],
+['ارتداد','Setback','المسافة اللي بنسيبها فاضية بين المبنى وحدود الأرض أو الشارع.'],
+['واجهة بحرية','North-facing Facade','الواجهة اللي باصة على الشمال، أحسن هوا ونور من غير شمس مباشرة.'],
+['توجيه','Orientation','اختيار اتجاه المبنى وفراغاته بالنسبة للشمس والهوا.'],
+['عزل','Insulation','مواد بتمنع انتقال الحرارة أو المية أو الصوت، زي عزل السطح.'],
+['تشطيب','Finishing','المرحلة الأخيرة: دهانات وأرضيات ونجارة وسباكة وكهربا.'],
+['نجارة','Woodwork / Joinery','شغل الخشب في المبنى زي الأبواب والشبابيك والدولايب.'],
+['مسقط موقع عام','Site Plan','رسم الأرض كلها والمبنى جواها وعلاقته بالشوارع والجيران.'],
+['منظور','Perspective','رسم ثلاثي الأبعاد بيبين شكل المبنى زي ما العين بتشوفه بالظبط.'],
+['أكسونومتري','Axonometric','رسم ثلاثي الأبعاد بمقاسات حقيقية من غير نقطة تلاشي.'],
+['واجهة زجاجية','Curtain Wall','واجهة خفيفة من زجاج وألومنيوم مش شايلة أحمال المبنى.']
+];
+function renderTerms(){
+ const q=normAr($('termSearch').value.trim());
+ const list=TERMS.filter(x=>!q||normAr(x[0]+' '+x[2]).includes(q)||x[1].toLowerCase().includes(q));
+ $('termCount').innerHTML=`ظاهر دلوقتي <b>${list.length}</b> مصطلح من أصل <b>${TERMS.length}</b>`;
+ $('termGrid').innerHTML=list.length?list.map(x=>`<div class="term"><h4>${x[0]}</h4><div class="en">${x[1]}</div><p>${x[2]}</p></div>`).join('')
+ :'<div class="empty-msg">ما لقيناش المصطلح ده يا نجم 🙈<br>جرّب كلمة تانية بالعربي أو الإنجليزي.</div>';
+}
+renderTerms();
 
 /* PWA install */
 let deferred=null;
