@@ -159,8 +159,23 @@ footer b{color:var(--gold2);letter-spacing:.3em}
 .sec-item svg{width:100%;height:auto;display:block}
 .sec-item h4{margin:12px 0 4px;font-size:17px;color:var(--gold2)}
 .sec-item .cat{font-size:11.5px;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:2px 9px;display:inline-block}
+.sec-explain{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(0,0,0,.22)}
+.sec-explain summary{cursor:pointer;font-weight:800;color:var(--gold2);font-size:14.5px}
+.sec-explain-body{margin-top:8px;font-size:13.5px;line-height:1.85;color:#e8dcbb}
+.sec-explain-body h5{margin:12px 0 4px;font-size:14.5px;color:var(--gold2)}
+.sec-explain-body ul{margin:0;padding-inline-start:18px}
 .sec-item .note{font-size:13.5px;line-height:1.8;color:#e8dcbb;margin:6px 0 0}
 @media(max-width:420px){.sec-grid{grid-template-columns:1fr}}
+.sec-item .stage{cursor:zoom-in;position:relative}
+.sec-item .zoom-hint{position:absolute;left:8px;top:8px;background:rgba(20,16,4,.72);color:#f2d492;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;pointer-events:none}
+.sec-modal{position:fixed;inset:0;background:rgba(8,6,2,.96);z-index:200;display:none;flex-direction:column}
+.sec-modal.open{display:flex}
+.sec-modal .bar{display:flex;align-items:center;gap:8px;padding:10px 12px;color:#f2d492}
+.sec-modal .bar b{flex:1;font-size:15px}
+.sec-modal .bar button{background:rgba(212,175,55,.15);color:#f2d492;border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-weight:800;font-size:15px;cursor:pointer}
+.sec-modal .view{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;padding:8px}
+.sec-modal .sheet{background:#fff;border-radius:8px;margin:auto}
+.sec-modal .sheet svg{width:100%;height:auto;display:block}
 .count-line{color:var(--muted);font-size:13.5px;margin:0 0 12px}
 .count-line b{color:var(--gold2)}
 @media(max-width:560px){.stats{grid-template-columns:repeat(3,1fr);gap:8px}.stat b{font-size:19px}nav.bottom button{padding:8px 7px;font-size:11px}}
@@ -282,12 +297,17 @@ footer b{color:var(--gold2);letter-spacing:.3em}
 
 <!-- READY SECTIONS -->
 <section class="panel" id="p-sections"><h3>🏠 سكاشن جاهزة — الطبقات بالترتيب</h3>
-<p class="hint">كل سكشن مرسوم رسم تنفيذي أبيض وأسود زي لوحات الشغل يا نجم: تهشير مواد، أبعاد، مناسيب، ونداءات طبقات بالترتيب والسمك، وعنوان ومقياس على كل لوحة. ابحث أو فلتر حسب النوع.</p>
+<p class="hint">كل سكشن مرسوم رسم تنفيذي أبيض وأسود زي لوحات الشغل يا نجم: تهشير مواد، أبعاد، مناسيب، ونداءات طبقات بالترتيب والسمك، وعنوان ومقياس على كل لوحة. ابحث أو فلتر حسب النوع، ودوس على أي لوحة عشان تكبر ملء الشاشة وتقرأ كل التفاصيل، وتحت كل لوحة شرح مفصل: الطبقات بالترتيب وسببها، الأبعاد والمناسيب، والأخطاء الشائعة.</p>
 <div class="row" style="margin-bottom:14px"><div><label>ابحث عن سكشن</label><input id="secSearch" placeholder="مثال: أساسات، بدروم، سقف، حمام…" oninput="renderSections()"></div></div>
 <div class="chips" id="secChips"></div>
 <p class="count-line" id="secCount"></p>
 <div class="sec-grid" id="secGrid"></div>
 </section>
+
+<div class="sec-modal" id="secModal" role="dialog" aria-modal="true">
+<div class="bar"><b id="secModalTitle"></b><button onclick="secZoom(-1)" aria-label="تصغير">−</button><button onclick="secZoom(0)">100%</button><button onclick="secZoom(1)" aria-label="تكبير">＋</button><button onclick="closeSecModal()" aria-label="إغلاق">✕</button></div>
+<div class="view" id="secModalView"><div class="sheet" id="secModalSheet"></div></div>
+</div>
 
 <!-- HOME SIZES -->
 <section class="panel" id="p-sizes"><h3>📐 مقاسات البيت والفراغات</h3>
@@ -310,7 +330,7 @@ footer b{color:var(--gold2);letter-spacing:.3em}
 
 <!-- ARCHITECTURE TERMS -->
 <section class="panel" id="p-terms"><h3>📖 مصطلحات العمارة</h3>
-<p class="hint">أهم مصطلحات العمارة لطالب سنة أولى، كل مصطلح بصورة أو رسمة بتشرحه، بالعربي والإنجليزي وشرح بسيط في سطر. ابحث بالعربي أو بالإنجليزي.</p>
+<p class="hint">أهم مصطلحات العمارة والتصميم لطالب سنة أولى — تنفيذي ورسمي وتصميمي زي الكونسبت والموديول والزوننج — كل مصطلح بصورة أو رسمة بتشرحه، بالعربي والإنجليزي وشرح بسيط بمثال. ابحث بالعربي أو بالإنجليزي.</p>
 <div class="row" style="margin-bottom:14px"><div><label>ابحث عن مصطلح</label><input id="termSearch" placeholder="مثال: بسطة، كابولي، Plan, Section…" oninput="renderTerms()"></div></div>
 <p class="count-line" id="termCount"></p>
 <div class="term-grid" id="termGrid"></div>
@@ -898,7 +918,27 @@ const TERMS=[
 ['مسقط موقع عام','Site Plan','رسم الأرض كلها والمبنى جواها وعلاقته بالشوارع والجيران.','site-plan.svg','رسمة NEGM الأصلية'],
 ['منظور','Perspective','رسم ثلاثي الأبعاد بيبين شكل المبنى زي ما العين بتشوفه بالظبط.','perspective.svg','رسمة NEGM الأصلية'],
 ['أكسونومتري','Axonometric','رسم ثلاثي الأبعاد بمقاسات حقيقية من غير نقطة تلاشي.','axonometric.svg','رسمة NEGM الأصلية'],
-['واجهة زجاجية','Curtain Wall','واجهة خفيفة من زجاج وألومنيوم مش شايلة أحمال المبنى.','curtain-wall.jpg','الصورة: LBM1948 · CC BY-SA 4.0 (Wikimedia Commons)']
+['واجهة زجاجية','Curtain Wall','واجهة خفيفة من زجاج وألومنيوم مش شايلة أحمال المبنى.','curtain-wall.jpg','الصورة: LBM1948 · CC BY-SA 4.0 (Wikimedia Commons)'],
+["كونسبت (فكرة التصميم)","Concept","الفكرة الأساسية اللي المشروع كله بيتبني عليها وبتوجه كل قراراتك، زي ما تقول «الفيلا دي مستوحاة من موجة البحر» فتلاقي السقف والواجهة ماشيين على نفس الروح. من غير كونسبت واضح، المشروع بيبقى تجميع أشكال حلوة وخلاص، والدكتور أول سؤال بيسأله: فكرتك إيه؟","concept.svg","رسمة NEGM الأصلية"],
+["موديول (وحدة قياسية)","Module","وحدة قياس أو عنصر واحد بيتكرر بنفس المقاس عشان ينظم المشروع كله، زي أوضة فندق أو وحدة سكنية بتتكرر في كل دور. لما تشتغل بموديول، الأبعاد بتبقى مظبوطة والتنفيذ أسهل، زي ما تبني بمكعبات ليجو كلها قد بعض.","module.svg","رسمة NEGM الأصلية"],
+["جريد (شبكة تصميم)","Design Grid","شبكة خطوط وهمية بتنظم عليها أماكن الحوائط والأعمدة والفراغات عشان كل حاجة تقع في مكانها المظبوط. دي غير «محور» الأعمدة الموجود في المصطلحات: الجريد هو النظام الكلي اللي بيحكم المسقط، زي ورقة الرسم البياني اللي بترسم عليها.","design-grid.svg","رسمة NEGM الأصلية"],
+["زوننج (تقسيم لمناطق)","Zoning","تقسيم المشروع لمناطق حسب الاستخدام: عام وخاص وخدمة، قبل ما ترسم أي أوضة. في الفيلا مثلًا تحط الضيوف والصالة في ناحية، والنوم والعيلة في ناحية تانية، والمطبخ والحمامات في منطقة خدمة، وبعدين توزع الفراغات جوه كل منطقة.","zoning.svg","رسمة NEGM الأصلية"],
+["سيركيوليشن (حركة)","Circulation","طريق حركة الناس جوه المبنى من المدخل لحد كل فراغ، ويشمل الطرقات والسلم والبهو. السيركيوليشن الكويس يعني توصل لأي أوضة من غير ما تعدي جوه أوضة تانية، زي ما تدخل شقة فتوصل للمطبخ من الصالة على طول من غير لف.","circulation.svg","رسمة NEGM الأصلية"],
+["هيراركي (تدرّج أهمية)","Hierarchy","إن العنصر الأهم في التصميم يبان أكبر وأوضح من اللي حواليه، فعينك تعرف ترتيب الأهمية من أول نظرة. زي المدخل الرئيسي للجامعة بيبقى أضخم وأعلى من المداخل الجانبية، وفي المسقط الصالة بتاخد مساحة ومكان أهم من المخزن.","hierarchy.svg","رسمة NEGM الأصلية"],
+["ريذم (إيقاع)","Rhythm","تكرار منتظم لعنصر زي الشبابيك أو الأعمدة أو العقود على مسافات متساوية، فيدي إحساس بالإيقاع زي ضربات المزيكا. واجهة فيها شبابيك بتتكرر كل 3 متر بتدي ريذم هادي ومنظم، وكسر الإيقاع في حتة واحدة ممكن يلفت النظر للمدخل.","rhythm.svg","رسمة NEGM الأصلية"],
+["سيميتري (تناظر)","Symmetry","إن النص اليمين من المبنى أو المسقط يبقى صورة مراية للنص الشمال حوالين محور في النص. ده أسلوب المباني الرسمية زي القصور والمحاكم، بيدي إحساس بالهيبة والتوازن، زي واجهة معبد أو مبنى جامعة كلاسيكي.","symmetry.svg","رسمة NEGM الأصلية"],
+["داتوم (مرجع منظم)","Datum","خط أو سطح أو عنصر مرجعي ثابت بننظم حواليه باقي عناصر التصميم، زي حائط طويل أو خط أرضية بتربط عليه الفراغات المختلفة. الداتوم بيجمع عناصر شكلها مختلف ويخليها تبان كأنها من عيلة واحدة، زي ما خط الكورنيش بيربط واجهات عمارات مختلفة.","datum.svg","رسمة NEGM الأصلية"],
+["بروبورشن (تناسب)","Proportion","علاقة الأبعاد ببعضها: الطول للعرض، وارتفاع الشباك لعرضه، وحجم الباب لحجم الواجهة. التناسب المظبوط هو اللي بيخلي شكل يريح العين وشكل تاني يبان «مش مظبوط» حتى لو مش عارف ليه، وأشهر مثال النسبة الذهبية.","proportion.svg","رسمة NEGM الأصلية"],
+["ماس وفويد (كتلة وفراغ)","Mass & Void","الماس هو الجزء الصلب من المبنى، والفويد هو الفراغ الفاضي اللي جواه أو بين كتله زي الفناء والمنور والتراس. التصميم الشاطر بيوازن بين الاتنين، فالفناء في بيت عربي قديم هو فويد بيجيب نور وهوا وبيخلي الكتل حواليه تتنفس.","mass-void.svg","رسمة NEGM الأصلية"],
+["كومبوزيشن (تكوين)","Composition","ترتيب عناصر التصميم — كتل وفراغات وخطوط وألوان — في صورة واحدة متوازنة ومريحة للعين. زي ما الرسام بيوزع العناصر في لوحته، انت بتوزع كتل المبنى وواجهته بحيث مفيش حتة تقيلة وحتة فاضية على الفاضي.","composition.svg","رسمة NEGM الأصلية"],
+["بارتي (مخطط الفكرة)","Parti","رسم بسيط جدًا، غالبًا بخطوط تخينة وأشكال أساسية، بيشرح فكرة المشروع وتنظيمه في ثواني من غير تفاصيل. لو عرفت ترسم البارتي بتاع مشروعك على منديل والدكتور فهمه، يبقى فكرتك قوية وواضحة.","parti.svg","رسمة NEGM الأصلية"],
+["بروجرام (برنامج فراغي)","Space Program","قايمة الفراغات المطلوبة في المشروع ومساحة كل فراغ وعلاقته بالباقي، ودي أول خطوة قبل أي رسم. مثلًا مشروع مكتبة: قاعة مطالعة 200 متر، مخزن كتب 80، إدارة 40، وبعدين تبدأ توزعهم على الأرض.","program.svg","رسمة NEGM الأصلية"],
+["كونتكست (سياق)","Context","علاقة المبنى بالمكان اللي حواليه: الجيران والشارع والشمس والهوا وطبيعة الحي وتاريخه. مبنى ناجح بيحترم الكونتكست بتاعه، فبيت في حي قديم بياخد من روح المكان بدل ما يبقى جسم غريب نازل من السما.","context.svg","رسمة NEGM الأصلية"],
+["برايفسي (خصوصية)","Privacy","فصل الفراغات الخاصة عن العامة وحجب النظر عنها، بحيث الضيف ما يشوفش أوض النوم ولا يعدي عليها. في الشقة بنحققها بأننا نحط الاستقبال قريب من المدخل والنوم في آخر الشقة، وبشبابيك وفتحات ما تكشفش اللي جوه.","privacy.svg","رسمة NEGM الأصلية"],
+["فليكسبيلتي (مرونة)","Flexibility","قدرة الفراغ إنه يتغير ويتأقلم مع احتياجات مختلفة مع الوقت، زي قاطوع متحرك يفتح أوضتين على بعض أو يقفلهم. الشقة المرنة ممكن تكبر مع العيلة، والمكتب المرن يتحول من قاعة اجتماعات لورشة شغل في دقايق.","flexibility.svg","رسمة NEGM الأصلية"],
+["بارامتريك","Parametric Design","أسلوب تصميم الشكل فيه بيطلع من قواعد ومتغيرات رقمية، فلو غيرت متغير واحد الشكل كله يتعدل لوحده بالكمبيوتر. ده اللي ورا الأشكال المموجة والمنحنية بتاعة زها حديد، وبيخليك تجرب مية بديل في وقت قصير.","parametric.svg","رسمة NEGM الأصلية"],
+["سستينابيليتي (استدامة)","Sustainability","تصميم مبنى يراعي البيئة ويوفر الطاقة والمياه ويعيش كتير من غير ما يضر اللي حواليه. أمثلتها توجيه الشبابيك للهوا الطبيعي، والخلايا الشمسية على السطح، والخامات المحلية، زي ما البيوت القديمة كانت بتتبرد بالملقف والمشربية.","sustainability.svg","رسمة NEGM الأصلية"],
+["فوكال بوينت (نقطة جذب)","Focal Point","العنصر اللي عينك تروح له أول ما تشوف المبنى أو الفراغ، وبيبقى مركز التصميم كله. زي القبة في جامع، أو السلم الكبير في بهو فندق، أو شجرة في نص فناء، وكل الطرق والخطوط حوالينه بتوديك ليه.","focal-point.svg","رسمة NEGM الأصلية"]
 ];
 function renderTerms(){
  const q=normAr($('termSearch').value.trim());
@@ -928,48 +968,49 @@ const SEC_CATS={all:'الكل',whole:'بيت كامل',under:'تحت الأرض 
 const SEC_INK='#141414',SEC_GOLD='#8a6d1c',SEC_GREY='#555';
 /* تهشيرات المواد — لكل لوحة نسختها بمعرّفات فريدة */
 function secDefs(u){return `<defs>
-<pattern id="${u}rc" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#f4f4f4"/><path d="M3 12 L7 4 L11 12 Z" fill="none" stroke="#333" stroke-width=".8"/><circle cx="13" cy="4" r="1.1" fill="#333"/><circle cx="3" cy="3" r=".9" fill="#333"/></pattern>
-<pattern id="${u}pc" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#fafafa"/><path d="M-2 14 L14 -2 M-2 6 L6 -2 M8 16 L16 8" stroke="#999" stroke-width=".7"/></pattern>
-<pattern id="${u}br" width="26" height="13" patternUnits="userSpaceOnUse"><rect width="26" height="13" fill="#fff"/><path d="M0 .5 H26 M0 7 H26 M13 0 V7 M6 7 V13 M19 7 V13" stroke="#444" stroke-width=".9" fill="none"/></pattern>
-<pattern id="${u}ins" width="12" height="9" patternUnits="userSpaceOnUse"><rect width="12" height="9" fill="#fff"/><path d="M0 7 L3 2 L6 7 L9 2 L12 7" fill="none" stroke="#333" stroke-width=".9"/></pattern>
-<pattern id="${u}soil" width="26" height="17" patternUnits="userSpaceOnUse"><rect width="26" height="17" fill="#f8f8f8"/><path d="M3 14 L12 5 M16 15 L24 7" stroke="#888" stroke-width=".8"/></pattern>
-<pattern id="${u}sand" width="11" height="11" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="#fdfdfd"/><circle cx="3" cy="3" r=".9" fill="#888"/><circle cx="8" cy="8" r=".9" fill="#888"/><circle cx="9" cy="2" r=".7" fill="#aaa"/></pattern>
-<pattern id="${u}tile" width="18" height="8" patternUnits="userSpaceOnUse"><rect width="18" height="8" fill="#fff"/><path d="M0 4 H18 M9 0 V8" stroke="#bbb" stroke-width=".7"/></pattern>
-<pattern id="${u}glass" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#f2f7f9"/><path d="M-2 10 L10 -2 M4 16 L16 4" stroke="#9db8c2" stroke-width=".8"/></pattern>
-<pattern id="${u}water" width="26" height="11" patternUnits="userSpaceOnUse"><rect width="26" height="11" fill="#eef5f8"/><path d="M0 6 Q6.5 2 13 6 T26 6" fill="none" stroke="#7ba3b5" stroke-width=".9"/></pattern>
-<pattern id="${u}wood" width="16" height="10" patternUnits="userSpaceOnUse"><rect width="16" height="10" fill="#fbfaf7"/><path d="M0 3 Q8 1 16 3 M0 7 Q8 5 16 7" fill="none" stroke="#999" stroke-width=".7"/></pattern>
+<pattern id="${u}rc" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#fff"/><path d="M-2 16 L16 -2 M-2 9 L9 -2 M5 16 L16 5" stroke="#222" stroke-width=".75"/><path d="M9 12 L11 9 L13 12 Z" fill="none" stroke="#555" stroke-width=".6"/><circle cx="3" cy="11" r=".8" fill="#555"/></pattern>
+<pattern id="${u}pc" width="18" height="14" patternUnits="userSpaceOnUse"><rect width="18" height="14" fill="#fff"/><path d="M3 10 L5.5 6 L8 10 Z" fill="none" stroke="#555" stroke-width=".7"/><circle cx="13" cy="4" r="1.4" fill="none" stroke="#555" stroke-width=".7"/><circle cx="15" cy="11" r=".8" fill="#555"/><circle cx="2" cy="3" r=".8" fill="#555"/></pattern>
+<pattern id="${u}br" width="26" height="13" patternUnits="userSpaceOnUse"><rect width="26" height="13" fill="#fff"/><path d="M-2 15 L15 -2 M4 15 L21 -2 M10 15 L27 -2 M16 15 L33 -2" stroke="#333" stroke-width=".8"/><path d="M0 .5 H26 M0 6.5 H26 M0 12.5 H26" stroke="#111" stroke-width="1"/></pattern>
+<pattern id="${u}ins" width="12" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" fill="#fff"/><path d="M0 10 L6 0 L12 10 M0 0 L6 10 L12 0" fill="none" stroke="#222" stroke-width=".8"/></pattern>
+<pattern id="${u}damp" width="22" height="8" patternUnits="userSpaceOnUse"><rect width="22" height="8" fill="#fff"/><rect x="0" y="1.5" width="13" height="5" fill="#111"/></pattern>
+<pattern id="${u}soil" width="26" height="17" patternUnits="userSpaceOnUse"><rect width="26" height="17" fill="#fff"/><path d="M3 14 L12 5 M16 15 L24 7" stroke="#666" stroke-width=".9"/></pattern>
+<pattern id="${u}sand" width="11" height="11" patternUnits="userSpaceOnUse"><rect width="11" height="11" fill="#fff"/><circle cx="3" cy="3" r=".9" fill="#666"/><circle cx="8" cy="8" r=".9" fill="#666"/><circle cx="9" cy="2" r=".7" fill="#888"/></pattern>
+<pattern id="${u}gravel" width="16" height="12" patternUnits="userSpaceOnUse"><rect width="16" height="12" fill="#fff"/><circle cx="4" cy="4" r="2.6" fill="none" stroke="#444" stroke-width=".8"/><circle cx="11" cy="9" r="2.8" fill="none" stroke="#444" stroke-width=".8"/><circle cx="13" cy="2.5" r="1.8" fill="none" stroke="#444" stroke-width=".8"/></pattern>
+<pattern id="${u}tile" width="18" height="8" patternUnits="userSpaceOnUse"><rect width="18" height="8" fill="#fff"/><path d="M0 4 H18 M9 0 V8" stroke="#999" stroke-width=".7"/></pattern>
+<pattern id="${u}glass" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#fff"/><path d="M-2 10 L10 -2 M4 16 L16 4" stroke="#777" stroke-width=".7"/></pattern>
+<pattern id="${u}water" width="26" height="11" patternUnits="userSpaceOnUse"><rect width="26" height="11" fill="#fff"/><path d="M0 6 Q6.5 2 13 6 T26 6" fill="none" stroke="#555" stroke-width=".9"/></pattern>
+<pattern id="${u}wood" width="16" height="10" patternUnits="userSpaceOnUse"><rect width="16" height="10" fill="#fff"/><path d="M0 3 Q8 1 16 3 M0 7 Q8 5 16 7" fill="none" stroke="#666" stroke-width=".7"/></pattern>
 </defs>`}
 function secF(u,n){return `url(#${u}${n})`}
 function secR(x,y,w,h,f,sw){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f||'#fff'}" stroke="${SEC_INK}" stroke-width="${sw||2.6}"/>`}
 function secL(x1,y1,x2,y2,w,d,c){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c||SEC_INK}" stroke-width="${w||1}" ${d?`stroke-dasharray="${d}"`:''}/>`}
-function secT(x,y,t,sz,a,w,c){return `<text x="${x}" y="${y}" font-size="${sz||10.5}" font-weight="${w||700}" fill="${c||SEC_INK}" direction="ltr" text-anchor="${a||'middle'}" font-family="'Noto Sans Arabic',sans-serif">${t}</text>`}
+function secT(x,y,t,sz,a,w,c){return `<text x="${x}" y="${y}" font-size="${sz||10.5}" font-weight="${w||700}" fill="${c||SEC_INK}" direction="ltr" text-anchor="${a||'middle'}" font-family="'Noto Sans Arabic',sans-serif" style="paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">${t}</text>`}
 /* نداء طبقة: نقطة على العنصر + خط إشارة + رف أفقي تحت النص */
 function secCL(px,py,tx,ty,t,side){
-  const end=side!=='L',lx=end?354:6,a=end?'end':'start';
-  const shelf=end?secL(tx,ty+3.5,354,ty+3.5,.9):secL(6,ty+3.5,tx,ty+3.5,.9);
-  return secL(px,py,tx,ty+3.5,.9)+shelf+`<circle cx="${px}" cy="${py}" r="2.2" fill="${SEC_INK}"/>`+secT(lx,ty,t,10.5,a,700);
+  const end=side!=='L',lx=end?348:12,a=end?'end':'start';
+  const shelf=end?secL(tx,ty+3.5,348,ty+3.5,.9):secL(12,ty+3.5,tx,ty+3.5,.9);
+  return secL(px,py,tx,py,.8)+secL(tx,py,tx,ty+3.5,.8)+shelf+`<circle cx="${px}" cy="${py}" r="2.2" fill="${SEC_INK}"/>`+secT(lx,ty,t,10.5,a,700);
 }
 /* نداءات طبقات مكدسة بخطوط أفقية بعدد الطبقات (زي لوحة القطاعات) */
 function secStack(x,y,items,side){
-  /* items: [[px,py,النص],...] بالترتيب من فوق لتحت؛ x = بداية الرف */
   let s='';const end=side!=='L';
   items.forEach((it,i)=>{const ty=y+i*15.5;
-    s+=secL(it[0],it[1],x,ty+3.5,.8)+(end?secL(x,ty+3.5,354,ty+3.5,.8):secL(6,ty+3.5,x,ty+3.5,.8))
+    s+=secL(it[0],it[1],x,it[1],.8)+secL(x,it[1],x,ty+3.5,.8)+(end?secL(x,ty+3.5,348,ty+3.5,.8):secL(12,ty+3.5,x,ty+3.5,.8))
       +`<circle cx="${it[0]}" cy="${it[1]}" r="2" fill="${SEC_INK}"/>`
-      +secT(end?354:6,ty,it[2],10,end?'end':'start',700);});
+      +secT(end?348:12,ty,it[2],10,end?'end':'start',700);});
   return s;
 }
 /* بُعد رأسي بشرط مائلة + نص أفقي على خلفية بيضاء */
 function secDimV(x,y1,y2,t,side){
   const lx=side==='L'?x-3:x+3,a=side==='L'?'end':'start';
-  const w=t.length*6.4+6,bx=side==='L'?lx-w:lx;
+  const w=Math.min(t.length*6.4+6,64),bx=side==='L'?lx-w:lx;
   return secL(x,y1,x,y2,.9)
     +secL(x-4,y1+4,x+4,y1-4,1.4)+secL(x-4,y2+4,x+4,y2-4,1.4)
     +`<rect x="${bx}" y="${(y1+y2)/2-8}" width="${w}" height="15" fill="#fff"/>`
     +secT(lx,(y1+y2)/2+4,t,10,a,700);
 }
 function secDimH(y,x1,x2,t){
-  const w=t.length*6.4+6;
+  const w=Math.min(t.length*6.4+6,90);
   return secL(x1,y,x2,y,.9)+secL(x1-4,y+4,x1+4,y-4,1.4)+secL(x2-4,y+4,x2+4,y-4,1.4)
     +`<rect x="${(x1+x2)/2-w/2}" y="${y-8}" width="${w}" height="15" fill="#fff"/>`
     +secT((x1+x2)/2,y+4,t,10,'middle',700);
@@ -993,13 +1034,14 @@ function secGnd(y,x1,x2){
   return s;
 }
 /* اللوحة: ورقة بيضاء + إطار + شريط عنوان بالمقياس */
-function secSheet(u,title,scale,inner){
+let SEC_FIG=0;
+function secSheet(u,title,scale,inner){SEC_FIG++;const fig=SEC_FIG;
   return `<svg viewBox="0 0 360 240" role="img">${secDefs(u)}
 <rect x="1" y="1" width="358" height="238" fill="#fff"/>
 <rect x="5" y="5" width="350" height="230" fill="none" stroke="${SEC_INK}" stroke-width="1.6"/>
 ${inner}
 ${secL(5,214,355,214,1.4)}${secL(96,214,96,235,1)}
-${secT(350,229,title,12,'end',800,SEC_GOLD)}
+${secT(350,229,title+' — شكل رقم ('+fig+')',11.5,'end',800,SEC_GOLD)}
 ${secT(50,229,'مقياس ⁦'+scale+'⁩',10.5,'middle',800)}
 </svg>`;
 }
@@ -1010,19 +1052,21 @@ const SECTIONS=[
  [ ['خط قطاع — تقيل (المقطوع)',2.8,''],['خط إسقاط — رفيع (الظاهر)',1,''],
    ['خط مخفي — متقطع',1,'7 4'],['خط محور — خط ونقطة',.9,'16 3 3 3'],
    ['خط كسر — لقطع الرسمة',1.2,''],['تهشير — سطح مقطوع',0,'']
- ].map((r,i)=>{const y=28+i*17;let sample;
+ ].map((r,i)=>{const y=24+i*14;let sample;
    if(i===4)sample=`<path d="M30 ${y-4} H82 L92 ${y-11} L102 ${y+3} H170" fill="none" stroke="${SEC_INK}" stroke-width="1.2"/>`;
-   else if(i===5)sample=secR(30,y-11,140,13,secF('s0','rc'),2.2);
+   else if(i===5)sample=secR(30,y-10,140,12,secF('s0','rc'),2.2);
    else sample=secL(30,y-4,170,y-4,r[1],r[2]);
    return sample+secT(348,y,r[0],11,'end',700)}).join('')
- +secL(12,132,348,132,.8)
- +secLvl(70,152,'+3.00','R')+secT(70,166,'رمز المنسوب',10,'middle',700)
- +secL(150,136,150,150,.9,'10 3 3 3')+`<circle cx="150" cy="152" r="9" fill="#fff" stroke="${SEC_INK}" stroke-width="1.2"/>`+secT(150,156,'أ',11,'middle',800)+secT(150,166,'اسم المحور',10,'middle',700)
- +secL(215,146,285,146,2.2)+`<path d="M285 146 l-11 -5 v10 Z" fill="${SEC_INK}"/>`+secT(250,166,'اتجاه القطع أ–أ',10,'middle',700)
- +secDimH(152,300,344,'⁦25⁩')
- +secL(12,172,348,172,.8)
- +[['rc','خ. مسلحة'],['pc','خ. عادية'],['br','طوب'],['ins','عزل'],['soil','تربة'],['tile','رخام / بلاط']]
-   .map((h,i)=>secR(10+i*57,178,52,17,secF('s0',h[0]),1.8)+secT(36+i*57,207,h[1],9.5,'middle',700)).join('')
+ +secL(12,104,348,104,.8)
+ +secLvl(70,124,'+3.00','R')+secT(70,138,'رمز المنسوب',10,'middle',700)
+ +secL(150,108,150,122,.9,'10 3 3 3')+`<circle cx="150" cy="124" r="9" fill="#fff" stroke="${SEC_INK}" stroke-width="1.2"/>`+secT(150,128,'أ',11,'middle',800)+secT(150,138,'اسم المحور',10,'middle',700)
+ +secL(215,118,285,118,2.2)+`<path d="M285 118 l-11 -5 v10 Z" fill="${SEC_INK}"/>`+secT(250,138,'اتجاه القطع أ–أ',10,'middle',700)
+ +secDimH(124,300,344,'⁦25⁩')
+ +secL(12,144,348,144,.8)
+ +[['rc','خ. مسلحة'],['pc','خ. عادية'],['br','طوب'],['ins','عزل حرارة'],['damp','عزل رطوبة'],['sand','رمل']]
+   .map((h,i)=>secR(10+i*57,148,52,13,secF('s0',h[0]),1.8)+secT(36+i*57,171,h[1],9,'middle',700)).join('')
+ +[['gravel','زلط'],['soil','تربة / ردم'],['tile','رخام / بلاط'],['glass','زجاج'],['wood','خشب'],['water','مية']]
+   .map((h,i)=>secR(10+i*57,176,52,13,secF('s0',h[0]),1.8)+secT(36+i*57,199,h[1],9,'middle',700)).join('')
 ),'جدول اللوحة التنفيذية: كل خط له معنى، وكل مادة مقطوعة لها تهشيرها. خط القطاع أتقل خط في الرسمة لأنه مكان القطع نفسه.'],
 
 /* 2 — بيت 3 أدوار */
@@ -1133,13 +1177,13 @@ const SECTIONS=[
 
 /* 7 — بدروم */
 ['under','قطاع بدروم مع العزل المائي',secSheet('s6','قطاع بدروم','1:50',
- secR(8,58,224,152,secF('s6','soil'),0).replace('stroke="#141414"','stroke="none"')
+ secR(8,58,224,152,secF('s6','soil'),0).replace('stroke="#141414"','stroke="none"')+secR(70,68,116,102,'#fff',0).replace('stroke="#141414"','stroke="none"')
  +secGnd(58,8,232)
  +secR(66,30,14,28,secF('s6','br'),2.4)+secR(176,30,14,28,secF('s6','br'),2.4)
  +secR(60,58,136,10,secF('s6','rc'),2.6)
  +secR(66,68,12,102,secF('s6','rc'),2.6)+secR(178,68,12,102,secF('s6','rc'),2.6)
- +secL(63,68,63,170,3.4)+secL(193,68,193,170,3.4)
- +secR(58,170,140,14,secF('s6','rc'),2.6)+secL(58,187,198,187,3.4)+secR(52,190,152,8,secF('s6','pc'),1.8)
+ +secL(63,68,63,170,4,'13 6')+secL(193,68,193,170,4,'13 6')
+ +secR(58,170,140,14,secF('s6','rc'),2.6)+secL(58,187,198,187,4,'13 6')+secR(52,190,152,8,secF('s6','pc'),1.8)
  /* شباك تهوية عالي ومنور */
  +secR(178,74,12,22,secF('s6','glass'),1.4)+secR(196,58,26,52,'#fff',1.6)+secL(196,58,222,58,2.6)
  +secR(92,138,44,32,'#fff',1.4)+secL(92,154,136,154,1)+secL(114,138,114,170,1)
@@ -1209,7 +1253,7 @@ const SECTIONS=[
  +secR(186,92,14,26,'#fff',2)
  /* أرضية بميل + عزل طالع على الحوائط */
  +`<path d="M42 158 L202 166 L202 172 L42 164 Z" fill="${secF('s10','tile')}" stroke="${SEC_INK}" stroke-width="1.8"/>`
- +`<path d="M44 138 L44 163 L200 171 L200 138" fill="none" stroke="#222" stroke-width="3.2"/>`
+ +`<path d="M44 138 L44 163 L200 171 L200 138" fill="none" stroke="#111" stroke-width="4" stroke-dasharray="13 6"/>`
  +secR(42,172,160,14,secF('s10','rc'),2.6)
  /* بيبة وصرف */
  +secR(140,160,16,5,'#fff',1.6)+secL(148,165,148,202,4)+secL(148,202,196,202,4)
@@ -1307,14 +1351,14 @@ const SECTIONS=[
 
 /* 17 — حمام سباحة */
 ['spaces','قطاع حمام سباحة',secSheet('s16','قطاع حمام سباحة','1:50',
- secR(8,66,224,144,secF('s16','soil'),0).replace('stroke="#141414"','stroke="none"')
+ secR(8,66,224,144,secF('s16','soil'),0).replace('stroke="#141414"','stroke="none"')+secR(62,80,122,90,'#fff',0).replace('stroke="#141414"','stroke="none"')
  +secGnd(66,8,232)
  +secR(44,58,150,8,secF('s16','tile'),2)
  +secR(56,66,14,104,secF('s16','rc'),2.6)+secR(168,66,14,104,secF('s16','rc'),2.6)
- +secL(53,66,53,170,3.2)+secL(185,66,185,170,3.2)
+ +secL(53,66,53,170,4,'13 6')+secL(185,66,185,170,4,'13 6')
  +secR(70,78,98,92,secF('s16','water'),0).replace('stroke="#141414"','stroke="none"')
  +secL(70,78,168,78,1.6)
- +secR(48,170,142,16,secF('s16','rc'),2.6)+secL(48,189,190,189,3.2)+secR(42,192,154,8,secF('s16','pc'),1.8)
+ +secR(48,170,142,16,secF('s16','rc'),2.6)+secL(48,189,190,189,4,'13 6')+secR(42,192,154,8,secF('s16','pc'),1.8)
  /* سلم معدني وفتحات سحب/طرد */
  +secL(158,58,158,120,2)+secL(166,58,166,120,2)+[76,92,108].map(y=>secL(158,y,166,y,1.6)).join('')
  +`<circle cx="74" cy="160" r="5" fill="#fff" stroke="${SEC_INK}" stroke-width="1.6"/>`
@@ -1329,7 +1373,7 @@ const SECTIONS=[
  +secGnd(62,8,232)
  +secR(56,62,128,12,secF('s17','rc'),2.6)
  +secR(56,74,12,96,secF('s17','rc'),2.6)+secR(172,74,12,96,secF('s17','rc'),2.6)
- +secL(53,74,53,170,3.2)+secL(187,74,187,170,3.2)
+ +secL(53,74,53,170,4,'13 6')+secL(187,74,187,170,4,'13 6')
  +secR(68,92,104,78,secF('s17','water'),0).replace('stroke="#141414"','stroke="none"')
  +secL(68,92,172,92,1.6)
  +secR(48,170,144,14,secF('s17','rc'),2.6)+secR(42,184,156,8,secF('s17','pc'),1.8)
@@ -1388,19 +1432,259 @@ const SECTIONS=[
  +secT(50,116,'ميل ⁦30°⁩',11,'middle',800)
  +secStack(240,34,[[122,95,'حلية / قرميد القمة'],[78,126,'قرميد على ميول 30°'],[72,139,'عزل مائي تحت القرميد'],[122,156,'بلاطة سقف خرسانة'],[67,186,'حيطة خارجية 25 سم']])
 ),'ميل القرميد الشائع 25–35 درجة، وتحت القرميد عزل مائي، والفراغ تحت السقف بيتعزل حرارياً وبيتهوى.']
+,
+/* حوض زهور أرضي على الرصيف — قاعه مائل ناحية الصرف */
+['details','حوض زهور أرضي — قطاع',secSheet('n1','حوض زهور أرضي','1:20',
+ secR(8,189,224,21,secF('n1','soil'),0).replace('stroke="#141414"','stroke="none"')
+ +secL(8,198,232,198,.8,'8 5')
+ +secR(34,18,26,171,secF('n1','br'),2.6)+secR(60,18,4,171,'#fff',1)
+ +secR(41,28,12,62,secF('n1','glass'),1.6)+secL(47,28,47,90,1.2)
+ +secR(37,90,30,6,secF('n1','tile'),1.8)
+ +secR(8,138,26,12,secF('n1','rc'),2.2)+secR(8,134,26,4,secF('n1','tile'),1.2)
+ +secR(30,122,4,12,secF('n1','tile'),1.4)
+ +secT(20,112,'جوه',11,'middle',800)
+ +secR(64,122,76,22,secF('n1','soil'),1.4)
+ +`<path d="M64 124 Q82 118 102 123 T140 122" fill="none" stroke="${SEC_INK}" stroke-width="1.6"/>`
+ +secR(64,144,76,9,secF('n1','sand'),1)
+ +secR(64,153,76,12,'#f6f6f6',1)
+ +[72,84,96,108,120,132].map(x=>`<circle cx="${x}" cy="157" r="2.6" fill="none" stroke="#666" stroke-width=".9"/><circle cx="${x-5}" cy="162" r="2.2" fill="none" stroke="#666" stroke-width=".9"/>`).join('')
+ +`<path d="M64 165 L140 171 L140 176 L64 172 Z" fill="${secF('n1','pc')}" stroke="${SEC_INK}" stroke-width="1.2"/>`
+ +secL(64,174,140,178,4,'13 6')+secL(66,174,66,124,4,'13 6')+secL(138,176,138,124,4,'13 6')
+ +secR(60,179,88,10,secF('n1','pc'),2)
+ +secR(140,110,14,79,secF('n1','br'),2.6)+secR(154,110,3,79,'#fff',1)
+ +secR(136,104,24,6,secF('n1','tile'),2)
+ +secL(102,122,102,96,1.8)
+ +[[88,104],[116,100],[96,90],[110,86]].map(p=>`<path d="M102 104 Q${p[0]} ${p[1]+6} ${p[0]} ${p[1]}" fill="none" stroke="${SEC_INK}" stroke-width="1.3"/>`).join('')
+ +secL(140,168,158,168,4)+secL(140,174,158,174,1.4)
+ +secR(157,164,35,6,secF('n1','tile'),1.6)+secR(157,170,35,6,secF('n1','sand'),.8)
+ +secR(157,176,35,10,secF('n1','pc'),1.4)
+ +secR(192,156,14,34,secF('n1','pc'),2.4)
+ +secR(206,182,26,8,'#444',1.4)
+ +secGnd(190,206,232)
+ +secLvl(157,164,'+0.15','R')
+ +`<path d="M206 182 L213 174 L220 182 Z" fill="${SEC_INK}"/>`+secT(221,172,'⁦±0.00⁩',9,'middle',800)
+ +secDimV(166,164,104,'⁦60⁩','R')+secL(160,104,170,104,.8,'5 4')
+ +secDimH(208,64,140,'عرض الحوض ⁦75⁩ سم')
+ +secStack(235,24,[[148,107,'طبانة رخام'],[147,130,'حيطة الحوض'],[102,134,'طين زراعة'],[102,148,'رمل'],[102,159,'زلط تصريف'],[102,170,'خرسانة ميول'],[102,176,'عازلة رطوبة 2 سم'],[102,184,'دكة خرسانة عادية'],[174,167,'رصيف'],[199,172,'بردورة خرسانة عادية'],[102,201,'ردم مدكوك']])
+),'قاع الحوض الأرضي بيبقى مائل ناحية فتحة الصرف عشان المية الزيادة ما تقفش وتعفّن الجذور، والعزل بيطلع على جوانب الحوض من جوه عشان الرطوبة ما توصلش لحيطة المبنى. الرصيف أعلى من الشارع 15 سم والبردورة هي الحد بينهم.'],
+
+/* حوض زهور كابولي بواجهة دور متكرر — قاع أفقي وقصاري فخارية */
+['details','حوض زهور بواجهة دور متكرر',secSheet('n2','حوض زهور — دور متكرر','1:20',
+ secR(40,16,28,194,secF('n2','br'),2.6)+secR(68,16,4,194,'#fff',1)
+ +secR(47,26,14,76,secF('n2','glass'),1.6)+secL(54,26,54,102,1.2)
+ +secR(43,102,32,6,secF('n2','tile'),1.8)
+ +secR(47,188,14,22,secF('n2','glass'),1.4)
+ +secR(8,150,32,14,secF('n2','rc'),2.4)+secR(8,146,32,4,secF('n2','tile'),1.2)
+ +secLvl(44,150,'+3.00','L')
+ +secT(22,120,'جوه',11,'middle',800)
+ +secR(40,164,128,14,secF('n2','rc'),2.8)
+ +secL(48,168,164,168,2.6)+secL(164,168,164,175,2.6)
+ +[84,112,140].map(x=>`<circle cx="${x}" cy="168" r="2.4" fill="${SEC_INK}"/>`).join('')
+ +secL(158,178,166,178,1.6)
+ +secL(72,162,164,162,4,'13 6')+secL(74,162,74,122,4,'13 6')+secL(150,162,150,122,4,'13 6')
+ +secR(72,155,92,6,secF('n2','pc'),1.2)
+ +secR(72,122,92,33,secF('n2','sand'),1)
+ +[80,92,104,116,128,140].map(x=>`<circle cx="${x}" cy="148" r="2.6" fill="none" stroke="#666" stroke-width=".9"/>`).join('')
+ +[82,114].map(x=>`<path d="M${x} 122 h28 l-4 28 h-20 Z" fill="#fff" stroke="${SEC_INK}" stroke-width="2"/><rect x="${x-2}" y="116" width="32" height="7" fill="#fff" stroke="${SEC_INK}" stroke-width="1.8"/>`
+   +secL(x+14,116,x+14,92,1.8)
+   +`<path d="M${x+14} 104 Q${x+4} 102 ${x+2} 94 M${x+14} 98 Q${x+24} 96 ${x+26} 88" fill="none" stroke="${SEC_INK}" stroke-width="1.3"/>`).join('')
+ +secR(152,114,12,50,secF('n2','br'),2.6)+secR(164,114,4,50,'#fff',1)
+ +secR(148,108,24,6,secF('n2','tile'),2)
+ +secL(140,164,140,190,4)+secL(140,190,78,190,4)+secL(78,190,78,210,4)
+ +secDimV(184,164,108,'⁦56⁩','R')+secL(172,108,188,108,.8,'5 4')+secL(168,164,188,164,.8,'5 4')
+ +secDimH(207,72,168,'بروز الحوض ⁦70⁩ سم')
+ +secStack(235,28,[[54,64,'شباك الدور المتكرر'],[160,111,'طبانة رخام'],[96,134,'قصاري زرع فخارية'],[145,132,'زلط حوالين القصاري'],[118,158,'قاع أفقي — خرسانة تسوية'],[118,162,'عزل رطوبة طالع على الجوانب'],[118,171,'بلاطة كابولي — حديد علوي'],[140,190,'صرف على ماسورة الواجهة']])
+),'في الدور المتكرر قاع الحوض أفقي والزرع بيبقى في قصاري فخارية محطوطة جوه الحوض وحواليها زلط يملا الفراغ، مش طمي على طول — عشان الوزن والحمل على الكابولي يبقوا محسوبين. الصرف بينزل على ماسورة صرف الواجهة، مش يقطر على اللي تحت.'],
+
+/* مساقط سلم: بدروم/أرضي — متكرر — سطح، بدرجات مرقمة */
+['spaces','مساقط سلم — أرضي ومتكرر وسطح',secSheet('n3','مساقط سلم — 3 أدوار','1:50',
+ (()=>{
+  const plan=(x,kind)=>{
+   const y=44,w=94,h=128;let s='';
+   s+=secR(x,y,w,h,secF('n3','br'),2.6)+secR(x+7,y+7,w-14,h-14,'#fff',1.6);
+   s+=secR(x+10,y+7,74,26,'#fff',1.6)
+     +secT(x+47,y+117,kind==='roof'?'⁦+9.00⁩':kind==='rep'?'⁦+3.00⁩':'⁦±0.00⁩',8,'middle',800);
+   for(let i=0;i<9;i++){const ty=y+33+i*8;
+     s+=secL(x+10,ty+8,x+44,ty+8,1.1)
+       +`<circle cx="${x+30}" cy="${ty+4}" r="4.2" fill="#fff" stroke="#888" stroke-width=".8"/>`
+       +secT(x+30,ty+6.2,'⁦'+(10+i)+'⁩',6.5,'middle',700);}
+   if(kind==='roof'){
+     s+=secR(x+50,y+33,34,72,secF('n3','tile'),1.6)
+       +`<text x="${x+67}" y="${y+69}" font-size="9" font-weight="700" fill="${SEC_INK}" text-anchor="middle" font-family="'Noto Sans Arabic',sans-serif" transform="rotate(-90 ${x+67} ${y+69})">بلاطة السطح</text>`;
+   }else{
+     for(let i=0;i<9;i++){const ty=y+105-i*8;
+       s+=secL(x+50,ty,x+84,ty,1.1)
+         +`<circle cx="${x+64}" cy="${ty-4}" r="4.2" fill="#fff" stroke="#888" stroke-width=".8"/>`
+         +secT(x+64,ty-1.8,'⁦'+(i+1)+'⁩',6.5,'middle',700);}
+   }
+   s+=secR(x+44,y+33,6,72,'#fff',1.2)
+     +secL(x+44,y+33,x+44,y+105,1.8)+secL(x+50,y+33,x+50,y+105,1.8);
+   if(kind!=='roof')s+=secL(x+78,y+100,x+78,y+44,1.6,'',SEC_GOLD)
+     +`<path d="M${x+78} ${y+38} l-4 8 h8 Z" fill="${SEC_GOLD}"/>`;
+   s+=secL(x+16,y+44,x+16,y+100,1.6,'',SEC_GOLD)
+     +`<path d="M${x+16} ${y+106} l-4 -8 h8 Z" fill="${SEC_GOLD}"/>`;
+   const dx=kind==='roof'?x+20:x+58;
+   s+=secR(dx,y+h-8,24,8,'#fff',0).replace('stroke="#141414"','stroke="none"')
+     +secL(dx,y+h-7,dx,y+h-31,1.8)
+     +`<path d="M${dx} ${y+h-31} A24 24 0 0 1 ${dx+24} ${y+h-7}" fill="none" stroke="${SEC_INK}" stroke-width=".9"/>`;
+   if(kind==='rep')s+=secL(x+6,y+96,x+88,y+52,1.6,'12 5');
+   s+=secL(x+3.5,y-2,x+3.5,y+h+2,.8,'12 3 3 3')+secL(x+w-3.5,y-2,x+w-3.5,y+h+2,.8,'12 3 3 3')
+     +`<circle cx="${x+3.5}" cy="${y-13}" r="7.5" fill="#fff" stroke="${SEC_INK}" stroke-width="1.1"/>`+secT(x+3.5,y-9.5,'⁦1⁩',9,'middle',800)
+     +`<circle cx="${x+w-3.5}" cy="${y-13}" r="7.5" fill="#fff" stroke="${SEC_INK}" stroke-width="1.1"/>`+secT(x+w-3.5,y-9.5,'⁦2⁩',9,'middle',800);
+   return s;
+  };
+  return plan(24,'gnd')+plan(136,'rep')+plan(248,'roof')
+   +`<circle cx="12" cy="47.5" r="7.5" fill="#fff" stroke="${SEC_INK}" stroke-width="1.1"/>`+secT(12,51,'أ',9,'middle',800)
+   +`<circle cx="12" cy="168.5" r="7.5" fill="#fff" stroke="${SEC_INK}" stroke-width="1.1"/>`+secT(12,172,'ب',9,'middle',800)
+   +secL(19,47.5,342,47.5,.8,'12 3 3 3')+secL(19,168.5,342,168.5,.8,'12 3 3 3')
+   +secT(71,20,'بدروم / أرضي',10,'middle',800)
+   +secT(183,20,'دور متكرر',10,'middle',800)
+   +secT(295,20,'سطح',10,'middle',800)
+   +secDimH(186,24,118,'⁦3.68⁩')+secDimH(186,136,230,'⁦3.68⁩')+secDimH(186,248,342,'⁦3.68⁩')
+   +secT(180,200,'بير السلم ⁦5.00 × 3.68⁩ م — قائمة ⁦16.7⁩ × نائمة ⁦28⁩ سم',9.5,'middle',700)
+   +secT(180,211,'السهم الذهبي اتجاه الصعود — ترقيم الدرجات بيتكرر كل دور',9,'middle',700);
+ })()
+),'نفس بير السلم في 3 حالات: الأرضي بابه من المدخل والدرجات مرقمة من 1 لحد 18، المتكرر بيبان فيه خط القطع المائل، والسطح القلبة اللي طالعة بس هي اللي بتوصل وباقي الفتحة بتتقفل ببلاطة. الترقيم بيبدأ من أول درجة تحت وبيتكرر في كل دور.'],
+/* n4 — طبقات عازلة في دور السطح */
+['roofs','طبقات عازلة في دور السطح',secSheet('n4','طبقات عازلة — دور السطح','1:10',
+ secR(22,40,22,87,secF('n4','br'),2.6)+secR(18,34,30,6,secF('n4','pc'),1.8)
+ +secR(50,62,5,18,secF('n4','tile'),1.4)
+ +`<path d="M47 125 V64" fill="none" stroke="#111" stroke-width="4" stroke-dasharray="13 6"/>`
+ +`<path d="M44 80 L216 74 L216 80 L44 86 Z" fill="${secF('n4','tile')}" stroke="${SEC_INK}" stroke-width="1.8"/>`
+ +`<path d="M44 86 L216 80 L216 85 L44 91 Z" fill="#eee" stroke="${SEC_INK}" stroke-width="1"/>`
+ +`<path d="M44 91 L216 85 L216 95 L44 101 Z" fill="${secF('n4','sand')}" stroke="${SEC_INK}" stroke-width="1.2"/>`
+ +`<path d="M44 101 L216 95 L216 113 L44 113 Z" fill="${secF('n4','pc')}" stroke="${SEC_INK}" stroke-width="1.2"/>`
+ +secR(44,113,172,10,secF('n4','ins'),1.2)+secR(44,123,172,4,'#222',1.2)
+ +secR(22,127,194,24,secF('n4','rc'),2.8)+secR(44,151,172,4,'#fff',1.2)
+ +secR(22,155,22,42,secF('n4','br'),2.4)+secR(194,155,22,42,secF('n4','br'),2.4)
+ +secT(120,182,'الدور الأخير',11,'middle',700,SEC_GREY)
+ +secR(50,76,18,5,'#fff',1.6)+secR(56,81,8,9,'#fff',1.6)
+ +secR(12,90,52,8,'#fff',1.8)+secR(12,90,8,92,'#fff',1.8)
+ +secT(150,54,'ميل ⁦1%⁩ ناحية الجرجوري',10.5,'middle',800)
+ +secL(196,62,104,68,1.6)+`<path d="M104 68 l11 -3 l-3 9 Z" fill="${SEC_INK}"/>`
+ +secStack(238,22,[[150,79,'بلاط سطح ⁦2⁩ سم'],[150,85,'مونة أسمنتية ⁦2⁩ سم'],[150,93,'رمل تسوية ⁦5⁩ سم'],[150,106,'خرسانة ميول خفيفة'],[150,118,'عزل حراري ⁦5⁩ سم'],[150,125,'عزل رطوبة (ممبران)'],[150,139,'بلاطة مسلحة ⁦15⁩ سم'],[150,153,'بياض سقف ⁦1.5⁩ سم'],[33,70,'دروة طوب + طبانة'],[16,140,'جرجوري صرف مطر']])
+),'الترتيب من فوق: بلاط ومونة ورمل بيحموا العزل، وخرسانة الميول بتصرف المية بميل 1% على الجرجوري. العزل المائي بيطلع على الدروة ورا الوزرة، والحراري بيقلل حرارة الشمس على الدور الأخير.'],
+
+/* n5 — عزل رطوبة حمام في دور متكرر */
+['roofs','عزل رطوبة حمام — دور متكرر',secSheet('n5','عزل رطوبة حمام — دور متكرر','1:10',
+ secR(22,26,20,117,secF('n5','br'),2.6)+secR(198,26,20,117,secF('n5','br'),2.6)
+ +secR(42,26,5,74,secF('n5','tile'),1.2)+secR(193,26,5,78,secF('n5','tile'),1.2)
+ +`<path d="M42 100 L168 106 L198 104 L198 110 L168 112 L42 106 Z" fill="${secF('n5','tile')}" stroke="${SEC_INK}" stroke-width="1.8"/>`
+ +`<path d="M42 106 L168 112 L198 110 L198 115 L168 117 L42 111 Z" fill="#eee" stroke="${SEC_INK}" stroke-width="1"/>`
+ +`<path d="M42 111 L168 117 L198 115 L198 127 L168 129 L42 123 Z" fill="${secF('n5','sand')}" stroke="${SEC_INK}" stroke-width="1.2"/>`
+ +`<path d="M42 123 L168 129 L198 127 L198 139 L42 139 Z" fill="${secF('n5','pc')}" stroke="${SEC_INK}" stroke-width="1.2"/>`
+ +secR(42,139,156,4,'#222',1.2)
+ +`<path d="M49 141 V70 M191 141 V70" fill="none" stroke="#111" stroke-width="4" stroke-dasharray="13 6"/>`
+ +secR(22,143,196,24,secF('n5','rc'),2.8)+secR(42,167,156,4,'#fff',1.2)
+ +secR(22,171,20,30,secF('n5','br'),2.4)+secR(198,171,20,30,secF('n5','br'),2.4)
+ +secT(100,196,'الدور اللي تحت',11,'middle',700,SEC_GREY)
+ +secR(160,102,16,5,'#fff',1.6)+secL(168,107,168,186,4)+secL(168,186,212,186,4)
+ +secT(104,62,'ميل ⁦1%⁩ ناحية السيفون',10.5,'middle',800)
+ +secL(66,72,148,78,1.6)+`<path d="M148 78 l-11 -3 l3 9 Z" fill="${SEC_INK}"/>`
+ +secStack(238,24,[[110,106,'سيراميك أرضية ⁦2⁩ سم'],[110,111,'مونة أسمنتية ⁦2⁩ سم'],[110,119,'رمل تسوية'],[110,133,'خرسانة خفيفة (كسر طوب)'],[110,141,'عزل رطوبة (ممبران)'],[49,90,'امتداد رأسي ⁦30⁩ سم'],[110,155,'بلاطة مسلحة ⁦15⁩ سم'],[110,169,'بياض سقف ⁦1.5⁩ سم'],[190,186,'سيفون + صرف ⁦2⁩ بوصة']])
+),'العزل بيتمدد رأسيًا على الحوائط حوالي 30 سم ورا سيراميك الحوائط، وبيتختبر بالماء قبل تركيب الأرضية. الميل دايمًا ناحية السيفون عشان المية ما تقفش على الأرضية.'],
+
+/* n6 — عزل حمام في دور بدروم */
+['under','عزل حمام — دور بدروم',secSheet('n6','عزل حمام — دور بدروم','1:10',
+ secR(22,26,20,109,secF('n6','br'),2.6)+secR(198,26,20,109,secF('n6','br'),2.6)
+ +secR(42,26,5,66,secF('n6','tile'),1.2)+secR(193,26,5,70,secF('n6','tile'),1.2)
+ +`<path d="M42 92 L168 98 L198 96 L198 102 L168 104 L42 98 Z" fill="${secF('n6','tile')}" stroke="${SEC_INK}" stroke-width="1.8"/>`
+ +`<path d="M42 98 L168 104 L198 102 L198 107 L168 109 L42 103 Z" fill="#eee" stroke="${SEC_INK}" stroke-width="1"/>`
+ +`<path d="M42 103 L168 109 L198 107 L198 119 L42 119 Z" fill="${secF('n6','sand')}" stroke="${SEC_INK}" stroke-width="1.2"/>`
+ +secR(42,119,156,12,secF('n6','pc'),1.4)+secR(42,131,156,4,'#222',1.2)
+ +`<path d="M49 133 V64 M191 133 V64" fill="none" stroke="#111" stroke-width="4" stroke-dasharray="13 6"/>`
+ +secR(22,135,196,16,secF('n6','pc'),2.2)
+ +secR(22,151,196,26,secF('n6','sand'),1.6)+secL(22,160,218,160,1,'8 5')+secL(22,169,218,169,1,'8 5')
+ +secR(8,177,224,33,secF('n6','soil'),0).replace('stroke="#141414"','stroke="none"')
+ +secL(8,177,232,177,1,'9 5')
+ +secR(160,94,16,5,'#fff',1.6)+secL(168,99,168,196,4)+secL(168,196,214,196,4)
+ +secT(104,54,'ميل ⁦1%⁩ ناحية السيفون',10.5,'middle',800)
+ +secL(66,64,148,70,1.6)+`<path d="M148 70 l-11 -3 l3 9 Z" fill="${SEC_INK}"/>`
+ +secStack(238,24,[[110,98,'سيراميك أرضية ⁦2⁩ سم'],[110,103,'مونة أسمنتية ⁦2⁩ سم'],[110,112,'رمل تسوية'],[110,125,'خرسانة عادية ⁦10⁩ سم'],[110,133,'عزل رطوبة (ممبران)'],[110,143,'دكة عادية ⁦15⁩ سم'],[110,164,'ردم مدكوك طبقات'],[196,196,'صرف تحت الأرضية']])
+),'في البدروم مفيش بلاطة مسلحة تحت الحمام: دكة عادية على ردم مدكوك، وفوق العزل خرسانة عادية بتحميه من شغل التشطيب. الصرف بيعدي تحت الأرضية لبيارة أو مجمع لو منسوبه أوطى من شبكة الصرف.'],
+
+/* n7 — طبقة عازلة أفقية فوق حطة الردم */
+['under','طبقة عازلة أفقية فوق حطة الردم',secSheet('n7','طبقة عازلة فوق حطة الردم','1:20',
+ secR(8,100,224,110,secF('n7','soil'),0).replace('stroke="#141414"','stroke="none"')
+ +secR(24,110,72,52,secF('n7','sand'),1.4)+secL(24,126,96,126,1,'8 5')+secL(24,142,96,142,1,'8 5')
+ +secR(68,152,92,9,secF('n7','pc'),1.8)+secR(76,132,76,20,secF('n7','rc'),2.6)
+ +secL(84,146,144,146,1.6)+[92,108,124,140].map(x=>`<circle cx="${x}" cy="146" r="2.2" fill="${SEC_INK}"/>`).join('')
+ +secR(100,100,28,32,secF('n7','br'),2.6)
+ +secR(24,100,72,10,secF('n7','pc'),1.4)+secR(24,97,76,3,'#222',1)
+ +secR(24,93,72,4,'#eee',1)+secR(24,88,72,5,secF('n7','tile'),1.6)
+ +secR(100,18,28,77,secF('n7','br'),2.8)
+ +secR(96,18,4,70,'#fff',1)+secR(128,18,4,77,'#fff',1)+secR(92,76,4,12,secF('n7','tile'),1.4)
+ +secR(100,95,28,5,'#222',1.2)
+ +`<path d="M132 95 L216 100 L216 106 L132 101 Z" fill="${secF('n7','pc')}" stroke="${SEC_INK}" stroke-width="1.6"/>`
+ +secGnd(100,216,232)
+ +secT(58,40,'داخل',13,'middle',800)+secT(176,40,'خارج',13,'middle',800)
+ +secStack(238,26,[[114,50,'حيطة خارجية ⁦25⁩ سم'],[114,97,'طبقة عازلة أفقية'],[60,90,'أرضية داخلية + عزلها'],[172,99,'رصيف خارجي'],[114,116,'حيطة أساس'],[60,134,'ردم مدكوك طبقات'],[114,142,'أساس شريطي مسلح'],[114,156,'خرسانة عادية ⁦10⁩ سم']])
+ +secLvl(84,88,'+0.15','L')+secLvl(228,100,'±0.00','L')
+),'الطبقة العازلة الأفقية بتتحط فوق حطة الردم وأعلى من منسوب الأرض الخارجية، وأوطى من أرضية الدور الأرضي، وبتتصل بعزل الأرضية عشان تقطع صعود الرطوبة بالخاصية الشعرية في الحيطة.'],
+
+/* n8 — انخفاض أرضية الحمام في الأدوار المتكررة */
+['details','انخفاض أرضية الحمام — أدوار متكررة',secSheet('n8','انخفاض أرضية الحمام','1:10',
+ secR(16,84,88,6,secF('n8','tile'),1.8)+secR(16,90,88,5,'#eee',1)
+ +secR(16,95,88,9,secF('n8','sand'),1.2)+secR(16,104,88,22,secF('n8','rc'),2.8)
+ +secR(16,126,88,4,'#fff',1.2)
+ +secR(104,20,24,84,secF('n8','br'),2.8)+secR(104,104,24,54,secF('n8','rc'),2.8)
+ +secR(99,72,5,12,secF('n8','tile'),1.4)+secR(128,20,5,90,secF('n8','tile'),1.2)
+ +`<path d="M128 110 L216 107 L216 112 L128 115 Z" fill="${secF('n8','tile')}" stroke="${SEC_INK}" stroke-width="1.8"/>`
+ +`<path d="M128 115 L216 112 L216 117 L128 120 Z" fill="#eee" stroke="${SEC_INK}" stroke-width="1"/>`
+ +`<path d="M128 120 L216 117 L216 132 L128 132 Z" fill="${secF('n8','sand')}" stroke="${SEC_INK}" stroke-width="1.2"/>`
+ +secR(128,132,88,4,'#222',1.2)
+ +`<path d="M135 134 V84" fill="none" stroke="#111" stroke-width="4" stroke-dasharray="13 6"/>`
+ +secR(128,136,88,22,secF('n8','rc'),2.8)+secR(128,158,88,4,'#fff',1.2)
+ +secR(178,104,18,5,'#fff',1.6)+secR(184,109,7,15,'#fff',1.6)
+ +secR(138,121,66,9,'#fff',2)+secR(196,121,8,54,'#fff',2)
+ +secT(58,36,'خارج الحمام',12,'middle',800)+secL(24,42,92,42,1.2)
+ +secT(176,36,'داخل الحمام',12,'middle',800)+secL(142,42,210,42,1.2)
+ +secStack(238,24,[[58,87,'أرضية خارج الحمام'],[150,112,'أرضية الحمام المنخفضة'],[187,106,'سيفون أرضية'],[170,125,'مواسير صرف أفقية'],[210,125,'رمل وخرسانة خفيفة'],[135,96,'عزل رطوبة ممتد رأسيًا'],[160,147,'بلاطة الحمام المنخفضة'],[58,115,'بلاطة الدور العادية']])
+ +secL(128,84,166,84,1,'6 4')+secDimV(158,110,84,'⁦10⁩ سم','R')
+ +secT(176,72,'لا يقل الانخفاض عن',10.5,'middle',800)
+),'انخفاض بلاطة الحمام 10 سم على الأقل بيستوعب مواسير الصرف الأفقية والسيفون داخل طبقة الرمل والخرسانة الخفيفة، من غير ما المواسير تظهر في سقف الدور اللي تحت. في الأرضي والبدروم مفيش حاجة للانخفاض لأن الصرف بيعدي في الردم.'],
+
+/* n9 — طبقات عازلة في دور البدروم */
+['under','طبقات عازلة في دور البدروم',secSheet('n9','طبقات عازلة — دور البدروم','1:50',
+ secR(8,66,224,144,secF('n9','soil'),0).replace('stroke="#141414"','stroke="none"')+secR(56,78,120,86,'#fff',0).replace('stroke="#141414"','stroke="none"')
+ +secGnd(66,8,36)+secGnd(66,196,232)
+ +secR(42,22,14,44,secF('n9','br'),2.4)+secR(176,22,14,44,secF('n9','br'),2.4)
+ +secR(36,66,104,12,secF('n9','rc'),2.6)+secR(140,66,8,20,secF('n9','rc'),2.2)
+ +secR(42,78,14,96,secF('n9','rc'),2.8)+secR(176,66,14,108,secF('n9','rc'),2.8)
+ +secR(31,70,7,104,secF('n9','br'),1.6)+secR(195,70,7,104,secF('n9','br'),1.6)
+ +secR(56,164,120,5,secF('n9','tile'),1.6)+secR(56,169,120,5,secF('n9','sand'),1)
+ +secR(38,174,156,4,'#222',1.2)+secR(36,178,160,12,secF('n9','rc'),2.6)
+ +secR(30,190,172,8,secF('n9','pc'),1.8)
+ +secL(40,66,40,176,4,'13 6')+secL(192,66,192,176,4,'13 6')
+ +(()=>{let d='M113 164';for(let i=0;i<9;i++)d+=' h7 v-9.6';d+=' L176 92 L124 164 Z';
+   return `<path d="${d}" fill="${secF('n9','rc')}" stroke="${SEC_INK}" stroke-width="2.4"/>`})()
+ +secL(120,126,174,50,1.8)+secL(134,134,134,106,1.2)+secL(155,106,155,77,1.2)
+ +secDimV(16,164,66,'⁦3.00⁩','R')
+ +secStack(238,24,[[88,72,'بلاطة سقف البدروم'],[34,92,'حماية العزل بطوب'],[40,124,'عزل رأسي خارجي'],[49,148,'حيطة بدروم خرسانة'],[148,116,'سلم نازل'],[88,166,'أرضية البدروم'],[88,176,'عزل أفقي تحت الأرضية'],[40,176,'اتصال العزلين بالركن'],[88,188,'دكة مسلحة + عادية']])
+ +secT(88,44,'الدور الأرضي',11,'middle',700,SEC_GREY)
+ +secT(84,104,'البدروم',12,'middle',700,SEC_GREY)
+ +secLvl(40,66,'±0.00','L')+secLvl(58,164,'-3.00','R')
+),'العزل الرأسي على الحوائط الخارجية لازم يتصل بالعزل الأفقي تحت الأرضية عند الركن من غير أي فاصل، ويتحمي بطوب أو بياض قبل الردم. الردم بيتم على طبقات وبحذر عشان ما يجرحش العزل.']
 ];
 function circle(x,y,r,f){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`}
+const SEC_EXPLAIN={"خطوط الرسم ورموز القطاعات":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>ده مفتاح قراءة أي قطاع: كل سمك خط وكل تهشير له معنى ثابت، عشان تميّز العنصر المقطوع من اللي شايفه ورا خط القطع.</li><li>من غير فهم الخطوط هتقرأ الحيطة والكمرة والفتحة غلط مهما كان الرسم نضيف.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>الخط السميك: حدود العنصر اللي مرّ فيه القطع فعلًا، زي حيطة أو بلاطة مقطوعة.</li><li>الخط الرفيع المتصل: عنصر ظاهر ورا القطع ومش مقطوع، زي ضلفة باب أو سور بلكونة.</li><li>الخط المتقطع: عنصر مخفي تحت أو ورا عنصر تاني، زي كمرة فوق فتحة أو ماسورة مدفونة.</li><li>خط المحور (شرطة ونقطة): محور عمود أو حيطة، وبيتربط بترقيم المحاور في المسقط.</li><li>التهشير: مادة العنصر المقطوع، فالخرسانة غير الطوب غير الأرض الطبيعية.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>خطوط الأبعاد رفيعة وبأسهم أو شرط مائلة، وبتتكتب بالمتر غالبًا في المعماري.</li><li>منسوب التشطيب بيترسم بمثلث صغير وقيمته، و±0.00 غالبًا منسوب أرضية الدور الأرضي المشطبة.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>رسم كل الخطوط بنفس السمك بيضيّع الفرق بين المقطوع والظاهر.</li><li>تهشير عنصر مش مقطوع غلط؛ التهشير للمقطوع بس.</li><li>نسيان سهم اتجاه النظر على خط القطع في المسقط.</li></ul>","قطاع بيت 3 أدوار — أ–أ":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>قطاع رأسي بيعدي في البيت كله من الأساسات لحد السطح، وبيورّيك علاقة الأدوار والسلم والفتحات ببعض في رسمة واحدة.</li><li>هو أهم رسمة لمراجعة الارتفاعات قبل التنفيذ، لأن أي غلطة منسوب بتظهر فيه فورًا.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>من تحت: الأساسات على التربة، وبعدها رقاب الأعمدة أو الحوائط الحاملة لحد منسوب الأرضية.</li><li>بلاطة كل دور شايلة اللي فوقها وبتنقل الحمل للأعمدة أو الحوائط.</li><li>السلم بيربط الأدوار، ولازم يظهر في القطاع عشان نتأكد من صافي الارتفاع فوق الدرج.</li><li>في الآخر بلاطة السطح ودروة السطح (السترة) اللي بتحمي حافة السطح وبتخفي طبقات العزل.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>ارتفاع الدور الشائع في السكني حوالي 3.00 م من أرضية مشطبة لأرضية مشطبة اللي فوقها، حسب التصميم.</li><li>كل دور له منسوب تشطيب مكتوب، والفرق بينهم هو ارتفاع الدور بالظبط.</li><li>صافي ارتفاع الأوضة بيقل عن ارتفاع الدور بمقدار سمك البلاطة والكمرات والتشطيبات.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>الخلط بين منسوب الخرسانة ومنسوب التشطيب، والفرق بينهم سمك الأرضية.</li><li>نسيان إظهار الأساسات تحت الأرض أو رسمها فوق منسوب الشارع.</li><li>قطع ما بيعديش على السلم بيخفي مشاكل صافي الارتفاع.</li></ul>","قطاع سلم تنفيذي — قلبتين وبسطة":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>سلم قلبتين يعني طلعة، وبسطة (صدفة) في النص تلفّك، وبعدين طلعة تانية عكس الاتجاه لحد الدور اللي فوق.</li><li>القطاع التنفيذي بيحدد مقاس كل درجة ومنسوب البسطة قبل صب الخرسانة، عشان ما يطلعش سلم متعب أو درجاته مش متساوية.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>بلاطة مائلة مسلحة شايلة الدرجات، وفوقها درجات مثلثة الشكل في القطاع.</li><li>تشطيب الدرجة: نائمة أفقية بتقف عليها وقائمة رأسية، غالبًا رخام أو سيراميك.</li><li>البسطة بلاطة أفقية في النص للراحة وتغيير الاتجاه.</li><li>الكوبستة (الدرابزين) على الحافة المفتوحة للأمان ومسند للإيد.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>القائمة الشائعة 15–17 سم، والنائمة 27–30 سم، وقاعدة الراحة: 2×القائمة + النائمة = 60–64 سم تقريبًا.</li><li>عرض القلبة السكني الشائع لا يقل عن حوالي 1.10 م، والكوبستة حوالي 90 سم.</li><li>صافي الارتفاع فوق أي درجة لا يقل عن 2.10 م، وعدد الدرجات المتوالية قبل بسطة لا يزيد عن 14 درجة.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>أول أو آخر قائمة مختلفة عن الباقي بسبب نسيان سمك التشطيب.</li><li>عدد القوائم بيتحسب من ارتفاع الدور المشطب للمشطب، وعدد النوائم أقل بواحدة في القلبة.</li><li>بسطة ضيقة عن عرض القلبة بتخنق اللفة ونقل العفش.</li></ul>","أساسات شريطية تحت حيطة":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>شريط خرساني ماشي بطول الحيطة كلها، بيوزّع حمل الحيطة على مساحة أكبر من التربة بدل تركيزه.</li><li>بيستخدم غالبًا تحت الحوائط الحاملة في المباني الصغيرة، ودي قيم إرشادية مش بديل عن تصميم المهندس الإنشائي.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>حفر لحد طبقة تربة صالحة للتأسيس حسب تقرير التربة، وقاع مستوٍ ونضيف.</li><li>خرسانة عادية (فرشة نظافة) تحت الشريط المسلح عشان الحديد ما يلمسش التربة.</li><li>شريط خرسانة مسلحة بعرض أكبر من سمك الحيطة، وحديدُه الرئيسي عرضي على اتجاه الحيطة.</li><li>الحيطة نفسها فوق الشريط، وغالبًا طبقة عازلة للرطوبة عند منسوب قريب من الأرضية لمنع صعود الرطوبة بالخاصية الشعرية.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>الخرسانة العادية سمكها الشائع حوالي 10 سم وبروزها 10–15 سم من كل ناحية عن المسلحة.</li><li>عرض الشريط وسمكه وعمق التأسيس بيحددهم الحمل وقدرة تحمل التربة، مش رقم ثابت.</li><li>الغطاء الخرساني للحديد في الأساسات غالبًا 5–7.5 سم لحمايته من الرطوبة والصدأ.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>التأسيس على ردم أو تربة ضعيفة من غير ما المهندس يعتمدها.</li><li>محور الحيطة مش في محور الشريط، فيحصل حمل لا مركزي.</li><li>نسيان العزل الرأسي أو طبقة منع الرطوبة فتطلع رطوبة على الحيطة.</li></ul>","قاعدة منفصلة تحت عمود":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>قاعدة خرسانية مسلحة تحت عمود واحد، بتكبّر مساحة نقل حمله للتربة عشان الإجهاد عليها ما يزيدش عن المسموح.</li><li>هي الشائعة في الهيكل الخرساني لما التربة كويسة، والأبعاد من تصميم المهندس الإنشائي.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>خرسانة عادية تحت القاعدة كفرشة نظافة ومستوى شغل مستوٍ.</li><li>القاعدة المسلحة وحديدها شبكة سفلية في الاتجاهين: فرش وغطاء، لأن العزم تحت العمود بيشدّ وشّها السفلي.</li><li>أشاير العمود طالعة من القاعدة عشان تربط حديد العمود اللي هيتصب فوقها.</li><li>رقبة العمود من القاعدة لحد الميدة أو منسوب الأرضية، والميدات بتربط القواعد ببعضها.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>الخرسانة العادية الشائعة سمك حوالي 10 سم وبروز 10–15 سم من كل ناحية.</li><li>الغطاء الخرساني للحديد غالبًا 5–7.5 سم، وبيتحقق ببسكويت خرساني مش طوب.</li><li>مساحة القاعدة وسمكها من الحمل وقدرة تحمل التربة، ولو مساحات القواعد قربت من 60–70٪ من مساحة الأرض بنفكر في لبشة.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>عمود مش في مركز قاعدته من غير تصميم لكده.</li><li>نسيان الأشاير أو قصرها عن طول الوصلة المطلوب في اللوحات.</li><li>صب على تربة فيها مية أو مخلفات، أو فك الشدة والردم قبل المعالجة الكافية.</li></ul>","لبشة خرسانية مسلحة (Raft)":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>بلاطة مسلحة كبيرة تحت المبنى كله أو جزء كبير منه، شايلة الأعمدة والحوائط وموّزعة الحمل على مساحة الأرض كلها.</li><li>بنلجأ لها مع تربة ضعيفة أو أحمال كبيرة أو قواعد متقاربة، وتصميمها للمهندس الإنشائي بالكامل.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>تجهيز قاع الحفر وتسويته، وبعدين خرسانة عادية كفرشة نظافة.</li><li>عزل مائي تحت اللبشة وحولها لو مطلوب في اللوحات، خصوصًا مع مياه جوفية أو بدروم.</li><li>اللبشة نفسها بحديد سفلي وعلوي في الاتجاهين، لأنها بتشتغل كبلاطة مقلوبة: التربة بتضغط عليها من تحت.</li><li>الأعمدة والحوائط طالعة منها بأشاير، وأحيانًا كمرات مقلوبة أو تخانات تحت الأعمدة حسب التصميم.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>سمك اللبشة وتسليحها مش أرقام ثابتة؛ بيتحسبوا من الأحمال والتربة والمياه الجوفية.</li><li>الغطاء الخرساني للحديد السفلي كبير نسبيًا، غالبًا 5–7.5 سم، عشان قربه من التربة والرطوبة.</li><li>لازم حساب دفع المياه الجوفية لفوق (الطفو) لو منسوبها عالي، خصوصًا قبل ما المبنى يكمّل وزنه.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>اعتبار اللبشة حلًا لأي تربة من غير تقرير تربة وتصميم.</li><li>فواصل صب عشوائية من غير معالجة وعزل، فتبقى طريق تسريب.</li><li>حديد علوي هابط من مكانه أثناء الصب لعدم وجود كراسي كافية.</li></ul>","قطاع بدروم مع العزل المائي":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>البدروم دور تحت الأرض، فحوائطه وأرضيته محاطين بالتربة وأحيانًا بالمياه الجوفية.</li><li>القطاع بيورّي إزاي العزل بيحاوط البدروم من بره عشان المية ما تدخلش ولا تصدّي الحديد.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>من بره لجوه: تربة الردم، وبعدها طبقة حماية للعزل، وبعدين العزل المائي نفسه (لفائف بيتومينية غالبًا مع المياه الجوفية).</li><li>حيطة البدروم الخرسانية المسلحة، وهي حيطة ساندة بتقاوم ضغط التربة والمية من بره.</li><li>عزل الأرضية بيتصل بعزل الحوائط من غير فاصل، لأن أي قطع في الاستمرارية نقطة تسريب.</li><li>شريط مانع للمية (Waterstop) عند فاصل صب الأرضية والحيطة، وهو أضعف نقطة عادة.</li><li>أحيانًا مصرف حول المبنى بيجمع المية ويصرفها بعيد أو لبيارة، حسب التصميم.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>العزل بيطلع على الحيطة لحد فوق منسوب الأرض الخارجية أو حسب اللوحات، وبيتحمي من الشمس والردم.</li><li>منسوب المياه الجوفية من تقرير التربة هو اللي بيحدد نوع العزل وقوته.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>عزل من جوه بس مع مياه جوفية؛ المية بتضغط العزل وتفصله عن الحيطة.</li><li>ردم بحجارة حادة تجرح اللفائف، أو ردم قبل حماية العزل واختباره.</li><li>نسيان معالجة اختراقات المواسير في الحيطة، وهي أشهر أماكن التسريب.</li></ul>","حيطة خارجية — طبقاتها بالترتيب":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>الحيطة الخارجية هي جلد المبنى: بتفصل جوه عن بره، وبتحمي من الشمس والمطر والهوا، وبتدي شكل الواجهة.</li><li>القطاع بيورّي سمكها وطبقات تشطيبها من الشارع لحد الأوضة.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>من بره لجوه: تشطيب الواجهة (دهان أو حجر أو كسوة) لحماية الحيطة وإعطاء الشكل.</li><li>محارة خارجية بتسوّي السطح وبتقفل مسام الطوب ضد المطر.</li><li>جسم الحيطة نفسه، وغالبًا طوب بسمك حوالي 25 سم في الخارجي لعزل وحماية أفضل، وأحيانًا طبقة عزل حراري لو مصممة.</li><li>محارة داخلية، وبعدها معجون ودهان الأوضة.</li><li>وزرة (نعلة) تحت عند الأرضية لحماية آخر الحيطة من الخبطات ومية المسح.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>الحيطة الداخلية الشائعة حوالي 12 سم (نص طوبة) لأنها مش معرضة للجو.</li><li>سمك المحارة الشائع حوالي 1.5–2 سم للوش الواحد، والزيادة الكبيرة بتشرخ.</li><li>لازم ربط المباني بالأعمدة بكانات أو شبك عند الفواصل عشان ما تظهرش شروخ.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>محارة على طوب ناشف من غير ترطيب، فتسحب مية المونة وتضعف.</li><li>نسيان شبك عند التقاء الطوب بالخرسانة، فتظهر شروخ شعرية في الدهان.</li><li>كسوة واجهة تقيلة من غير تثبيت مصمم، فتبقى خطر مع الوقت.</li></ul>","سقف خرسانة — طبقاته بالترتيب":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>سطح المبنى الأخير معرض للمطر والشمس، فطبقاته وظيفتها تصرّف المية، وتمنع التسريب، وتقلل حرارة الدور الأخير.</li><li>الترتيب أهم من المادة نفسها؛ طبقة في غير مكانها بتفسد النظام كله.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>من تحت لفوق: البلاطة الخرسانية، وبعدها خرسانة ميول خفيفة توجّه المية للمصارف.</li><li>برايمر لتحسين التصاق العزل، وبعدين العزل المائي (لفائف بيتومينية غالبًا) وبيترفع على الدروة.</li><li>عزل حراري ألواح فوم مبثوق (XPS) فوق المائي في نظام السطح المقلوب الشائع، لأنه بيتحمل المية.</li><li>طبقة فاصلة (جيوتكستايل) وبعدها رمل ومونة وبلاط سطح كحماية وتشطيب للمشي.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>ميل خرسانة الميول الشائع حوالي 1٪ ناحية المصارف، عشان ما تقفش برك مية.</li><li>العزل المائي بيترفع على الدروة حوالي 20–30 سم فوق منسوب التشطيب.</li><li>تراكب لفائف العزل الشائع 10–15 سم، وبيتلحم كويس عند الوصلات والزوايا.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>تغطية العزل بالبلاط قبل اختبار الغمر بالماء واكتشاف التسريب.</li><li>ميل عكسي أو مصارف أعلى من السطح، فتتجمع المية وتسرّب.</li><li>ترك العزل مكشوف للشمس من غير طبقة حماية فيتلف بسرعة.</li></ul>","أرضية دور أرضي — طبقاتها":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>أرضية الدور الأرضي قاعدة على التربة مباشرة، فطبقاتها بتمنع هبوط الأرضية وصعود الرطوبة من الأرض للتشطيب.</li><li>القطاع بيفرّق بين الردم والخرسانة والعزل والتشطيب، وكل طبقة لها شغلانة.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>من تحت لفوق: تربة أو ردم نظيف مدكوك على طبقات، عشان ما يهبطش بعد التشطيب.</li><li>طبقة خرسانة عادية أو بلاطة أرضية حسب التصميم، بتوزع الحمل وبتعمل سطح مستوٍ.</li><li>عزل رطوبة (لفائف أو دهان بيتوميني) بيمنع صعود رطوبة التربة للبلاط والحوائط.</li><li>رمل ومونة تسوية، وبعدها بلاط أو سيراميك أو رخام التشطيب، ووزرة على الحوائط.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>منسوب أرضية الدور الأرضي المشطبة غالبًا ±0.00، وبيكون أعلى من الشارع أو الحديقة لحماية من المية.</li><li>سمك طبقات التشطيب فوق الخرسانة لازم يتحسب قبل تحديد منسوب الخرسانة.</li><li>العزل بيتربط بعزل الحوائط أو طبقة منع الرطوبة فيها من غير فاصل.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>ردم بمخلفات أو من غير دمك، فتهبط الأرضية وتشرخ البلاط.</li><li>نسيان عزل الرطوبة، فتظهر بقع ورطوبة وريحة في الدور الأرضي.</li><li>مواسير صرف تحت الأرضية من غير ميل واختبار قبل الردم والصب.</li></ul>","قطاع حمام — عزل وميل وصرف":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>الحمام أكتر أوضة فيها مية، فالقطاع بيورّي إزاي العزل والميل والصرف بيشتغلوا مع بعض عشان المية تروح للمصرف وما تسرّبش لتحت.</li><li>أي غلطة هنا بتظهر عند الجار اللي تحت، وتصليحها بيهدّ التشطيب.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>من تحت لفوق: بلاطة خرسانية، وبعدها عزل مائي على الأرضية وطالع على الحوائط حوالين الحمام كله.</li><li>طبقة حماية أو مونة فوق العزل، وبعدين سيراميك الأرضية بميل ناحية صفاية الأرضية.</li><li>صفاية (بلاعة) بسيفون بيمنع ريحة الصرف، ومواسير صرف بميل ثابت لحد عمود الصرف.</li><li>سيراميك حوائط فوق العزل، وخلاطات وأجهزة صحية متوصلة بمواسير تغذية وصرف مخفية.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>ميل أرضية الحمام الشائع حوالي 1–2٪ ناحية الصفاية، والصفاية أوطى نقطة.</li><li>العزل بيطلع على الحوائط حوالي 20–30 سم على الأقل، وأعلى حوالين الدش والبانيو حسب التنفيذ.</li><li>منسوب أرضية الحمام غالبًا أوطى بحاجة بسيطة من باقي الشقة عشان المية ما تطلعش بره.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>تركيب السيراميك قبل اختبار العزل بالغمر والتأكد من عدم التسريب.</li><li>ميل عكسي أو صفاية عالية، فتقف المية في الأركان.</li><li>كسر العزل عند تركيب الأجهزة أو تثبيت أي حاجة في الأرضية بعد العزل.</li></ul>","قطاع مطبخ — كاونتر ووحدات":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>قطاع المطبخ بيورّي ارتفاعات وعمق وحدات التخزين وسطح الشغل، وعلاقتها بالحوض والبوتاجاز والشفاط.</li><li>هدفه إن الشغل يكون مريح وآمن، وإن الوصلات (مية وصرف وكهربا وغاز) تبقى في أماكنها قبل التشطيب.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>وحدات سفلية شايلة الكاونتر (سطح الشغل)، وفيها الحوض ووصلات الصرف والتغذية تحتها.</li><li>كاونتر مقاوم للمية والحرارة نسبيًا، وحافته الأمامية بارزة سنة عن الوحدات لحمايتها من المية.</li><li>سيراميك أو بديله على الحيطة بين الكاونتر والوحدات العلوية، عشان رذاذ المية والدهون.</li><li>وحدات علوية للتخزين، وشفاط فوق البوتاجاز بيطرد الدخان والبخار لبره أو بيفلتره.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>عمق الكاونتر الشائع حوالي 60 سم، وارتفاع سطحه حوالي 85–90 سم من الأرضية المشطبة.</li><li>الوحدات العلوية بتبدأ غالبًا على بعد حوالي 50–60 سم فوق الكاونتر عشان ما تخبطش في الراس وتسمح بالشغل.</li><li>أماكن فيش الكهربا بتتحدد فوق الكاونتر وبعيد عن الحوض والبوتاجاز حسب كود الكهربا والتنفيذ.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>تأسيس السباكة والكهربا بعد تركيب الوحدات، فتتكسر وتتعدل.</li><li>كاونتر خشب عادي حوالين الحوض من غير عزل، فيشرب مية وينفخ.</li><li>شفاط من غير مخرج أو وصلة صرف حوض من غير سيفون، فتظهر روائح.</li></ul>","بلكونة كابولي — قطاع":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>الكابولي بلاطة طالعة من المبنى من غير عمود تحت طرفها، شايلة نفسها والسور والناس اللي عليها من اتصالها بالبلاطة الداخلية.</li><li>القطاع بيورّي مكان الحديد الرئيسي، وهو عكس البلاطة العادية، وده سر خطورته لو اتنفذ غلط.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>بلاطة خرسانية مسلحة متصلة ببلاطة الأوضة أو بكمرة على الواجهة، والاتصال ده هو التثبيت.</li><li>الحديد الرئيسي فوق، لأن الحمل بيشدّ الوش العلوي عند الحيطة، وبيمتد ويثبت جوه البلاطة الداخلية.</li><li>تشطيب أرضية بميل بسيط لبره أو لمصرف، وسور أو درابزين على الحافة للأمان.</li><li>نقطة تنقيط أو مجرى تحت الحافة الأمامية عشان مية المطر ما تمشيش على الواجهة.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>بروز البلكونة الشائع حوالي 1.00–1.50 م، وأي زيادة محتاجة تصميم إنشائي خاص.</li><li>سمك البلاطة وتسليحها وطول تثبيت الحديد من اللوحات الإنشائية، مش أرقام ثابتة.</li><li>ارتفاع السور الشائع حوالي 90–110 سم من أرضية البلكونة المشطبة.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>حديد رئيسي تحت بدل فوق، أو قصّه عند الحيطة، وده سبب انهيار كوابيل.</li><li>تحميل البلكونة بأحواض ورد تقيلة أو تقفيلها وتحميلها فوق المصمم لها.</li><li>ميل الأرضية لجوه، فتدخل مية المطر الأوضة وتسرّب عند الباب.</li></ul>","قطاع شباك — جلسة وعتب":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>قطاع الشباك بيورّي الفتحة في الحيطة من تحت لفوق: الجلسة اللي الشباك قاعد عليها، والعتب اللي شايل الحيطة فوقه.</li><li>بيحدد ارتفاع الشباك وعلاقته بالأثاث والإضاءة قبل بناء الحيطة.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>من تحت لفوق: حيطة الجلسة (الرتلة) لحد منسوب جلسة الشباك.</li><li>جلسة خرسانية أو رخام بميل لبره، عشان مية المطر ما تدخلش.</li><li>حلق وضلف الشباك (ألوميتال أو خشب أو UPVC) بزجاجها، ومتقفل حوالينها بسيليكون أو مونة.</li><li>العتب الخرساني المسلح فوق الفتحة، بينقل حمل الحيطة اللي فوقه لجناب الفتحة.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>جلسة الشباك الشائعة حوالي 90–100 سم من الأرضية المشطبة، وبتقل في شبابيك الصالة الكبيرة حسب التصميم.</li><li>بطنية العتب الشائعة حوالي 2.20 م من التشطيب، عشان تبقى على خط واحد مع الأبواب.</li><li>سمك العتب لا يقل غالبًا عن 10 سم، وبيركب على الحيطة 15 سم على الأقل من كل ناحية.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>جلسة مستوية أو ميلها لجوه، فتدخل مية المطر وتعمل رطوبة تحت الشباك.</li><li>عتب قصير الرفرف أو من غير حديد كافٍ، فتظهر شروخ مائلة فوق أركان الفتحة.</li><li>قياس الشباك قبل المحارة، فيطلع الحلق ضيق أو واسع عن الفتحة.</li></ul>","قطاع باب — عتب وضلفة":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>قطاع الباب بيورّي الفتحة والحلق والضلفة والعتب فوقها، وعلاقة كل ده بمنسوب الأرضية المشطبة.</li><li>بيتأكد منه إن الباب هيفتح ويقفل من غير ما يحكّ في الأرضية، وإن الحيطة فوقه متشالة بأمان.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>من تحت لفوق: أرضية مشطبة، وغالبًا عتبة أو فاصل تشطيب تحت الباب خصوصًا في الحمامات.</li><li>حلق الباب المثبت في الحيطة، والضلفة المعلقة عليه بمفصلات وكالون وأكرة.</li><li>فراغ بسيط تحت الضلفة عشان ما تحكّش، وبيسمح بمرور هوا بسيط في الأبواب الداخلية.</li><li>العتب الخرساني فوق الفتحة شايل الحيطة اللي فوقه، وبعده باقي الحيطة.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>عرض الباب الداخلي الشائع 80–90 سم، وباب الشقة الرئيسي حوالي 100 سم.</li><li>ارتفاع الفتحة الشائع حوالي 2.10–2.20 م من الأرضية المشطبة لحد بطنية العتب.</li><li>سمك العتب لا يقل غالبًا عن 10 سم، ورفرفه على الحيطة 15 سم على الأقل من كل ناحية.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>تركيب الحلق قبل معرفة منسوب التشطيب النهائي، فالباب يحكّ أو يبقى عالي.</li><li>حلق مش متثبت كويس أو مش موزون رأسيًا، فالضلفة تفتح أو تقفل لوحدها.</li><li>نسيان اتجاه فتح الباب في المسقط، فيخبط في أثاث أو حيطة.</li></ul>","قطاع رامب — ميل 1:12":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>الرامب سطح مائل بدل السلم، بيوصل بين منسوبين مختلفين عشان الكرسي المتحرك والعربات والأشخاص يقدروا يطلعوا بأمان من غير درجات.</li><li>القطاع بيبيّن بداية الرامب ونهايته والميل والدرابزين والبسطات.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>قاعدة أو بلاطة خرسانية مسلحة حسب التصميم الإنشائي، تحمل الأحمال وتنقلها للتربة أو للهيكل.</li><li>طبقة تسوية/تشطيب خشنة مانعة للانزلاق، عشان الميل مع مية أو تراب ما يبقاش خطر.</li><li>حافة جانبية منخفضة (بردورة) تمنع عجلة الكرسي تنزلق من الجنب، ودرابزين على الجانبين للإمساك والتوازن.</li><li>بسطة مستوية عند البداية والنهاية، وعند تغيير الاتجاه أو طول الرامب، للراحة والمناورة.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>ميل 1:12 يعني كل 1 سم ارتفاع يقابله 12 سم طول أفقي، ويساوي حوالي 8.33%، وهو حد أقصى شائع لرامب الكراسي مش هدف نزود عنه.</li><li>مثال: ارتفاع 60 سم يحتاج طولًا أفقيًا 7.20 م على الأقل قبل إضافة البسطات.</li><li>العرض الصافي الشائع لا يقل عن 90 سم تقريبًا، والأوسع أريح؛ دي قيم إرشادية والكود ولوحات المشروع تحكم.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>حساب الطول على السطح المائل بدل المسقط الأفقي، أو نسيان البسطات في الطول الكلي.</li><li>تشطيب ناعم بيزحلق، وغياب الدرابزين أو الحافة الجانبية.</li><li>ميل جانبي واضح بيشد الكرسي لجنب؛ خلي الميل الأساسي في اتجاه الحركة بس.</li></ul>","قطاع حمام سباحة":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>قطاع بيقطع جسم حمام السباحة رأسيًا عشان يوضح عمق المية، وسمك الحوائط والقاع، والعزل، والتشطيب، ومنسوب سطح المية عن الحافة.</li><li>هدفه الأساسي حبس المية جوه الحوض ومنع تسربها للتربة أو لهيكل المبنى.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>من بره لجوه: تربة مدكوكة أو فرشة حسب التأسيس، ثم خرسانة مسلحة للقاع والحوائط بسمك وتسليح من التصميم الإنشائي.</li><li>عزل مائي متصل على السطح الداخلي أو ضمن نظام معتمد، مع تقوية الزوايا ومواضع المواسير لأنها أضعف نقاط التسريب.</li><li>لياسة تسوية ثم تشطيب مقاوم للمية زي السيراميك/الموزاييك بمواد لصق وترويبة مناسبة للغمر.</li><li>حافة/كوبنج حول الحوض بميول يبعد المية، ومجرى فيض أو سكيمر حسب نظام التشغيل.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>عمق المية ومنسوبها وسمك الخرسانة أرقام تصميمية بتتغير حسب الاستخدام، فلا تثبتها من عندك في اللوحة.</li><li>خلي منسوب سطح المية أقل من حافة الحوض بمسافة أمان حسب التفصيلة، وميول القاع ناحية مصرف التصريف.</li><li>كل فتحات التغذية والصرف والإنارة تحت المية لازم تظهر بأماكنها لأن علاجها بعد الملء صعب.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>عزل متقطع عند الزوايا أو حول المواسير، أو تشطيب قبل اختبار ملء ومراقبة التسريب.</li><li>نسيان فواصل التمدد/الحركة في الأحواض الكبيرة، أو ردم غير مدكوك حوالين الحوض يسبب هبوطًا وشروخًا.</li><li>دي مبادئ عامة؛ نظام العزل والتشطيب يتنفذ بمواصفة المشروع وتعليمات المنتج.</li></ul>","قطاع خزان مياه تحت الأرض":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>خزان مدفون بيخزن مية الشرب أو الاستخدام، والقطاع يوضح القاع والحوائط والسقف وفتحة التفتيش والمواسير.</li><li>المطلوب مزدوج: المية ما تتسربش لبره، ومية التربة والرطوبة ما تدخلش تلوث الخزان.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>فرشة/خرسانة عادية تحت القاع لتسوية التأسيس، ثم قاع وحوائط وسقف خرسانة مسلحة بتصميم إنشائي يقاوم ضغط المية والتربة.</li><li>عزل مائي داخلي مناسب لمياه الشرب حسب المواصفة، متصل في الزوايا وحول المواسير، وعزل خارجي للحوائط المدفونة ضد رطوبة التربة.</li><li>فتحة تفتيش بغطا محكم ومرتفع عن الأرض، وفتحات تغذية وسحب وفيض وتهوية محمية من دخول الحشرات والأتربة.</li><li>سلم أو وسيلة نزول آمنة للصيانة والتنظيف عند الحاجة حسب حجم الخزان.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>السعة والعمق وسمك الحوائط من حسابات الاستهلاك والإنشائي، مش أرقام ثابتة لكل مشروع.</li><li>ماسورة الفيض لازم تصرف لمكان آمن وظاهر، ومنسوبها يحدد أقصى منسوب للمية.</li><li>خلي الغطا فوق منسوب الأرض المحيطة عشان مية المطر والغسيل ما تدخلش.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>استخدام دهان عزل غير معتمد لمياه الشرب، أو ترك وصلات صب ومواسير من غير معالجة.</li><li>ردم حوالين الخزان قبل اختبار التسريب وقبل ما الخرسانة والعزل يجهزوا.</li><li>إهمال التهوية والتنظيف الدوري؛ الخزان المغلق تمامًا من غير صيانة مشكلة صحية.</li></ul>","قطاع منور — نور وهوا":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>المنور فراغ رأسي مفتوح من فوق داخل المبنى أو على حدوده، بيدخل نور وهوا طبيعي للحمامات والمطابخ والسلالم اللي مش على واجهة.</li><li>كمان بيمرر مواسير الصرف والتغذية، فبيجمع الخدمات في مكان واحد.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>حوائط المنور محيطة بالفراغ من الأرض للسطح، وبها شبابيك/فتحات الفراغات المخدومة.</li><li>أرضية منور بميول لمصرف أو جرجوري، عشان مية المطر والغسيل ما تقفش وتعمل ريحة ورطوبة.</li><li>مواسير صرف وتهوية رأسية مثبتة على الحائط، مع كشف/باب وصول في الدور الأرضي للصيانة والتنظيف.</li><li>تشطيب حوائط مقاوم للرطوبة وسهل التنظيف، لأن المنور مكان رطب ومظلل غالبًا.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>كل ما المبنى يعلى، المنور الصغير يفقد فعاليته في النور والهوا؛ مساحته وأصغر ضلع فيه بيتحكم فيهم الكود واشتراطات الترخيص.</li><li>فتحات الحمام والمطبخ على المنور لازم تحقق نسبة التهوية والإضاءة المطلوبة في اللوائح المطبقة.</li><li>ما تسقفش المنور من فوق؛ لو اتغطى للحماية يبقى بغطا يسمح بالهوا والنور وما يحبسش الروائح.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>تصغير المنور لدرجة إنه يبقى مجرد دكت مواسير، أو رمي مخلفات فيه فتسد المصرف.</li><li>شبابيك من غير سلك/حماية، ومواسير من غير تهوية صرف فترجع الروائح للحمامات.</li><li>نسيان باب صيانة ومصرف أرضية، فتتحول أي مشكلة بسيطة لتكسير.</li></ul>","قطاع سور خارجي":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>السور بيحدد حدود الأرض ويحمي الخصوصية والأمان، والقطاع يوضح أساسه وارتفاعه وسمكه وطريقة إنهائه من فوق.</li><li>ممكن يكون مباني طوب/بلوك بين أعمدة خرسانية، أو خرسانة مسلحة، حسب الارتفاع والتربة والتصميم.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>قاعدة/ميدة خرسانية تحت السور توزع الحمل وتمنع الهبوط الموضعي، وأعمدة عند المسافات والزوايا والبوابات.</li><li>جسم السور مباني أو خرسانة، مع طبقة عازلة أفقية فوق القاعدة/الميدة لقطع صعود رطوبة التربة للمباني.</li><li>كمرة علوية أو غطا/كوبنج مائل من فوق يطرد مية المطر بعيد عن وجهي السور.</li><li>بياض وتشطيب خارجي مقاوم للعوامل الجوية، ودهان مناسب للأسطح الخارجية.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>الارتفاع والسمك وعمق التأسيس والمسافة بين الأعمدة أرقام تصميمية وترخيصية، لا تعممها على كل سور.</li><li>كل ما السور يعلى أو يتعرض لهوا وتربة ضعيفة، احتاج أعمدة وقواعد أقوى.</li><li>خلي وش الأرض النهائي معروفًا؛ الردم العالي على جنب واحد بيحول السور لحائط ساند يحتاج تصميمًا خاصًا.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>بناء سور طويل وعالي من غير أعمدة أو فواصل حركة، فيشرخ مع الهبوط والحرارة.</li><li>غياب العزل الأفقي والكوبنج، فتصعد الرطوبة وتتقشر الدهانات من تحت ومن فوق.</li><li>تأسيس سطحي على ردم غير مدكوك، أو بوابة ثقيلة متعلقة على مباني ضعيفة.</li></ul>","قطاع سقف مائل قرميد":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>سقف مائل مغطى بقطع قرميد متراكبة، وظيفته يصرف مية المطر بسرعة ويدي شكل معماري مميز للفيلات والمداخل.</li><li>القرميد نفسه غطا خارجي، مش هو العزل الوحيد؛ تحته نظام كامل.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>هيكل حامل مائل: بلاطة خرسانية مائلة أو جمالون/عوارض خشب أو حديد حسب التصميم.</li><li>عزل مائي تحت القرميد (غشاء/ممبران) يلتقط أي مية تعدي بين القطع ويوجهها لتحت، وعزل حراري عند الحاجة لتقليل حرارة الدور اللي تحت.</li><li>علفات/مدادات (باتنات) تثبت عليها قطع القرميد بمسافات حسب مقاس القطعة وتراكبها.</li><li>قرميد متراكب من تحت لفوق، وقطع خاصة للحرف العلوي والجوانب، ومزراب عند الحافة السفلية يجمع المية.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>الميل بيحدده نوع القرميد ونشرة المصنع؛ القرميد الفخاري الشائع يفضل ميلًا واضحًا حوالين 20–30 درجة، وده إرشادي مش قاعدة لكل موديل.</li><li>اوعى تخلط بين 30 درجة و30%؛ الأولى زاوية والثانية نسبة، وفرقهم كبير في الارتفاع.</li><li>التراكب بين الصفوف يزيد كل ما الميل يقل، عشان المطر والهوا ما يرجعوش المية لتحت القطع.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>تركيب قرميد على ميل قليل أو من غير عزل تحته، فيظهر التسريب مع أول مطر وهوا.</li><li>نسيان المزراب ومعالجة التقاء السقف بحائط، وهي أشهر أماكن الرشح.</li><li>تحميل هيكل ضعيف بوزن قرميد فخاري تقيل من غير حساب إنشائي.</li></ul>","حوض زهور أرضي — قطاع":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>حوض مبني على الأرض في حديقة أو مدخل، بيحتوي تربة ونباتات ويدي شكل منظم للزرع.</li><li>القطاع يوضح إن الحوض مش مجرد حوائط: جواه صرف وطبقات تحمي النبات والخرسانة معًا.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>قاعدة/أرضية الحوض بميول خفيفة ناحية فتحات أو ماسورة صرف، عشان المية الزيادة ما تقفش.</li><li>عزل مائي داخلي للحوائط والقاع يحمي الخرسانة/المباني من رطوبة التربة الدائمة.</li><li>طبقة حصى أو زلط فوق القاع للتصريف، فوقها قماش ترشيح (جيوتكستايل) يمنع التربة تسد الحصى والصرف.</li><li>تربة زراعية مناسبة للنبات، وسطحها أقل من حافة الحوض بشوية عشان مية الري ما تنسكبش بره.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>عمق التربة بيتبع نوع النبات: الزهور والشجيرات الصغيرة غير الأشجار اللي جذورها وحملها أكبر.</li><li>فتحات الصرف في أخفض نقطة ومحمية بشبك/حصوة، ومخرجها لمكان يتحمل المية مش على بلاط يتبقع.</li><li>ارتفاع الحوض وعرضه يراعوا سهولة الزراعة والصيانة والجلوس لو الحافة مصممة لكده.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>حوض من غير صرف، فتتعفن الجذور من الغرق مش من العطش.</li><li>عزل القاع بس ونسيان الحوائط، أو إنهاء العزل تحت منسوب التربة.</li><li>تربة طينية تقيلة تسد الصرف، وري زائد يخلي الحوض مشبعًا على طول.</li></ul>","حوض زهور بواجهة دور متكرر":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>حوض زهور بارز أو مدمج في واجهة دور متكرر، زي تحت شباك أو على بلكونة، بيدي خضرة وشكل للواجهة.</li><li>خطورته إنه فوق فراغات مسكونة وجنب حائط، فأي تسريب منه يبان رشح في الشقة أو على الواجهة.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>جسم خرساني مسلح (قاع وحوائط) مربوط بالهيكل بتصميم إنشائي، لأنه حمل مركز على الواجهة.</li><li>عزل مائي متصل للقاع والحوائط وطالع فوق منسوب التربة، مع تقوية الزوايا وموضع الصرف.</li><li>طبقة حماية فوق العزل، ثم حصى تصريف وقماش ترشيح، ثم تربة خفيفة مناسبة لتقليل الوزن.</li><li>ماسورة صرف/فيض توصل المية الزيادة لمسار صرف آمن، مش تنقط على الواجهة أو على اللي تحت.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>حجم الحوض وعمق التربة محدودان بالحمل المسموح وشكل الواجهة، فلا تكبره من عندك في الرسم.</li><li>منسوب الصرف في أخفض نقطة من القاع، والفيض أعلى منه شوية لحماية الحوض من الغرق عند انسداد الصرف.</li><li>خلي سطح التربة تحت حافة الحوض، والعزل أعلى من التربة عشان المية ما تعديش وراه.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>صرف بيصب على الواجهة فيعمل بقع وترسبات، أو من غير صرف أصلًا.</li><li>تثبيت مسامير/دعامات بعد العزل فتثقبه، وزرع نباتات جذورها قوية تخترق العزل الضعيف.</li><li>إهمال اختبار ملء الحوض بالماء قبل وضع التربة؛ بعد الزرع الإصلاح بيبقى تكسير.</li></ul>","مساقط سلم — أرضي ومتكرر وسطح":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>المسقط الأفقي للسلم بيتغير حسب الدور: في الأرضي تشوف بداية الصعود، وفي المتكرر الصعود والنزول، وفي السطح نهاية السلم وخروجه.</li><li>الهدف تقرأ اتجاه الحركة وعدد الدرجات ومكان البسطة وباب السطح من غير ما تتلخبط.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>قلبة سلم صاعدة وقلبة نازلة بينهما بسطة، وسهم اتجاه الصعود مكتوب عليه UP/صاعد.</li><li>خط القطع في المسقط بيعدي في قلبة وبيبين الدرجات اللي تحت مستوى القطع واللي فوقه بخطوط مختلفة حسب اتفاق الرسم.</li><li>في الدور الأرضي تظهر أول درجات ومدخل السلم، وفي المتكرر يتكرر نفس الشكل، وفي السطح تظهر آخر قلبة وباب الخروج ودروة السطح.</li><li>درابزين على الجانب المفتوح وفتحة بئر السلم، وأبعاد القائمة والنائمة مكتوبة.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>المريح الشائع قائمة حوالين 15–17 سم ونائمة حوالين 28–30 سم، ودي قيم إرشادية تتوازن مع ارتفاع الدور وطول القلبة.</li><li>عرض القلبة والبسطة حسب الاستخدام والكود؛ بسطة أضيق من القلبة بتعطل الحركة ونقل الأثاث.</li><li>عدد القوائم في الدور = ارتفاع الدور مقسومًا على ارتفاع القائمة، ولازم يطلع عددًا صحيحًا متساويًا.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>رسم نفس المسقط في الأرضي والسطح، أو سهم صعود في اتجاه غلط.</li><li>قوائم غير متساوية في نفس القلبة، خصوصًا أول وآخر درجة بعد التشطيب.</li><li>نسيان خلوص الرأس فوق الدرجات وباب السطح، فيصطدم المستخدم بالسقف أو الباب.</li></ul>","طبقات عازلة في دور السطح":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>سطح آخر دور معرض للشمس والمطر مباشرة، فطبقاته لازم تمنع تسريب المية وتقلل الحرارة اللي نازلة للدور الأخير.</li><li>هي منظومة مرتبة، وكل طبقة ليها وظيفة؛ حذف واحدة يبوظ اللي بعدها.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>بلاطة خرسانية نظيفة ومعالجة الشروخ، ثم خرسانة/مونة ميول توجه المية للجرجوري والصفايات.</li><li>برايمر ثم عزل مائي (رولات بيتومين أو نظام سائل/أسمنتي حسب المواصفة) مرفوع على الدروة ومقوى في الزوايا وحول المواسير.</li><li>عزل حراري ألواح فوم/XPS بسمك شائع حوالين 3–5 سم، وترتيبه فوق العزل المائي أو تحته حسب النظام المعتمد.</li><li>طبقة فاصلة/حماية ثم رمل ومونة وبلاط سطح بفواصل، يحمي العزل من الشمس والمشي.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>ميل خرسانة الميول الشائع حوالين 1–2% ناحية الصرف، عشان المية ما تقفش في برك.</li><li>رفع العزل على الدروة حوالين 20–30 سم فوق منسوب التشطيب النهائي قيمة شائعة، والمواصفة تحكم.</li><li>تراكب رولات البيتومين الشائع حوالين 10 سم وملحوم كويس، لأن الوصلة أضعف من الرول نفسه.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>عزل فوق سطح مش نضيف أو ميول عكسية، فتقف المية وتدور على أي شرخ.</li><li>تبليط قبل اختبار غمر ومراقبة سقف الدور الأخير من تحت.</li><li>ترك العزل المائي مكشوف للشمس والخبط وهو مش مصمم لكده.</li></ul>","عزل رطوبة حمام — دور متكرر":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>عزل أرضية الحمام قبل البلاط عشان مية الاستخدام والتسريبات الصغيرة ما تنزلش على سقف الشقة اللي تحت.</li><li>في الدور المتكرر الخطر الأكبر على الجار اللي تحت، فالاختبار قبل التغطية أساسي.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>خرسانة أرضية الحمام منخفضة ومجهزة: تنضيف، معالجة شروخ، وتدوير/شطف الزاوية بين الأرضية والحائط.</li><li>برايمر حسب النظام، ثم عزل أسمنتي مرن أو غشاء سائل/رولات بوشين متعامدين غالبًا، مع شاش تقوية في الزوايا وحول الصفاية والمواسير.</li><li>رفع العزل على الحوائط فوق منسوب البلاط النهائي، وأعلى في منطقة الدش حيث المية مباشرة.</li><li>طبقة حماية/لياسة خفيفة عند الحاجة، ثم ردم/رمل ومونة وبلاط بميول ناحية الصفاية.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>رفع العزل على الحائط حوالين 10–20 سم فوق التشطيب قيمة شائعة، وفي الدش يوصل لارتفاع الرشاش تقريبًا حسب المواصفة.</li><li>ميل البلاط ناحية الصفاية حوالين 1–2% قيمة تنفيذ متعارف عليها، من غير ما يعمل عتبة مزعجة عند الباب.</li><li>عتبة عند باب الحمام تمنع مية الاختبار والتسريب تعدي لرمل باقي الشقة.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>دهان عزل على تراب أو سطح مبلول زيادة، أو وش واحد خفيف وتغطيته بالبلاط.</li><li>تكسير العزل بعد تنفيذه لتمرير مواسير السباكة؛ المواسير والجرابات تتحضر قبل العزل.</li><li>نسيان اختبار الغمر ومراقبة سقف الدور اللي تحت قبل الردم والبلاط.</li></ul>","عزل حمام — دور بدروم":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>حمام البدروم عنده مصدرين مية: مية الاستخدام من فوق، ورطوبة ومياه جوفية ممكن تضغط من التربة حوالين الحوائط والأرضية.</li><li>عشان كده عزله مش نسخة من حمام الدور المتكرر؛ لازم يتنسق مع عزل البدروم العام.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>عزل خارجي لحوائط وأرضية البدروم من جهة التربة قبل الردم، متصل من غير فواصل، مع طبقة حماية.</li><li>داخليًا: تجهيز الخرسانة ومعالجة الشروخ ووصلات الصب، ثم عزل أرضية وحوائط الحمام بنظام مناسب لضغط المية لو موجود.</li><li>تقوية الزوايا وحول الصفاية والمواسير، ورفع العزل على الحوائط فوق منسوب البلاط وأعلى في الدش.</li><li>صرف أرضية وصفاية موصلة بشبكة صرف البدروم، وأحيانًا طلمبة رفع لو منسوب الصرف العمومي أعلى من البدروم.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>منسوب المياه الجوفية هو اللي يحدد قوة النظام؛ من غير معرفته ما تختارش عزلًا خفيفًا وخلاص.</li><li>لو الصرف بالجاذبية مش ممكن، لازم بيارة تجميع وطلمبة بإنذار وصيانة، وده قرار تصميمي مش اجتهاد موقع.</li><li>رفع عزل الحوائط الداخلي زي الحمامات الشائعة حوالين 10–20 سم فوق البلاط، والدش أعلى.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>الاكتفاء بعزل داخلي رفيع والمية بتضغط من بره، فتتقشر الطبقة وتظهر الرطوبة.</li><li>نسيان عزل البدروم الخارجي والاعتماد على عزل الحمام بس.</li><li>صفاية من غير مسار صرف شغال، أو طلمبة من غير كهربا احتياطية/إنذار.</li></ul>","طبقة عازلة أفقية فوق حطة الردم":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>الطبقة العازلة الأفقية (DPC) شريط عزل بيتحط أفقيًا في الحائط فوق منسوب الردم/الأرض، عشان يقطع صعود رطوبة التربة بالخاصية الشعرية داخل الطوب.</li><li>من غيرها الرطوبة تطلع في الحائط وتقشر البياض والدهان وتظهر أملاح بيضاء.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>ميدة/قاعدة أو مباني تحت منسوب الأرضية، سطحها مستوٍ ونضيف عشان الطبقة تقعد من غير فراغات.</li><li>الطبقة نفسها: غشاء بيتوميني أو مونة/خرسانة عازلة حسب المواصفة، بعرض الحائط كله من غير نقص.</li><li>مباني فوقها تكمل الحائط، مع ربط العزل بعزل الأرضية لو موجود عشان ما يبقاش فيه ممر جانبي للرطوبة.</li><li>بياض وتشطيب ما يعملش جسر يعدي الرطوبة حوالين الطبقة من بره أو من جوه.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>الشائع إن الطبقة تكون أعلى من منسوب الأرض/الردم النهائي بره بحوالي 15 سم على الأقل، وقريبة من منسوب أرضية الدور الأرضي.</li><li>لازم تستمر في كل الحوائط وحتى تحت الأبواب، وأي قطع فيها يلغي فايدتها في المكان ده.</li><li>سمكها ومادتها حسب المواصفة؛ المهم الاستمرارية والعرض الكامل مش السمك وحده.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>رفع منسوب الردم أو الرصيف بعد التنفيذ فيغطي الطبقة ويعمل جسر رطوبة فوقها.</li><li>بياض نازل لتحت الطبقة واصل بالتربة، فيعدي الرطوبة حوالين العزل.</li><li>نسيانها في حائط داخلي أو عند فتحة باب، فتظهر الرطوبة في بقعة واحدة محيرة.</li></ul>","انخفاض أرضية الحمام — أدوار متكررة":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>خرسانة أرضية الحمام بتتصب أوطى من باقي بلاطة الدور، عشان تسيب مكان لمواسير الصرف والعزل والردم والبلاط.</li><li>كده بلاط الحمام النهائي يطلع قريب من منسوب باقي الشقة، والمية ما تهربش بره الحمام.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>بلاطة حمام منخفضة، فوقها عزل مائي مرفوع على الحوائط ومقوى حول الصفاية والمواسير.</li><li>مواسير صرف بميولها ناحية العمود/المنور، مدفونة في ردم خفيف أو رمل فوق العزل من غير تكسيره.</li><li>مونة وبلاط نهائي بميول ناحية الصفاية، وعتبة عند الباب تحجز المية ورمل الحمام عن باقي الشقة.</li><li>سقف الدور اللي تحت يفضل مستويًا؛ الانخفاض بيظهر في سمك البلاطة أو كمرة مقلوبة حسب التصميم الإنشائي.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>الانخفاض الشائع لخرسانة الحمام حوالين 10 سم عن باقي السقف/البلاطة في أمثلة تنفيذية كتير، وقد يزيد حسب قطر المواسير وميولها وسمك التشطيب.</li><li>بلاط الحمام النهائي غالبًا أوطى من بلاط الشقة بسنتيمترات قليلة أو مساوٍ له حسب التفصيلة، مع عتبة واضحة.</li><li>احسب المناسيب من الصفاية لبره: قطر الماسورة وميلها وسمك العزل والبلاط، مش رقم محفوظ.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>انخفاض قليل فتطلع المواسير فوق البلاط أو يتلغي ميل الصرف فتسد الصفاية.</li><li>انخفاض كبير من غير داعٍ يعمل عتبة عالية وخطر تعثر عند الباب.</li><li>نسيان العتبة والعزل حوالينها، فتتسرب المية في رمل الشقة وتظهر بعيد عن الحمام.</li></ul>","طبقات عازلة في دور البدروم":"<h5>إيه ده وبيتعمل ليه</h5><ul><li>البدروم تحت منسوب الأرض، فحوائطه وأرضيته معرضة لرطوبة التربة وأحيانًا ضغط مياه جوفية.</li><li>العزل هنا بيحمي الفراغ والتشطيبات وحديد التسليح، ولازم يتعمل قبل الردم لأنه بعدها الوصول للوجه الخارجي صعب جدًا.</li></ul><h5>الطبقات أو العناصر بالترتيب وسبب كل واحدة</h5><ul><li>خرسانة عادية/فرشة تحت اللبشة أو القواعد، فوقها عزل مائي أفقي متصل يطلع ويرتبط بعزل الحوائط.</li><li>لبشة وحوائط خرسانية مسلحة بمعالجة وصلات الصب بشرائط واترستوب في الفواصل.</li><li>عزل خارجي على الحوائط من جهة التربة (رولات أو نظام معتمد) مرفوع فوق منسوب الأرض/المياه المتوقع، مع برايمر وتقوية زوايا.</li><li>طبقة حماية وتصريف حوالين المبنى عند الحاجة، ثم ردم نظيف على طبقات مدكوكة من غير أحجار حادة تجرح العزل.</li></ul><h5>أبعاد ومناسيب مهمة</h5><ul><li>منسوب المياه الجوفية ونوع التربة والاستخدام (جراج ولا مخزن ولا سكن) بيحددوا قوة النظام وعدد الطبقات.</li><li>العزل الخارجي لازم يكمل فوق منسوب الأرض النهائي ويرتبط بالطبقة العازلة الأفقية في الحوائط اللي فوق.</li><li>لو المية عالية، العزل وحده قد لا يكفي ويلزم صرف محيطي/بيارة وطلمبة حسب التصميم.</li></ul><h5>أخطاء شائعة وملحوظات تنفيذ</h5><ul><li>عزل داخلي بس في مبنى جديد والمية بتضغط من بره، بدل العزل الخارجي قبل الردم.</li><li>ردم بأحجار ومخلفات تجرح الغشاء، أو ردم قبل استلام العزل واختباره.</li><li>نسيان الواترستوب في وصلة اللبشة بالحائط، وهي أشهر نقطة تسريب في البدرومات.</li></ul>"};
 let secCat='all';
 $('secChips').innerHTML=Object.keys(SEC_CATS).map(k=>`<button data-cat="${k}" class="${k==='all'?'on':''}" onclick="setSecCat('${k}')">${SEC_CATS[k]}</button>`).join('');
 function setSecCat(k){secCat=k;document.querySelectorAll('#secChips button').forEach(b=>b.classList.toggle('on',b.dataset.cat===k));renderSections()}
 function renderSections(){
  const q=normAr($('secSearch').value.trim());
- const list=SECTIONS.filter(x=>(secCat==='all'||x[0]===secCat)&&(!q||normAr(x[1]+' '+x[3]+' '+SEC_CATS[x[0]]).includes(q)));
+ const list=SECTIONS.filter(x=>(secCat==='all'||x[0]===secCat)&&(!q||normAr(x[1]+' '+x[3]+' '+SEC_CATS[x[0]]+' '+(SEC_EXPLAIN[x[1]]||'').replace(/<[^>]+>/g,' ')).includes(q)));
  $('secCount').innerHTML=`ظاهر دلوقتي <b>${list.length}</b> سكشن من أصل <b>${SECTIONS.length}</b>`;
- $('secGrid').innerHTML=list.length?list.map(x=>`<div class="sec-item"><span class="cat">${SEC_CATS[x[0]]}</span><h4>${x[1]}</h4><div class="stage">${x[2]}</div><p class="note">${x[3]}</p></div>`).join('')
+ $('secGrid').innerHTML=list.length?list.map(x=>`<div class="sec-item"><span class="cat">${SEC_CATS[x[0]]}</span><h4>${x[1]}</h4><div class="stage" onclick="openSecModal(${SECTIONS.indexOf(x)})" title="دوس للتكبير">${x[2]}<span class="zoom-hint">🔍</span></div><p class="note">${x[3]}</p>${SEC_EXPLAIN[x[1]]?`<details class="sec-explain"><summary>📖 الشرح المفصل — دوس يفتح</summary><div class="sec-explain-body">${SEC_EXPLAIN[x[1]]}</div></details>`:''}</div>`).join('')
  :'<div class="empty-msg">ما لقيناش سكشن بالاسم ده يا نجم 🙈<br>جرّب كلمة تانية أو اختار «الكل».</div>';
 }
 renderSections();
+let secZoomPct=100;
+function openSecModal(i){const x=SECTIONS[i];if(!x)return;$('secModalTitle').textContent=x[1];$('secModalSheet').innerHTML=x[2];secZoomPct=100;applySecZoom();$('secModal').classList.add('open');document.body.style.overflow='hidden';$('secModalView').scrollTop=0;$('secModalView').scrollLeft=0}
+function closeSecModal(){$('secModal').classList.remove('open');document.body.style.overflow=''}
+function applySecZoom(){$('secModalSheet').style.width=secZoomPct+'%'}
+function secZoom(d){secZoomPct=d===0?100:Math.min(400,Math.max(60,secZoomPct+d*50));applySecZoom()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSecModal()});
 
 /* PWA install */
 let deferred=null;
