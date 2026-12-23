@@ -176,6 +176,12 @@ footer b{color:var(--gold2);letter-spacing:.3em}
 .sec-modal .view{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;padding:8px}
 .sec-modal .sheet{background:#fff;border-radius:8px;margin:auto}
 .sec-modal .sheet svg{width:100%;height:auto;display:block}
+.stair-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:10px}
+.stair-slot{margin:0;border:1px solid var(--line);border-radius:14px;padding:10px;background:rgba(0,0,0,.22)}
+.stair-slot .stage{cursor:zoom-in;position:relative}
+.stair-slot img{width:100%;height:auto;display:block;border-radius:8px;background:#fff}
+.stair-slot figcaption{font-size:14px;font-weight:800;color:var(--gold2);margin-top:8px;text-align:center}
+.sec-modal .sheet img{width:100%;height:auto;display:block;border-radius:8px}
 .count-line{color:var(--muted);font-size:13.5px;margin:0 0 12px}
 .count-line b{color:var(--gold2)}
 @media(max-width:560px){.stats{grid-template-columns:repeat(3,1fr);gap:8px}.stat b{font-size:19px}nav.bottom button{padding:8px 7px;font-size:11px}}
@@ -337,6 +343,16 @@ footer b{color:var(--gold2);letter-spacing:.3em}
 • صافي ارتفاع تحت كمرة أو قلبة فوق الدرج أقل من 2.10 م.<br>
 • درابزين كامل على قلبة إسقاط يزحم القطاع، أو ارتفاعه متقاس رأسي مش عمودي على الميل.<br>
 • مناسيب من غير قيم، أو مقياسين رسم في نفس اللوحة، أو فانوس متعلم على الحيطة مش على الفراغ.</p>
+<h4>🖼️ لوحات السلم</h4>
+<div class="stair-slots">
+<figure class="stair-slot" style="display:none"><div class="stage" onclick="openImgModal('images/stairs/stair-section-full.jpg','قطاع السلم الكامل')" title="دوس للتكبير"><img src="images/stairs/stair-section-full.jpg" alt="قطاع السلم الكامل" loading="lazy" onload="this.closest('.stair-slot').style.display=''" onerror="this.closest('.stair-slot').style.display='none'"><span class="zoom-hint">🔍</span></div><figcaption>قطاع السلم الكامل</figcaption></figure>
+<figure class="stair-slot" style="display:none"><div class="stage" onclick="openImgModal('images/stairs/stair-detail-bottom.jpg','تفصيلة القلبة السفلية والدور الأرضي')" title="دوس للتكبير"><img src="images/stairs/stair-detail-bottom.jpg" alt="تفصيلة القلبة السفلية والدور الأرضي" loading="lazy" onload="this.closest('.stair-slot').style.display=''" onerror="this.closest('.stair-slot').style.display='none'"><span class="zoom-hint">🔍</span></div><figcaption>تفصيلة القلبة السفلية والدور الأرضي</figcaption></figure>
+<figure class="stair-slot" style="display:none"><div class="stage" onclick="openImgModal('images/stairs/stair-detail-typical.jpg','تفصيلة الدور المتكرر')" title="دوس للتكبير"><img src="images/stairs/stair-detail-typical.jpg" alt="تفصيلة الدور المتكرر" loading="lazy" onload="this.closest('.stair-slot').style.display=''" onerror="this.closest('.stair-slot').style.display='none'"><span class="zoom-hint">🔍</span></div><figcaption>تفصيلة الدور المتكرر</figcaption></figure>
+<figure class="stair-slot" style="display:none"><div class="stage" onclick="openImgModal('images/stairs/stair-detail-roof.jpg','تفصيلة السطح')" title="دوس للتكبير"><img src="images/stairs/stair-detail-roof.jpg" alt="تفصيلة السطح" loading="lazy" onload="this.closest('.stair-slot').style.display=''" onerror="this.closest('.stair-slot').style.display='none'"><span class="zoom-hint">🔍</span></div><figcaption>تفصيلة السطح</figcaption></figure>
+<figure class="stair-slot" style="display:none"><div class="stage" onclick="openImgModal('images/stairs/stair-plan-roof.jpg','المسقط الأفقي للسطح')" title="دوس للتكبير"><img src="images/stairs/stair-plan-roof.jpg" alt="المسقط الأفقي للسطح" loading="lazy" onload="this.closest('.stair-slot').style.display=''" onerror="this.closest('.stair-slot').style.display='none'"><span class="zoom-hint">🔍</span></div><figcaption>المسقط الأفقي للسطح</figcaption></figure>
+<figure class="stair-slot" style="display:none"><div class="stage" onclick="openImgModal('images/stairs/stair-plan-ground.jpg','المسقط الأفقي للدور الأرضي')" title="دوس للتكبير"><img src="images/stairs/stair-plan-ground.jpg" alt="المسقط الأفقي للدور الأرضي" loading="lazy" onload="this.closest('.stair-slot').style.display=''" onerror="this.closest('.stair-slot').style.display='none'"><span class="zoom-hint">🔍</span></div><figcaption>المسقط الأفقي للدور الأرضي</figcaption></figure>
+<figure class="stair-slot" style="display:none"><div class="stage" onclick="openImgModal('images/stairs/stair-plan-basement.jpg','المسقط الأفقي للبدروم')" title="دوس للتكبير"><img src="images/stairs/stair-plan-basement.jpg" alt="المسقط الأفقي للبدروم" loading="lazy" onload="this.closest('.stair-slot').style.display=''" onerror="this.closest('.stair-slot').style.display='none'"><span class="zoom-hint">🔍</span></div><figcaption>المسقط الأفقي للبدروم</figcaption></figure>
+</div>
 </section>
 
 <!-- READY SECTIONS -->
@@ -1725,6 +1741,7 @@ function renderSections(){
 renderSections();
 let secZoomPct=100;
 function openSecModal(i){const x=SECTIONS[i];if(!x)return;$('secModalTitle').textContent=x[1];$('secModalSheet').innerHTML=x[2];secZoomPct=100;applySecZoom();$('secModal').classList.add('open');document.body.style.overflow='hidden';$('secModalView').scrollTop=0;$('secModalView').scrollLeft=0}
+function openImgModal(src,title){$('secModalTitle').textContent=title;$('secModalSheet').innerHTML='<img src="'+src+'" alt="'+title+'">';secZoomPct=100;applySecZoom();$('secModal').classList.add('open');document.body.style.overflow='hidden';$('secModalView').scrollTop=0;$('secModalView').scrollLeft=0}
 function closeSecModal(){$('secModal').classList.remove('open');document.body.style.overflow=''}
 function applySecZoom(){$('secModalSheet').style.width=secZoomPct+'%'}
 function secZoom(d){secZoomPct=d===0?100:Math.min(400,Math.max(60,secZoomPct+d*50));applySecZoom()}
